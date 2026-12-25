@@ -38,7 +38,7 @@
 			aria-label="Color"
 		>
 			{#each colors as { name, color, shape } (color)}
-				{@const selected = color === siteTheme.color}
+				{const selected = $derived(color === siteTheme.color)}
 				<button
 					type="button"
 					aria-label={name}
