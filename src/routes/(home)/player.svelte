@@ -22,8 +22,8 @@
 			style:clip-path={cookie12Sided}
 		></div>
 		<div class="min-w-0">
-			<h2 class="type-headline-md type-emphasized">Soft Landing</h2>
-			<p class="type-body-lg">The Round Corners</p>
+			<h2 class="type-headline-md type-emphasized text-balance">Angel on a Satellite</h2>
+			<p class="type-body-lg">Magdalena Bay</p>
 		</div>
 	</div>
 	<Slider type="single" value={35} aria-label="Position" />
@@ -34,6 +34,7 @@
 		<Button
 			size="icon-lg"
 			width="wide"
+			class="max-[22rem]:data-[width=wide]:w-24"
 			shape={playing ? 'square' : 'round'}
 			aria-label={playing ? 'Pause' : 'Play'}
 			onclick={() => (playing = !playing)}

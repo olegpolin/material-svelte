@@ -8,6 +8,7 @@
 	import { LoadingIndicator } from '#lib/components/ui/loading-indicator/index.js';
 	import { Slider } from '#lib/components/ui/slider/index.js';
 	import * as ToggleGroup from '#lib/components/ui/toggle-group/index.js';
+	import Seo from '#lib/components/seo.svelte';
 	import Compose from './compose.svelte';
 	import Player from './player.svelte';
 	import Settings from './settings.svelte';
@@ -21,6 +22,11 @@
 	]);
 </script>
 
+<Seo
+	title="Material Design for Svelte"
+	description="Every shadcn-svelte component, restyled to Google's Material 3 Expressive."
+/>
+
 <div
 	class="mx-2 flex flex-1 flex-col gap-12 rounded-3xl bg-surface px-4 py-14 sm:px-8 lg:mx-4 lg:gap-16 lg:px-12 lg:py-20"
 >
@@ -28,10 +34,10 @@
 		<h1
 			class="type-display-sm type-emphasized text-balance sm:type-display-md sm:type-emphasized lg:text-7xl lg:leading-20"
 		>
-			The components you know, more expressive
+			Material Design for Svelte
 		</h1>
 		<p class="max-w-xl type-title-lg text-balance text-on-surface-variant">
-			All of shadcn-svelte, redesigned with Google's Material 3 Expressive. The code is yours.
+			Every shadcn-svelte component, restyled to Google's Material 3 Expressive. The code is yours.
 		</p>
 		<div class="flex flex-wrap justify-center gap-2">
 			<Button size="md" href="/docs/installation">Get started</Button>
