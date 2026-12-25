@@ -1,15 +1,20 @@
-const pages = import.meta.glob<{ title: string }>('/src/routes/docs/components/*/+page.md', {
-	query: '?metadata',
-	import: 'metadata',
-	eager: true
-});
+const pages = import.meta.glob<{ title: string; description: string }>(
+	['/src/routes/docs/components/*/+page.md', '/src/routes/docs/ai-elements/*/+page.md'],
+	{ query: '?metadata', import: 'metadata', eager: true }
+);
 
-export const components = Object.entries(pages)
-	.map(([path, { title }]) => ({
-		title,
-		href: path.replace('/src/routes', '').replace('/+page.md', '')
-	}))
-	.sort((a, b) => a.title.localeCompare(b.title, 'en'));
+const pagesIn = (section: string) =>
+	Object.entries(pages)
+		.filter(([path]) => path.startsWith(`/src/routes/docs/${section}/`))
+		.map(([path, { title, description }]) => ({
+			title,
+			description,
+			href: path.replace('/src/routes', '').replace('/+page.md', '')
+		}))
+		.sort((a, b) => a.title.localeCompare(b.title, 'en'));
+
+export const components = pagesIn('components');
+export const aiElements = pagesIn('ai-elements');
 
 export const mainNav = [
 	{ title: 'Docs', href: '/docs' },
@@ -31,5 +36,6 @@ export const docsNav = [
 			{ title: 'Components', href: '/docs/components' }
 		]
 	},
-	{ title: 'Components', items: components }
+	{ title: 'Components', items: components },
+	{ title: 'AI Elements', items: aiElements }
 ];

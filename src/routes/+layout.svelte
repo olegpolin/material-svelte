@@ -5,6 +5,7 @@
 	import favicon from '#lib/assets/favicon.svg';
 	import SiteFooter from '#lib/components/site-footer.svelte';
 	import SiteHeader from '#lib/components/site-header.svelte';
+	import { siteTheme } from '#lib/site-theme.svelte.js';
 	import type { LayoutProps } from './$types';
 
 	let { children }: LayoutProps = $props();
@@ -15,6 +16,11 @@
 </svelte:head>
 
 <ModeWatcher />
+
+{#if siteTheme.css}
+	<!-- In the body, so that it comes after the global stylesheet. -->
+	<svelte:element this={'style'}>{siteTheme.css}</svelte:element>
+{/if}
 
 <div class="flex min-h-svh flex-col bg-surface-container">
 	<SiteHeader />
