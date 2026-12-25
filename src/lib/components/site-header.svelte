@@ -18,10 +18,10 @@
 	<MobileNav />
 	<a
 		href="/"
-		class="mr-4 hidden items-center gap-3 rounded-full px-2 type-title-md type-emphasized focus-ring lg:flex"
+		class="flex items-center gap-3 rounded-full px-2 type-title-md type-emphasized focus-ring lg:mr-4"
 	>
 		<Logo />
-		{siteConfig.name}
+		<span class="max-[23rem]:sr-only">{siteConfig.name}</span>
 	</a>
 	<nav aria-label="Main" class="hidden gap-1 lg:flex">
 		{#each mainNav as item (item.href)}

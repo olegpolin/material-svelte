@@ -3,7 +3,7 @@
 		Built on
 		<a
 			class="underline underline-offset-4"
-			href="https://www.shadcn-svelte.com"
+			href="https://shadcn-svelte.com"
 			target="_blank"
 			rel="noreferrer"
 		>

@@ -13,7 +13,7 @@ Colors are named after their role, as in Material. Each role is a CSS variable a
 <div class="bg-primary-container text-on-primary-container">Hello</div>
 ```
 
-Make a color scheme from your own color on the [Styles](/styles) page, then paste it into your stylesheet. Values in `:root` are for light mode and values in `.dark` are for dark mode:
+Make a color scheme from your own color on the [Styles](/styles) page, then paste it at the end of your stylesheet. Values in `:root` are for light mode and values in `.dark` are for dark mode:
 
 ```css title="src/routes/layout.css"
 :root {

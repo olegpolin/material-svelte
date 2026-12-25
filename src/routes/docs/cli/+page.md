@@ -23,4 +23,4 @@ Add a component from a registry URL:
 
 Run it again with `--overwrite` to get the latest version. This replaces your changes to the component.
 
-See the [shadcn-svelte CLI docs](https://www.shadcn-svelte.com/docs/cli) for all commands and options.
+See the [shadcn-svelte CLI docs](https://shadcn-svelte.com/docs/cli) for all commands and options.

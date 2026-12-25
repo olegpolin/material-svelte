@@ -520,9 +520,9 @@
 		}
 	}
 
-	/* Highlighted code blocks. */
+	/* Highlighted code blocks. The margin keeps long lines clear of the copy button. */
 	.twinkleplop {
-		@apply no-scrollbar max-h-96 overflow-auto bg-transparent! p-4 font-mono text-sm leading-6.5;
+		@apply mr-12 no-scrollbar max-h-96 overflow-auto bg-transparent! p-4 pr-0 font-mono text-sm leading-6.5;
 		tab-size: 2;
 	}
 }

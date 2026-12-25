@@ -41,7 +41,7 @@
 		{/each}
 	</div>
 	<div
-		class="relative m-auto flex max-w-2xl flex-col items-center gap-6 rounded-4xl bg-surface p-8 text-center max-sm:mx-6 sm:p-14"
+		class="relative m-auto flex max-w-2xl flex-col items-center gap-6 rounded-4xl bg-surface-container p-8 text-center shadow-md max-sm:mx-6 sm:p-14"
 	>
 		<h1 class="type-display-sm type-emphasized text-balance sm:type-display-lg sm:type-emphasized">
 			Components with character

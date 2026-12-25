@@ -1,6 +1,6 @@
 # material-svelte
 
-[Material 3 Expressive](https://m3.material.io) components for Svelte, based on [shadcn-svelte](https://www.shadcn-svelte.com).
+[Material 3 Expressive](https://m3.material.io) components for Svelte, based on [shadcn-svelte](https://shadcn-svelte.com).
 
 **[View the docs](https://material-svelte.flenze.com)**
 

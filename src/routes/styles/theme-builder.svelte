@@ -6,11 +6,12 @@
 	import { ripple } from '#lib/registry/lib/ripple.js';
 	import { Button } from '#lib/components/ui/button/index.js';
 	import { Icon } from '#lib/components/ui/icon/index.js';
+	import layoutCss from '../layout.css?raw';
 
 	const colors = {
 		Purple: '#6750a4',
 		Red: '#b33b15',
-		Yellow: '#8f7a00',
+		Yellow: '#b38c00',
 		Green: '#3a7d2c',
 		Teal: '#006a6a',
 		Blue: '#2f6bcc',
@@ -19,11 +20,13 @@
 	const variants: SchemeVariant[] = ['Tonal spot', 'Neutral', 'Vibrant', 'Expressive', 'Fidelity'];
 	const contrasts = { Standard: 0, Medium: 0.5, High: 1 };
 
+	const defaultCss = layoutCss.slice(layoutCss.indexOf(':root'), layoutCss.indexOf('@theme'));
+
+	const isCustom = $derived(!Object.values(colors).includes(siteTheme.color));
 	let copied = $state(false);
 
 	async function copy() {
-		if (!siteTheme.css) await updateSiteTheme();
-		await navigator.clipboard.writeText(siteTheme.css);
+		await navigator.clipboard.writeText(siteTheme.css || defaultCss);
 		copied = true;
 		setTimeout(() => (copied = false), 2000);
 	}
@@ -62,7 +65,12 @@
 				</button>
 			{/each}
 			<label
-				class="state-layer relative grid size-14 cursor-pointer place-items-center rounded-[28px] bg-surface-container-highest text-on-surface-variant focus-ring has-focus-visible:outline-3"
+				class={[
+					'state-layer grid size-14 cursor-pointer place-items-center outline-offset-2 outline-secondary transition-[border-radius] spring-fast has-focus-visible:outline-3',
+					isCustom
+						? 'rounded-lg bg-primary text-on-primary'
+						: 'rounded-[28px] bg-surface-container-highest text-on-surface-variant'
+				]}
 			>
 				<Icon icon={paletteIcon} />
 				<input

@@ -12,7 +12,7 @@
 	]);
 </script>
 
-<div class="flex flex-col gap-0.5 overflow-hidden rounded-4xl sm:col-span-2 lg:row-span-1">
+<div class="flex flex-col gap-0.5 overflow-hidden rounded-4xl sm:col-span-2">
 	{#each settings as setting (setting.label)}
 		<label
 			class="flex flex-1 cursor-pointer items-center gap-4 rounded-xs bg-surface-container px-6 py-4 type-body-lg"

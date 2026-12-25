@@ -25,7 +25,9 @@
 	class="mx-2 flex flex-1 flex-col gap-12 rounded-3xl bg-surface px-4 py-14 sm:px-8 lg:mx-4 lg:gap-16 lg:px-12 lg:py-20"
 >
 	<div class="mx-auto flex max-w-3xl flex-col items-center gap-6 text-center">
-		<h1 class="type-display-md type-emphasized text-balance lg:text-7xl lg:leading-20">
+		<h1
+			class="type-display-sm type-emphasized text-balance sm:type-display-md sm:type-emphasized lg:text-7xl lg:leading-20"
+		>
 			The components you know, more expressive
 		</h1>
 		<p class="max-w-xl type-title-lg text-balance text-on-surface-variant">
@@ -36,7 +38,7 @@
 			<Button size="md" variant="tonal" href="/docs/components">Components</Button>
 		</div>
 	</div>
-	<div class="mx-auto grid w-full max-w-7xl gap-4 sm:grid-cols-2 lg:grid-cols-4">
+	<div class="mx-auto grid w-full max-w-7xl gap-4 sm:grid-cols-2 xl:grid-cols-4">
 		<Player />
 		<div
 			class="grid min-h-56 place-items-center rounded-4xl bg-tertiary-container p-6 text-on-tertiary-container"

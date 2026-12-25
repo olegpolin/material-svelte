@@ -21,7 +21,9 @@
 </script>
 
 <div class="flex flex-1 items-center justify-center overflow-hidden px-4 py-8">
-	<div class="relative grid aspect-square w-full max-w-184 place-items-center">
+	<div
+		class="relative grid aspect-square w-full max-w-[clamp(36rem,100svh-8rem,46rem)] place-items-center"
+	>
 		<div
 			class="absolute -inset-4 bg-primary transition-[clip-path,rotate] spring-slow sm:inset-0"
 			style:clip-path={shapes[step % shapes.length]}

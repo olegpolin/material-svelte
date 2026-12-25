@@ -36,11 +36,11 @@
 	];
 </script>
 
-<div class="flex min-h-160 flex-1 flex-col gap-2 px-2 lg:flex-row lg:px-4">
+<div class="flex min-h-160 flex-1 flex-col gap-2 px-2 lg:px-4 xl:flex-row">
 	<a
 		href="/docs/installation"
 		{@attach ripple}
-		class="group state-layer flex min-h-96 flex-col justify-between gap-12 overflow-hidden rounded-4xl bg-primary p-8 text-on-primary focus-ring transition-[flex-grow,border-radius] spring-slow active:rounded-2xl lg:grow-2 lg:basis-0 lg:p-12 lg:hover:grow-[2.3]"
+		class="group state-layer flex min-h-96 flex-col justify-between gap-12 overflow-hidden rounded-4xl bg-primary p-8 text-on-primary focus-ring transition-[flex-grow,border-radius] spring-slow active:rounded-2xl xl:grow-2 xl:basis-0 xl:p-12 xl:hover:grow-[2.3]"
 	>
 		<h1
 			class="max-w-xl type-display-md type-emphasized text-balance xl:type-display-lg xl:type-emphasized"
@@ -48,7 +48,7 @@
 			Material 3 Expressive for Svelte
 		</h1>
 		<span class="flex items-end justify-between gap-6">
-			<span class="max-w-sm type-title-lg">
+			<span class="max-w-sm type-title-lg text-pretty">
 				Every shadcn-svelte component, in Google's latest design. The code is yours.
 			</span>
 			<Icon
@@ -62,7 +62,7 @@
 			{href}
 			{@attach ripple}
 			class={[
-				'group state-layer flex items-center justify-between gap-6 overflow-hidden rounded-3xl p-6 focus-ring transition-[flex-grow,border-radius] spring-slow active:rounded-2xl lg:grow lg:basis-0 lg:flex-col lg:items-start lg:p-6 lg:hover:grow-[1.8] lg:hover:rounded-4xl xl:p-8',
+				'group state-layer flex items-center justify-between gap-6 overflow-hidden rounded-3xl p-6 focus-ring transition-[flex-grow,border-radius] spring-slow active:rounded-2xl xl:grow xl:basis-0 xl:flex-col xl:items-start xl:hover:grow-[1.6] xl:hover:rounded-4xl',
 				color
 			]}
 		>
@@ -71,7 +71,7 @@
 			</span>
 			<span
 				class={[
-					'size-16 shrink-0 transition-[scale,rotate] spring-slow group-hover:scale-110 group-hover:rotate-90 lg:size-28',
+					'size-16 shrink-0 transition-[scale,rotate] spring-slow group-hover:scale-110 group-hover:rotate-90 xl:size-28',
 					shapeColor
 				]}
 				style:clip-path={shape}

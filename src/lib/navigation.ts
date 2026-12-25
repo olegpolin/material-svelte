@@ -40,3 +40,10 @@ export const docsNav = [
 	{ title: 'Components', items: components },
 	{ title: 'AI Elements', items: aiElements }
 ];
+
+/** Every page once, for the search and the mobile menu. */
+export const allPages = [
+	docsNav[0],
+	{ title: 'Pages', items: mainNav.filter(({ href }) => !href.startsWith('/docs')) },
+	...docsNav.slice(1)
+];

@@ -13,7 +13,7 @@
 		class="sticky top-16 no-scrollbar hidden h-[calc(100svh-4rem)] w-68 shrink-0 scroll-fade overflow-y-auto px-3 pb-8 lg:block"
 	>
 		{#each docsNav as group (group.title)}
-			<p class="px-4 pt-5 pb-2 type-title-sm text-on-surface-variant">{group.title}</p>
+			<p class="px-4 pt-5 pb-2 type-title-sm text-primary">{group.title}</p>
 			{#each group.items as item (item.href)}
 				{const current = $derived(item.href === page.url.pathname)}
 				<a

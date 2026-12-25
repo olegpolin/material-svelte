@@ -1,17 +1,11 @@
 <script lang="ts">
 	import searchIcon from '@material-symbols/svg-600/rounded/search.svg?raw';
-	import { docsNav, mainNav } from '#lib/navigation.js';
+	import { allPages } from '#lib/navigation.js';
 	import { Button } from '#lib/components/ui/button/index.js';
 	import * as Command from '#lib/components/ui/command/index.js';
 	import { Icon } from '#lib/components/ui/icon/index.js';
 
 	let open = $state(false);
-
-	const groups = [
-		docsNav[0],
-		{ title: 'Pages', items: mainNav.filter(({ href }) => !href.startsWith('/docs')) },
-		...docsNav.slice(1)
-	];
 
 	function onkeydown(e: KeyboardEvent) {
 		const isTyping = (e.target as Element).closest('input, textarea, select, [contenteditable]');
@@ -46,10 +40,14 @@
 	<Command.Input placeholder="Search" />
 	<Command.List>
 		<Command.Empty>No results found.</Command.Empty>
-		{#each groups as group (group.title)}
+		{#each allPages as group (group.title)}
 			<Command.Group heading={group.title}>
 				{#each group.items as item (item.href)}
-					<Command.LinkItem href={item.href} value={item.title} onSelect={() => (open = false)}>
+					<Command.LinkItem
+						href={item.href}
+						value="{item.title} {group.title}"
+						onSelect={() => (open = false)}
+					>
 						{item.title}
 					</Command.LinkItem>
 				{/each}

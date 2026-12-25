@@ -2,7 +2,7 @@
 	import menuIcon from '@material-symbols/svg-600/rounded/menu.svg?raw';
 	import Logo from '#lib/components/logo.svelte';
 	import { siteConfig } from '#lib/config.js';
-	import { docsNav, mainNav } from '#lib/navigation.js';
+	import { allPages } from '#lib/navigation.js';
 	import { page } from '$app/state';
 	import { buttonVariants } from '#lib/components/ui/button/index.js';
 	import { Icon } from '#lib/components/ui/icon/index.js';
@@ -24,8 +24,8 @@
 			<Sheet.Description class="sr-only">Pages of this site</Sheet.Description>
 		</Sheet.Header>
 		<nav aria-label="Main" class="px-3 pb-6">
-			{#each [{ title: 'Menu', items: mainNav }, ...docsNav] as group (group.title)}
-				<p class="px-4 pt-5 pb-2 type-title-sm text-on-surface-variant">{group.title}</p>
+			{#each allPages as group (group.title)}
+				<p class="px-4 pt-5 pb-2 type-title-sm text-primary">{group.title}</p>
 				{#each group.items as item (item.href)}
 					<a
 						href={item.href}

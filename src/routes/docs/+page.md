@@ -3,7 +3,7 @@ title: Introduction
 description: Material 3 Expressive components for Svelte. Copy them into your app and make them yours.
 ---
 
-material-svelte is a [shadcn-svelte](https://www.shadcn-svelte.com) registry that follows [Material 3 Expressive](https://m3.material.io), the latest version of Google's design system. It has every shadcn-svelte component, plus the ones that only exist in Material, such as [FAB](/docs/components/fab), [Split Button](/docs/components/split-button) and [Navigation Rail](/docs/components/navigation-rail).
+material-svelte is a [shadcn-svelte](https://shadcn-svelte.com) registry that follows [Material 3 Expressive](https://m3.material.io), the latest version of Google's design system. It has every shadcn-svelte component, plus the ones that only exist in Material, such as [FAB](/docs/components/fab), [Split Button](/docs/components/split-button) and [Navigation Rail](/docs/components/navigation-rail).
 
 ## Your code
 

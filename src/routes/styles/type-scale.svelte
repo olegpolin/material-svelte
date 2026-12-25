@@ -25,8 +25,8 @@
 			class="grid items-baseline gap-x-8 gap-y-2 overflow-hidden rounded-xs bg-surface-container-low px-6 py-5 md:grid-cols-[9rem_1fr_1fr]"
 		>
 			<code class="font-mono type-label-md text-on-surface-variant">{style}</code>
-			<span class={['truncate', style]}>{name}</span>
-			<span class={['truncate type-emphasized', style]}>{name}</span>
+			<span class={style}>{name}</span>
+			<span class={['type-emphasized', style]}>{name}</span>
 		</li>
 	{/each}
 </ul>

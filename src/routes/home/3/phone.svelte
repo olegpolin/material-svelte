@@ -40,7 +40,7 @@
 		<AppBar.Leading>
 			<Button variant="text" size="icon-sm" aria-label="Menu"><Icon icon={menuIcon} /></Button>
 		</AppBar.Leading>
-		<AppBar.Content><AppBar.Title>{active}</AppBar.Title></AppBar.Content>
+		<AppBar.Content><AppBar.Title aria-level={2}>{active}</AppBar.Title></AppBar.Content>
 		<AppBar.Actions>
 			<Button variant="text" size="icon-sm" aria-label="Search"><Icon icon={searchIcon} /></Button>
 		</AppBar.Actions>

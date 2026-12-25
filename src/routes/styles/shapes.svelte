@@ -15,8 +15,12 @@
 	const names = Object.keys(shapes) as (keyof typeof shapes)[];
 	let selected = $state(names.indexOf('cookie9Sided'));
 
+	// Google's names, such as "9-sided cookie".
 	const label = (name: string) =>
-		name.replace(/([A-Z\d]+)/g, ' $1').replace(/^./, (letter) => letter.toUpperCase());
+		name
+			.replace(/^(\D+)(\d+)(\w+)$/, '$2-$3 $1')
+			.replace(/\B[A-Z]/g, ' $&')
+			.toLowerCase();
 </script>
 
 <div class="grid grid-cols-2 gap-4 sm:grid-cols-4">
@@ -40,7 +44,7 @@
 			class="size-60 bg-primary transition-[clip-path] spring-slow"
 			style:clip-path={shapes[names[selected]]}
 		></div>
-		<figcaption class="type-title-lg">{label(names[selected])}</figcaption>
+		<figcaption class="type-title-lg first-letter:uppercase">{label(names[selected])}</figcaption>
 	</figure>
 	<div class="grid grid-cols-[repeat(auto-fill,minmax(3.5rem,1fr))] gap-2">
 		{#each names as name, i (name)}

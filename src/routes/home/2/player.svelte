@@ -13,7 +13,7 @@
 </script>
 
 <div
-	class="flex flex-col justify-between gap-8 rounded-4xl bg-primary-container p-6 text-on-primary-container sm:col-span-2 lg:row-span-2 lg:p-8"
+	class="flex flex-col justify-between gap-8 rounded-4xl bg-primary-container p-6 text-on-primary-container sm:col-span-2 lg:p-8 xl:row-span-2"
 >
 	<div class="flex items-center gap-6">
 		<div
