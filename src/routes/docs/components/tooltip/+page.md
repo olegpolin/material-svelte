@@ -130,7 +130,8 @@ A disabled button has no pointer events. Wrap it with a `span` to show a tooltip
 	<Tooltip.Root>
 		<Tooltip.Trigger>
 			{#snippet child({ props })}
-				<span class="inline-block rounded-full focus-ring outline-none" {...props} tabindex="0">
+				<!-- svelte-ignore a11y_no_noninteractive_tabindex -->
+				<span class="inline-block rounded-full focus-ring" {...props} tabindex="0">
 					<Button variant="tonal" disabled>Publish</Button>
 				</span>
 			{/snippet}

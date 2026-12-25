@@ -2,9 +2,14 @@
 export class Copy {
 	copied = $state(false);
 
-	async write(text: string) {
-		await navigator.clipboard.writeText(text);
-		this.copied = true;
-		setTimeout(() => (this.copied = false), 2000);
+	write(text: string) {
+		navigator.clipboard
+			.writeText(text)
+			.then(() => {
+				this.copied = true;
+				setTimeout(() => (this.copied = false), 2000);
+			})
+			// The browser can block the clipboard.
+			.catch(() => {});
 	}
 }

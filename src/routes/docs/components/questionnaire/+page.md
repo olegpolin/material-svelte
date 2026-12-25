@@ -5,10 +5,7 @@ description: A multi-step questionnaire with single-choice, multiple-choice, fre
 
 <script>
   import InstallCommand from '#lib/components/install-command.svelte';
-  import { Toaster } from '#lib/components/ui/sonner/index.js';
 </script>
-
-<Toaster />
 
 ```svelte run
 <script lang="ts">

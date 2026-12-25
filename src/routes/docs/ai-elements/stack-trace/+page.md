@@ -144,7 +144,7 @@ Turn your own frames into links and fold the frames of your dependencies.
 			<p class="font-mono type-body-sm text-error">{error}</p>
 			<Trace.Root>
 				{#each appFrames as frame, index (index)}
-					<a href="#{frame.file}:{frame.lineNumber}">
+					<a href="##">
 						<Trace.Line>
 							<Trace.Icon>
 								<Icon icon={codeIcon} />

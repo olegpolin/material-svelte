@@ -136,6 +136,9 @@ The sidebar is 280 pixels wide, or 80 pixels when it is collapsed to icons. Chan
 ## Sidebar
 
 - `side` (`left`, `right`): The side of the sidebar.
+
+On phones the sidebar opens as a drawer with the same classes, so prefix classes for its position or height with `md:`.
+
 - `variant` (`sidebar`, `floating`, `inset`): The look of the sidebar.
 - `collapsible` (`offcanvas`, `icon`, `none`): Slides away, collapses to icons, or stays open.
 
@@ -410,7 +413,7 @@ Wrap an item in [Collapsible](/docs/components/collapsible) to open and close it
 												<span>{folder.title}</span>
 												<Icon
 													icon={chevronRightIcon}
-													class="ms-auto transition-transform spring-fast group-data-open/collapsible:rotate-90"
+													class="ms-auto transition-transform spring-fast group-data-open/collapsible:rotate-90 rtl:rotate-180 rtl:group-data-open/collapsible:rotate-90"
 												/>
 											</Sidebar.MenuButton>
 										{/snippet}

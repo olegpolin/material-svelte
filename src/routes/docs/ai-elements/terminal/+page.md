@@ -65,7 +65,7 @@ description: A command an agent runs, with its output while it streams.
 		<Message.Content class="gap-4">
 			<Trace.Root>
 				{#each commands.slice(0, current + 1) as { name, output }, index (name)}
-					{@const running = index === current}
+					{const running = $derived(index === current)}
 					<Trace.Collapsible open={running || (index === 2 && current === 3)}>
 						<Trace.CollapsibleTrigger>
 							<Trace.Line status={running ? 'running' : undefined}>

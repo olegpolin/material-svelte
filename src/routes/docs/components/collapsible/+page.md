@@ -161,7 +161,7 @@ Use nested collapsibles to build a file tree.
 						<Item.Media variant="icon">
 							<Icon
 								icon={chevronRightIcon}
-								class="transition-transform spring-fast in-aria-expanded:rotate-90"
+								class="transition-transform spring-fast in-aria-expanded:rotate-90 rtl:rotate-180 rtl:in-aria-expanded:rotate-90"
 							/>
 							<Icon icon={folderIcon} />
 						</Item.Media>

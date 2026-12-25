@@ -73,7 +73,7 @@ description: A test run with its suites and failures.
 						<Trace.CollapsibleContent>
 							<Trace.Root>
 								{#each suites as { name, tests } (name)}
-									{@const failed = tests.filter((test) => test.error).length}
+									{const failed = $derived(tests.filter((test) => test.error).length)}
 									<Trace.Collapsible open={failed > 0}>
 										<Trace.CollapsibleTrigger>
 											<Trace.Line status={failed ? 'error' : undefined}>
@@ -268,7 +268,7 @@ Group the tests by file and open the suites that have a failure.
 		<Trace.CollapsibleContent>
 			<Trace.Root>
 				{#each suites as suite, suiteIndex (suiteIndex)}
-					{@const counts = countTests(suite.tests)}
+					{const counts = $derived(countTests(suite.tests))}
 					<Trace.Collapsible open={counts.failed > 0}>
 						<Trace.CollapsibleTrigger>
 							<Trace.Line status={counts.failed > 0 ? 'error' : undefined}>

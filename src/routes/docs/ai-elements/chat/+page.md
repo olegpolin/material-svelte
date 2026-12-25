@@ -140,8 +140,8 @@ description: A conversation that keeps your place while the reply streams.
 					<MessageScroller.Viewport>
 						<MessageScroller.Content aria-busy={busy} class="p-(--card-spacing)">
 							{#each thread as turn, index (index)}
-								{@const thinking = turn.stage === 'thinking'}
-								{@const running = turn.stage === 'running'}
+								{const thinking = $derived(turn.stage === 'thinking')}
+								{const running = $derived(turn.stage === 'running')}
 								<MessageScroller.Item messageId="question-{index}" scrollAnchor>
 									<Message.Root align="end">
 										<Message.Content>

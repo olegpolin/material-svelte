@@ -1141,7 +1141,7 @@ Only new lines are highlighted while the code grows.
 <div class="flex w-full max-w-md flex-col gap-4">
 	{#each blocks as block, blockIndex (block.code)}
 		{#if length > offsets[blockIndex]}
-			{@const stream = streamed[blockIndex]}
+			{const stream = $derived(streamed[blockIndex])}
 			<CodeBlock.Root>
 				{#if block.title}
 					<CodeBlock.Header>

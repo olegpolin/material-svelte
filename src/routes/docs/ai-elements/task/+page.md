@@ -55,7 +55,7 @@ description: The steps an agent takes, shown as it takes them.
 		<Message.Content class="gap-4">
 			<Trace.Root>
 				{#each tasks as { title, start, steps } (start)}
-					{@const running = done < start + steps.length}
+					{const running = $derived(done < start + steps.length)}
 					{#if done >= start}
 						<Trace.Collapsible open={running}>
 							<Trace.CollapsibleTrigger>
@@ -69,7 +69,7 @@ description: The steps an agent takes, shown as it takes them.
 							<Trace.CollapsibleContent>
 								<Trace.Root>
 									{#each steps.slice(0, done - start + 1) as step, index (index)}
-										{@const active = start + index === done}
+										{const active = $derived(start + index === done)}
 										<Trace.Line status={active ? 'running' : undefined}>
 											<Trace.Title>{step[active ? 0 : 1]}</Trace.Title>
 										</Trace.Line>

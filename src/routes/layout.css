@@ -524,5 +524,7 @@
 	.twinkleplop {
 		@apply mr-12 no-scrollbar max-h-96 overflow-auto bg-transparent! p-4 pr-0 font-mono text-sm leading-6.5;
 		tab-size: 2;
+		--twp-comment: var(--on-surface-variant);
+		--twp-function: var(--primary);
 	}
 }

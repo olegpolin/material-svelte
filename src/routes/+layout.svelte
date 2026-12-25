@@ -8,6 +8,7 @@
 	import SiteHeader from '#lib/components/site-header.svelte';
 	import { siteTheme } from '#lib/site-theme.svelte.js';
 	import { Button } from '#lib/components/ui/button/index.js';
+	import { Toaster } from '#lib/components/ui/sonner/index.js';
 	import type { LayoutProps } from './$types';
 
 	let { children }: LayoutProps = $props();
@@ -19,6 +20,7 @@
 </svelte:head>
 
 <ModeWatcher />
+<Toaster />
 
 {#if siteTheme.css}
 	<!-- In the body, so that it comes after the global stylesheet. -->

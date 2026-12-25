@@ -5,10 +5,7 @@ description: Displays conversational content in a message bubble. Supports varia
 
 <script>
   import InstallCommand from '#lib/components/install-command.svelte';
-  import { Toaster } from '#lib/components/ui/sonner/index.js';
 </script>
-
-<Toaster />
 
 ```svelte run
 <script lang="ts">

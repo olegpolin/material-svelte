@@ -13,10 +13,7 @@ material: https://m3.material.io/components/snackbar/overview
 <script lang="ts">
 	import { toast } from 'svelte-sonner';
 	import { Button } from '#lib/components/ui/button/index.js';
-	import { Toaster } from '#lib/components/ui/sonner/index.js';
 </script>
-
-<Toaster />
 
 <Button
 	variant="tonal"

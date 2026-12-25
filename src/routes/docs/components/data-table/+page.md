@@ -126,7 +126,7 @@ doc: https://tanstack.com/table/latest/docs/framework/svelte/quick-start
 {/snippet}
 
 {#snippet sortable({ column, label }: { column: PaymentColumn; label: string })}
-	{@const sorted = column.getIsSorted()}
+	{const sorted = $derived(column.getIsSorted())}
 	<Button
 		variant="text"
 		size="xs"

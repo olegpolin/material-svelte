@@ -361,7 +361,7 @@ Any item can be the anchor. Here it is a [Marker](/docs/components/marker).
 										<Marker.Content>{item.event}</Marker.Content>
 									</Marker.Root>
 								{:else}
-									{@const own = item.sender === 'You'}
+									{const own = $derived(item.sender === 'You')}
 									<Message.Root align={own ? 'end' : 'start'}>
 										<Message.Content>
 											{#if !own}
@@ -1032,7 +1032,7 @@ Animate the message, not the `Item`, and use only transforms and opacity. The si
 </script>
 
 <MessageScroller.Provider defaultScrollPosition="end">
-	{@const scroller = MessageScroller.useMessageScroller()}
+	{const scroller = MessageScroller.useMessageScroller()}
 	<Card.Root variant="outlined" class="h-140 w-full max-w-sm gap-0 pb-0">
 		<Card.Header class="border-b pb-(--card-spacing)">
 			<Card.Title>Commands</Card.Title>
@@ -1129,9 +1129,9 @@ Animate the message, not the `Item`, and use only transforms and opacity. The si
 </script>
 
 <MessageScroller.Provider scrollMargin={12} defaultScrollPosition="start">
-	{@const scroller = MessageScroller.useMessageScroller()}
-	{@const visibility = MessageScroller.useMessageScrollerVisibility()}
-	{@const questions = messages.filter((message) => message.role === 'user')}
+	{const scroller = MessageScroller.useMessageScroller()}
+	{const visibility = MessageScroller.useMessageScrollerVisibility()}
+	{const questions = $derived(messages.filter((message) => message.role === 'user'))}
 	<Card.Root variant="outlined" class="h-140 w-full max-w-sm gap-0 pb-0">
 		<Card.Header class="border-b pb-(--card-spacing)">
 			<Card.Title>Outline</Card.Title>
@@ -1154,7 +1154,7 @@ Animate the message, not the `Item`, and use only transforms and opacity. The si
 					</HoverCard.Trigger>
 					<HoverCard.Content align="end" class="flex w-72 flex-col gap-0.5 p-1">
 						{#each questions as { id, text } (id)}
-							{@const current = `${id}` === visibility.currentAnchorId}
+							{const current = $derived(`${id}` === visibility.currentAnchorId)}
 							<Button
 								variant={current ? 'tonal' : 'text'}
 								size="sm"
@@ -1237,7 +1237,7 @@ Animate the message, not the `Item`, and use only transforms and opacity. The si
 </script>
 
 <MessageScroller.Provider defaultScrollPosition="start">
-	{@const scrollable = MessageScroller.useMessageScrollerScrollable()}
+	{const scrollable = MessageScroller.useMessageScrollerScrollable()}
 	<Card.Root variant="outlined" class="h-140 w-full max-w-sm gap-0 pb-0">
 		<Card.Header class="border-b pb-(--card-spacing)">
 			<Card.Title>Scroll status</Card.Title>

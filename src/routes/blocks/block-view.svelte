@@ -6,12 +6,13 @@
 	import openIcon from '@material-symbols/svg-600/rounded/open_in_new.svg?raw';
 	import tabletIcon from '@material-symbols/svg-600/rounded/tablet.svg?raw';
 	import terminalIcon from '@material-symbols/svg-600/rounded/terminal.svg?raw';
-	import type { Attachment } from 'svelte/attachments';
 	import { Button } from '#lib/components/ui/button/index.js';
 	import { Icon } from '#lib/components/ui/icon/index.js';
 	import * as ToggleGroup from '#lib/components/ui/toggle-group/index.js';
 	import { siteConfig } from '#lib/config.js';
+	import { Copy } from '#lib/copy.svelte.js';
 	import { siteTheme } from '#lib/site-theme.svelte.js';
+	import { whenNear } from '#lib/when-near.js';
 	import type { Block } from './blocks.js';
 
 	let { name, title, description }: Block = $props();
@@ -25,30 +26,7 @@
 	let width = $state('100%');
 	let near = $state(false);
 	let loaded = $state(false);
-	let copied = $state(false);
-
-	const whenNear: Attachment = (node) => {
-		const observer = new IntersectionObserver(
-			([entry]) => {
-				if (!entry.isIntersecting) return;
-				near = true;
-				observer.disconnect();
-			},
-			{ rootMargin: '200px' }
-		);
-		observer.observe(node);
-		return () => observer.disconnect();
-	};
-
-	function copy() {
-		navigator.clipboard
-			.writeText(`npx shadcn-svelte@latest add ${siteConfig.url}/r/${name}.json`)
-			.then(() => {
-				copied = true;
-				setTimeout(() => (copied = false), 2000);
-			})
-			.catch(() => {});
-	}
+	const copy = new Copy();
 
 	/** The light or dark mode is shared through local storage, the colors are not. */
 	function onload(event: Event) {
@@ -69,9 +47,12 @@
 			<p class="type-body-lg text-on-surface-variant">{description}</p>
 		</header>
 		<div class="flex items-center gap-2">
-			<Button variant="tonal" onclick={copy}>
-				<Icon icon={copied ? checkIcon : terminalIcon} />
-				{copied ? 'Copied' : 'Copy command'}
+			<Button
+				variant="tonal"
+				onclick={() => copy.write(`npx shadcn-svelte@latest add ${siteConfig.url}/r/${name}.json`)}
+			>
+				<Icon icon={copy.copied ? checkIcon : terminalIcon} />
+				{copy.copied ? 'Copied' : 'Copy command'}
 			</Button>
 			<Button
 				variant="text"
@@ -108,7 +89,7 @@
 	<div
 		class="mx-auto h-200 max-w-full overflow-hidden rounded-3xl bg-surface-container ring-1 ring-outline-variant transition-[width] spring"
 		style:width
-		{@attach whenNear}
+		{@attach whenNear(() => (near = true))}
 	>
 		{#if near}
 			<iframe

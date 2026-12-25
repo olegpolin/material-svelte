@@ -49,7 +49,7 @@ description: An agent's to-do list, split into what is left and what is done.
 			<Trace.CollapsibleContent>
 				<Trace.Root>
 					{#each items as todo, index (todo)}
-						{@const current = !completed && index === 0}
+						{const current = $derived(!completed && index === 0)}
 						<Trace.Line status={current && running ? 'running' : undefined}>
 							<Trace.Icon>
 								<Icon

@@ -28,7 +28,7 @@ description: A source inside a sentence that shows its details on hover.
 </script>
 
 {#snippet citation({ url, title, description }: (typeof sources)[keyof typeof sources])}
-	{@const { hostname } = new URL(url)}
+	{const { hostname } = $derived(new URL(url))}
 	<HoverCard.Root openDelay={10} closeDelay={100}>
 		<HoverCard.Trigger>
 			{#snippet child({ props })}
