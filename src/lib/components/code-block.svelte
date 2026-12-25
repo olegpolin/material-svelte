@@ -17,15 +17,15 @@
 </script>
 
 {#if Demo}
-	<div data-slot="component-preview" class="mt-4 mb-12 flex flex-col gap-0.5">
+	<div data-slot="component-preview" class="mt-4 mb-12 flex flex-col">
 		<div
-			class="flex min-h-72 items-center justify-center overflow-x-auto rounded-t-2xl rounded-b-xs bg-surface-container-low p-6 sm:p-10"
+			class="flex min-h-72 items-center justify-center overflow-x-auto rounded-t-2xl border border-b-0 p-6 sm:p-10"
 		>
 			<Demo />
 		</div>
 		<div
 			class={[
-				'relative overflow-hidden rounded-t-xs rounded-b-2xl bg-surface-container',
+				'relative overflow-hidden rounded-b-2xl bg-surface-container',
 				!expanded && 'max-h-28'
 			]}
 		>
