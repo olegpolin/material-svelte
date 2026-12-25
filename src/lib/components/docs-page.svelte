@@ -60,7 +60,7 @@
 <div class="flex">
 	<article class="mx-auto flex w-full max-w-2xl min-w-0 flex-col gap-8 px-4 py-8 sm:px-6 lg:py-14">
 		<header class="flex flex-col gap-4">
-			<h1 class="type-display-sm type-emphasized sm:type-display-md">{title}</h1>
+			<h1 class="type-display-sm type-emphasized sm:type-display-md sm:type-emphasized">{title}</h1>
 			<p class="type-title-lg text-balance text-on-surface-variant">{description}</p>
 			{#if links.length}
 				<div class="flex flex-wrap gap-2 pt-2">
