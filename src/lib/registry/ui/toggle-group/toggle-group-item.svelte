@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { ToggleGroup as ToggleGroupPrimitive } from 'bits-ui';
 	import { type ToggleVariants, toggleVariants } from '#lib/components/ui/toggle/index.js';
+	import { ripple } from '#lib/registry/lib/ripple.js';
 	import { cn } from '#lib/utils.js';
 	import { getToggleGroupCtx } from './toggle-group.svelte';
 
@@ -8,12 +9,16 @@
 		ref = $bindable(null),
 		value = $bindable(),
 		class: className,
-		size,
 		variant,
+		size,
+		shape,
+		width,
 		...restProps
 	}: ToggleGroupPrimitive.ItemProps & ToggleVariants = $props();
 
 	const ctx = getToggleGroupCtx();
+	const connected = $derived(ctx.spacing === 0);
+	const itemShape = $derived(ctx.shape || shape);
 </script>
 
 <ToggleGroupPrimitive.Item
@@ -21,15 +26,23 @@
 	data-slot="toggle-group-item"
 	data-variant={ctx.variant || variant}
 	data-size={ctx.size || size}
+	data-width={width}
 	data-spacing={ctx.spacing}
 	class={cn(
-		'shrink-0 group-data-[spacing=0]/toggle-group:rounded-none group-data-[spacing=0]/toggle-group:px-2 focus:z-10 focus-visible:z-10 group-data-[spacing=0]/toggle-group:has-data-[icon=inline-end]:pr-1.5 group-data-[spacing=0]/toggle-group:has-data-[icon=inline-start]:pl-1.5 group-data-horizontal/toggle-group:data-[spacing=0]:first:rounded-l-lg group-data-vertical/toggle-group:data-[spacing=0]:first:rounded-t-lg group-data-horizontal/toggle-group:data-[spacing=0]:last:rounded-r-lg group-data-vertical/toggle-group:data-[spacing=0]:last:rounded-b-lg group-data-horizontal/toggle-group:data-[spacing=0]:data-[variant=outline]:border-l-0 group-data-vertical/toggle-group:data-[spacing=0]:data-[variant=outline]:border-t-0 group-data-horizontal/toggle-group:data-[spacing=0]:data-[variant=outline]:first:border-l group-data-vertical/toggle-group:data-[spacing=0]:data-[variant=outline]:first:border-t',
 		toggleVariants({
 			variant: ctx.variant || variant,
-			size: ctx.size || size
+			size: ctx.size || size,
+			shape: itemShape
 		}),
+		'focus-visible:z-10',
+		connected &&
+			'min-w-12 grow [--corner-pressed:calc(var(--corner-inner)-4px)] [--corner:var(--corner-inner)] data-[state=on]:[--corner:var(--corner-full)]',
+		connected &&
+			itemShape === 'round' &&
+			'group-data-horizontal/toggle-group:first:rounded-s-(--corner-full) group-data-vertical/toggle-group:first:rounded-t-(--corner-full) group-data-horizontal/toggle-group:last:rounded-e-(--corner-full) group-data-vertical/toggle-group:last:rounded-b-(--corner-full)',
 		className
 	)}
 	{value}
+	{@attach ripple}
 	{...restProps}
 />

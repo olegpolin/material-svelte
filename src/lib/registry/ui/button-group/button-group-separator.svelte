@@ -16,7 +16,7 @@
 	data-slot="button-group-separator"
 	{orientation}
 	class={cn(
-		'relative self-stretch bg-input data-horizontal:mx-px data-horizontal:w-auto data-vertical:my-px data-vertical:h-auto',
+		'relative self-stretch bg-outline-variant data-horizontal:mx-2 data-horizontal:w-auto data-vertical:my-2 data-vertical:h-auto',
 		className
 	)}
 	{...restProps}

@@ -1,11 +1,8 @@
 <script lang="ts" module>
 	import { getContext, setContext } from 'svelte';
-	import { toggleVariants } from '#lib/components/ui/toggle/index.js';
-	import type { VariantProps } from 'tailwind-variants';
+	import type { ToggleVariants } from '#lib/components/ui/toggle/index.js';
 
-	type ToggleVariants = VariantProps<typeof toggleVariants>;
-
-	interface ToggleGroupContext extends ToggleVariants {
+	interface ToggleGroupContext extends Omit<ToggleVariants, 'width'> {
 		spacing?: number;
 		orientation?: 'horizontal' | 'vertical';
 	}
@@ -21,19 +18,22 @@
 
 <script lang="ts">
 	import { ToggleGroup as ToggleGroupPrimitive } from 'bits-ui';
+	import { pressWidth } from '#lib/components/ui/button-group/index.js';
 	import { cn } from '#lib/utils.js';
 
 	let {
 		ref = $bindable(null),
 		value = $bindable(),
 		class: className,
-		size = 'default',
+		variant = 'filled',
+		size = 'sm',
+		shape = 'round',
 		spacing = 0,
 		orientation = 'horizontal',
-		variant = 'default',
 		...restProps
 	}: ToggleGroupPrimitive.RootProps &
-		ToggleVariants & {
+		Omit<ToggleVariants, 'width'> & {
+			/** Space between the items. They are connected when it is 0. */
 			spacing?: number;
 			orientation?: 'horizontal' | 'vertical';
 		} = $props();
@@ -44,6 +44,9 @@
 		},
 		get size() {
 			return size;
+		},
+		get shape() {
+			return shape;
 		},
 		get spacing() {
 			return spacing;
@@ -68,8 +71,9 @@ get along, so we shut typescript up by casting `value` to `never`.
 	data-spacing={spacing}
 	style={`--gap: ${spacing}`}
 	class={cn(
-		'group/toggle-group flex w-fit flex-row items-center gap-[--spacing(var(--gap))] rounded-lg data-[size=sm]:rounded-[min(var(--radius-md),10px)] data-vertical:flex-col data-vertical:items-stretch',
+		'group/toggle-group flex w-fit items-center gap-[--spacing(var(--gap))] data-[spacing=0]:gap-0.5 data-vertical:flex-col data-vertical:items-stretch',
 		className
 	)}
+	{@attach spacing > 0 && orientation === 'horizontal' && pressWidth}
 	{...restProps}
 />

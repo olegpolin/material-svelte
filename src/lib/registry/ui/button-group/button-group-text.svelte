@@ -15,7 +15,7 @@
 	const mergedProps = $derived({
 		...restProps,
 		class: cn(
-			"bg-muted gap-2 rounded-lg border px-2.5 text-sm font-medium [&_svg:not([class*='size-'])]:size-4 flex items-center [&_svg]:pointer-events-none",
+			"flex items-center gap-2 rounded-xl bg-surface-container-highest px-4 type-label-lg text-on-surface-variant [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-5",
 			className
 		),
 		'data-slot': 'button-group-text'

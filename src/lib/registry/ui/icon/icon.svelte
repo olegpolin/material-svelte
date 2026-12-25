@@ -17,10 +17,12 @@
 
 <svg
 	{viewBox}
+	width="24"
+	height="24"
 	fill="currentColor"
 	aria-hidden="true"
 	data-slot="icon"
-	class={cn('size-6 shrink-0', className)}
+	class={cn('shrink-0', className)}
 	{...restProps}
 >
 	{@html content}
