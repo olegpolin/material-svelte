@@ -13,6 +13,7 @@
 	import Seo from '#lib/components/seo.svelte';
 	import { siteConfig } from '#lib/config.js';
 	import { docsNav } from '#lib/navigation.js';
+	import { items } from '../../../registry.json';
 	import { Button } from '#lib/components/ui/button/index.js';
 	import { Icon } from '#lib/components/ui/icon/index.js';
 
@@ -40,7 +41,9 @@
 	const index = $derived(pages.findIndex(({ href }) => href === page.url.pathname));
 	const previous = $derived(pages[index - 1]);
 	const next = $derived(pages[index + 1]);
-	const component = $derived(page.url.pathname.match(/^\/docs\/components\/(.+)/)?.[1]);
+	const source = $derived(
+		items.find(({ name }) => page.url.pathname === `/docs/components/${name}`)?.files[0]?.path
+	);
 	const headings = $derived(plugin_data?.toc?.headings ?? []);
 	const links = $derived(
 		[
@@ -49,7 +52,7 @@
 			{ title: 'API reference', href: api },
 			{
 				title: 'Source',
-				href: component && `${siteConfig.github}/tree/main/src/lib/registry/ui/${component}`
+				href: source && `${siteConfig.github}/tree/main/${source.replace(/\/[^/]+$/, '')}`
 			}
 		].filter(({ href }) => href)
 	);
