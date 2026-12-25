@@ -1,8 +1,9 @@
 <script lang="ts">
+	import arrowDropDownIcon from '@material-symbols/svg-600/rounded/arrow_drop_down.svg?raw';
 	import { Calendar as CalendarPrimitive } from 'bits-ui';
 	import { Icon } from '#lib/components/ui/icon/index.js';
-	import keyboardArrowDownIcon from '@material-symbols/svg-600/rounded/keyboard_arrow_down.svg?raw';
 	import { cn, type WithoutChildrenOrChild } from '#lib/utils.js';
+	import { select, selectButton, selectOption } from './select.js';
 
 	let {
 		ref = $bindable(null),
@@ -13,15 +14,10 @@
 	}: WithoutChildrenOrChild<CalendarPrimitive.MonthSelectProps> = $props();
 </script>
 
-<span
-	class={cn(
-		'relative flex rounded-md border border-input shadow-xs has-focus:border-ring has-focus:ring-[3px] has-focus:ring-ring/50',
-		className
-	)}
->
+<span class={cn(selectButton, className)}>
 	<CalendarPrimitive.MonthSelect
 		bind:ref
-		class="absolute inset-0 bg-background opacity-0 dark:bg-popover dark:text-popover-foreground"
+		class={[select, '[&::picker(select)]:min-w-28 [&:open::picker(select)]:grid']}
 		{...restProps}
 	>
 		{#snippet child({ props, monthItems, selectedMonthItem })}
@@ -32,18 +28,19 @@
 						selected={value !== undefined
 							? monthItem.value === value
 							: monthItem.value === selectedMonthItem?.value}
+						class={[
+							selectOption,
+							'min-h-11 gap-2 rounded-xs px-3 type-label-lg first:rounded-t-md last:rounded-b-md checked:rounded-md checked:bg-tertiary-container checked:text-on-tertiary-container [&:not(:checked)::checkmark]:hidden'
+						]}
 					>
 						{monthItem.label}
 					</option>
 				{/each}
 			</select>
-			<span
-				class="flex h-(--cell-size) items-center gap-1 rounded-md ps-2 pe-1 text-sm font-medium select-none [&>svg]:size-3.5 [&>svg]:text-muted-foreground"
-				aria-hidden="true"
-			>
+			<span aria-hidden="true">
 				{monthItems.find((item) => item.value === value)?.label || selectedMonthItem?.label}
-				<Icon icon={keyboardArrowDownIcon} class={cn('size-4', className)} />
 			</span>
+			<Icon icon={arrowDropDownIcon} class="size-4.5" />
 		{/snippet}
 	</CalendarPrimitive.MonthSelect>
 </span>

@@ -1,8 +1,9 @@
 <script lang="ts">
+	import arrowDropDownIcon from '@material-symbols/svg-600/rounded/arrow_drop_down.svg?raw';
 	import { Calendar as CalendarPrimitive } from 'bits-ui';
 	import { Icon } from '#lib/components/ui/icon/index.js';
-	import keyboardArrowDownIcon from '@material-symbols/svg-600/rounded/keyboard_arrow_down.svg?raw';
 	import { cn, type WithoutChildrenOrChild } from '#lib/utils.js';
+	import { select, selectButton, selectOption } from './select.js';
 
 	let {
 		ref = $bindable(null),
@@ -10,17 +11,17 @@
 		value,
 		...restProps
 	}: WithoutChildrenOrChild<CalendarPrimitive.YearSelectProps> = $props();
+
+	const currentYear = new Date().getFullYear();
 </script>
 
-<span
-	class={cn(
-		'relative flex rounded-md border border-input shadow-xs has-focus:border-ring has-focus:ring-[3px] has-focus:ring-ring/50',
-		className
-	)}
->
+<span class={cn(selectButton, className)}>
 	<CalendarPrimitive.YearSelect
 		bind:ref
-		class="absolute inset-0 opacity-0 dark:bg-popover dark:text-popover-foreground"
+		class={[
+			select,
+			'[&::picker(select)]:gap-y-4 [&::picker(select)]:p-3 [&:open::picker(select)]:grid [&:open::picker(select)]:grid-cols-3'
+		]}
 		{...restProps}
 	>
 		{#snippet child({ props, yearItems, selectedYearItem })}
@@ -31,18 +32,20 @@
 						selected={value !== undefined
 							? yearItem.value === value
 							: yearItem.value === selectedYearItem?.value}
+						class={[
+							selectOption,
+							'h-9 w-18 justify-center rounded-full type-body-lg checked:bg-primary checked:text-on-primary [&::checkmark]:hidden',
+							yearItem.value === currentYear && 'not-checked:text-primary not-checked:inset-ring'
+						]}
 					>
 						{yearItem.label}
 					</option>
 				{/each}
 			</select>
-			<span
-				class="flex h-(--cell-size) items-center gap-1 rounded-md ps-2 pe-1 text-sm font-medium select-none [&>svg]:size-3.5 [&>svg]:text-muted-foreground"
-				aria-hidden="true"
-			>
+			<span aria-hidden="true">
 				{yearItems.find((item) => item.value === value)?.label || selectedYearItem?.label || value}
-				<Icon icon={keyboardArrowDownIcon} class={cn('size-4', className)} />
 			</span>
+			<Icon icon={arrowDropDownIcon} class="size-4.5" />
 		{/snippet}
 	</CalendarPrimitive.YearSelect>
 </span>

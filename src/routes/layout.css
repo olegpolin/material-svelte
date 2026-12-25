@@ -281,10 +281,10 @@
 	--color-input: var(--outline);
 	--color-ring: var(--secondary);
 	--color-chart-1: var(--primary);
-	--color-chart-2: var(--tertiary);
-	--color-chart-3: var(--secondary);
-	--color-chart-4: var(--inverse-primary);
-	--color-chart-5: var(--outline);
+	--color-chart-2: color-mix(in oklab, var(--tertiary), var(--tertiary-container));
+	--color-chart-3: color-mix(in oklab, var(--primary), var(--on-surface));
+	--color-chart-4: color-mix(in oklab, var(--secondary) 65%, var(--secondary-container));
+	--color-chart-5: var(--inverse-primary);
 	--color-sidebar: var(--surface-container);
 	--color-sidebar-foreground: var(--on-surface-variant);
 	--color-sidebar-primary: var(--primary);

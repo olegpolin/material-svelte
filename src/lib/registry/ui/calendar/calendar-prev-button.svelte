@@ -1,8 +1,9 @@
 <script lang="ts">
-	import { Calendar as CalendarPrimitive } from 'bits-ui';
-	import { Icon } from '#lib/components/ui/icon/index.js';
 	import chevronLeftIcon from '@material-symbols/svg-600/rounded/chevron_left.svg?raw';
+	import { Calendar as CalendarPrimitive } from 'bits-ui';
 	import { buttonVariants, type ButtonVariant } from '#lib/components/ui/button/index.js';
+	import { Icon } from '#lib/components/ui/icon/index.js';
+	import { ripple } from '#lib/registry/lib/ripple.js';
 	import { cn } from '#lib/utils.js';
 
 	let {
@@ -16,23 +17,15 @@
 	} = $props();
 </script>
 
-{#snippet Fallback()}
-	<Icon icon={chevronLeftIcon} class={cn('cn-rtl-flip size-4', className)} />
-{/snippet}
-
 <CalendarPrimitive.PrevButton
 	bind:ref
-	class={cn(
-		buttonVariants({ variant }),
-		'size-(--cell-size) bg-transparent p-0 select-none disabled:opacity-50',
-		'rtl:rotate-180',
-		className
-	)}
+	class={cn(buttonVariants({ variant, size: 'icon-sm' }), 'rtl:rotate-180', className)}
+	{@attach ripple}
 	{...restProps}
 >
 	{#if children}
-		{@render children?.()}
+		{@render children()}
 	{:else}
-		{@render Fallback()}
+		<Icon icon={chevronLeftIcon} />
 	{/if}
 </CalendarPrimitive.PrevButton>

@@ -64,13 +64,13 @@
 {:else if captionLayout === 'dropdown-months'}
 	{@render MonthSelect()}
 	{#if placeholder}
-		{formatYear(placeholder)}
+		<span class="px-3">{formatYear(placeholder)}</span>
 	{/if}
 {:else if captionLayout === 'dropdown-years'}
 	{#if placeholder}
-		{formatMonth(placeholder)}
+		<span class="px-3">{formatMonth(placeholder)}</span>
 	{/if}
 	{@render YearSelect()}
 {:else}
-	{formatMonth(month)} {formatYear(month)}
+	<span class="px-3">{formatMonth(month)} {formatYear(month)}</span>
 {/if}

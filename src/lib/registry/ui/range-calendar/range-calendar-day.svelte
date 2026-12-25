@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { RangeCalendar as RangeCalendarPrimitive } from 'bits-ui';
+	import { ripple } from '#lib/registry/lib/ripple.js';
 	import { cn } from '#lib/utils.js';
 
 	let {
@@ -12,25 +13,15 @@
 <RangeCalendarPrimitive.Day
 	bind:ref
 	class={cn(
-		'flex size-(--cell-size) flex-col items-center justify-center gap-1 rounded-(--cell-radius) p-0 leading-none font-normal whitespace-nowrap select-none',
-		'not-data-selected:hover:bg-accent/50 not-data-selected:hover:text-accent-foreground',
-		'data-[range-middle]:rounded-none [&[data-today]:not([data-selected])]:bg-accent [&[data-today]:not([data-selected])]:text-accent-foreground [&[data-today][data-disabled]]:text-muted-foreground',
-		// range Start
-		'data-[range-start]:bg-primary data-[range-start]:text-primary-foreground data-[range-start]:hover:text-foreground',
-		// range End
-		'data-[range-end]:bg-primary data-[range-end]:text-primary-foreground data-[range-end]:hover:text-foreground',
-		// Outside months
-		'[&[data-outside-month]:not([data-selected])]:text-muted-foreground [&[data-outside-month]:not([data-selected])]:hover:text-accent-foreground',
-		// Disabled
-		'data-[disabled]:pointer-events-none data-[disabled]:text-muted-foreground data-[disabled]:opacity-50',
-		// Unavailable
-		'data-[unavailable]:line-through',
-		'dark:data-[range-middle]:hover:bg-accent/0',
-		// focus
-		'focus:relative focus:border-ring focus:ring-ring/50',
-		// inner spans
-		'[&>span]:text-xs [&>span]:opacity-70',
+		'state-layer flex size-[calc(var(--cell-size)-8px)] cursor-pointer flex-col items-center justify-center rounded-full type-body-lg whitespace-nowrap text-on-surface focus-ring transition-colors effects-fast outline-none select-none data-highlighted:not-hover:not-focus-visible:[--state-opacity:0%]',
+		'data-outside-month:text-on-surface-variant',
+		'data-today:inset-ring data-today:inset-ring-primary data-today:not-data-selected:text-primary',
+		'data-range-middle:text-on-secondary-container',
+		'data-range-end:bg-primary data-range-end:text-on-primary data-range-start:bg-primary data-range-start:text-on-primary',
+		'data-unavailable:text-on-surface/38 data-unavailable:line-through data-disabled:pointer-events-none data-disabled:text-on-surface/38! data-disabled:inset-ring-on-surface/12',
+		'[&>span]:type-label-sm',
 		className
 	)}
+	{@attach ripple}
 	{...restProps}
 />

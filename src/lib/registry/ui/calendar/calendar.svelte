@@ -16,7 +16,7 @@
 	import CalendarNav from './calendar-nav.svelte';
 	import CalendarNextButton from './calendar-next-button.svelte';
 	import CalendarPrevButton from './calendar-prev-button.svelte';
-	import type { ButtonVariant } from '../button/button.svelte';
+	import type { ButtonVariant } from '#lib/components/ui/button/index.js';
 	import type { Snippet } from 'svelte';
 
 	let {
@@ -24,7 +24,7 @@
 		value = $bindable(),
 		placeholder = $bindable(),
 		class: className,
-		weekdayFormat = 'short',
+		weekdayFormat = 'narrow',
 		buttonVariant = 'text',
 		captionLayout = 'label',
 		locale = 'en-US',
@@ -63,7 +63,8 @@ get along, so we shut typescript up by casting `value` to `never`.
 	{weekdayFormat}
 	{disableDaysOutsideMonth}
 	class={cn(
-		'group/calendar bg-background p-2 [--cell-radius:var(--radius-md)] [--cell-size:--spacing(7)] in-data-[slot=card-content]:bg-transparent in-data-[slot=popover-content]:bg-transparent',
+		'group/calendar w-fit max-w-full rounded-2xl bg-surface-container-high px-3 pt-1 pb-3 [--cell-size:48px] in-data-[slot=card-content]:bg-transparent in-data-[slot=dialog-content]:bg-transparent in-data-[slot=popover-content]:bg-transparent',
+		disableDaysOutsideMonth && '**:data-outside-month:invisible',
 		className
 	)}
 	{locale}
@@ -96,15 +97,13 @@ get along, so we shut typescript up by casting `value` to `never`.
 						<CalendarGridHead>
 							<CalendarGridRow class="select-none">
 								{#each weekdays as weekday, i (i)}
-									<CalendarHeadCell>
-										{weekday.slice(0, 2)}
-									</CalendarHeadCell>
+									<CalendarHeadCell>{weekday}</CalendarHeadCell>
 								{/each}
 							</CalendarGridRow>
 						</CalendarGridHead>
 						<CalendarGridBody>
 							{#each month.weeks as weekDates (weekDates)}
-								<CalendarGridRow class="mt-2 w-full">
+								<CalendarGridRow>
 									{#each weekDates as date (date)}
 										<CalendarCell {date} month={month.value}>
 											{#if day}

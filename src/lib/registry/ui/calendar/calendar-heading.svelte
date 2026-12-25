@@ -11,6 +11,6 @@
 
 <CalendarPrimitive.Heading
 	bind:ref
-	class={cn('px-(--cell-size) text-sm font-medium', className)}
+	class={cn('px-3 type-label-lg text-on-surface-variant', className)}
 	{...restProps}
 />

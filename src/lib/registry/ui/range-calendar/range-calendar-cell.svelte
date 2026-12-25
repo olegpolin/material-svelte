@@ -12,7 +12,11 @@
 <RangeCalendarPrimitive.Cell
 	bind:ref
 	class={cn(
-		'relative size-(--cell-size) p-0 text-center text-sm focus-within:z-20 data-[range-middle]:rounded-e-(--cell-radius) [&:first-child[data-selected]_[data-bits-day]]:rounded-s-(--cell-radius) [&:has([data-range-end])]:rounded-e-(--cell-radius) dark:[&:has([data-range-end])]:hover:bg-accent [&:has([data-range-middle])]:rounded-none [&:has([data-range-middle])]:bg-accent first:[&:has([data-range-middle])]:rounded-s-(--cell-radius) last:[&:has([data-range-middle])]:rounded-e-(--cell-radius) dark:[&:has([data-range-middle])]:hover:bg-accent/50 [&:has([data-range-start])]:rounded-s-(--cell-radius) dark:[&:has([data-range-start])]:hover:bg-accent [&:has([data-selected])]:bg-accent [&:last-child[data-selected]_[data-bits-day]]:rounded-e-(--cell-radius)',
+		'relative flex h-(--cell-size) w-(--cell-size) min-w-10 items-center justify-center p-0 focus-within:z-1',
+		// The band behind the range. It is as high as the days and rounded where it wraps.
+		'before:absolute before:-inset-x-px before:inset-y-1 first:before:start-1 first:before:rounded-s-full last:before:end-1 last:before:rounded-e-full data-range-end:before:end-1/2 data-range-middle:before:bg-secondary-container data-range-start:before:start-1/2',
+		// Without this, a start date that has no end date yet would have half a band.
+		'data-range-end:before:bg-secondary-container group-has-[[data-range-end],[data-range-middle]]/calendar:data-range-start:before:bg-secondary-container',
 		className
 	)}
 	{...restProps}
