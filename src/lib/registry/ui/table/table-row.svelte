@@ -1,6 +1,6 @@
 <script lang="ts">
-	import { cn, type WithElementRef } from '#lib/utils.js';
 	import type { HTMLAttributes } from 'svelte/elements';
+	import { cn, type WithElementRef } from '#lib/utils.js';
 
 	let {
 		ref = $bindable(null),
@@ -14,7 +14,7 @@
 	bind:this={ref}
 	data-slot="table-row"
 	class={cn(
-		'border-b transition-colors hover:bg-muted/50 has-aria-expanded:bg-muted/50 data-[state=selected]:bg-muted',
+		'border-b border-outline-variant transition-colors effects-fast hover:bg-on-surface/8 has-aria-expanded:bg-on-surface/8 data-[state=selected]:bg-secondary-container data-[state=selected]:text-on-secondary-container',
 		className
 	)}
 	{...restProps}

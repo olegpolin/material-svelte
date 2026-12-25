@@ -12,6 +12,9 @@
 <AccordionPrimitive.Item
 	bind:ref
 	data-slot="accordion-item"
-	class={cn('not-last:border-b', className)}
+	class={cn(
+		'overflow-hidden rounded-xs bg-surface-container transition-[border-radius] spring-fast first:rounded-t-lg last:rounded-b-lg data-open:rounded-lg',
+		className
+	)}
 	{...restProps}
 />

@@ -12,16 +12,22 @@
 	} = $props();
 </script>
 
+<!-- With a handle, the resizer is a gap between the panes. Without, it is a divider. -->
 <ResizablePrimitive.PaneResizer
 	bind:ref
 	data-slot="resizable-handle"
 	class={cn(
-		'relative flex w-px items-center justify-center bg-border after:absolute after:inset-y-0 after:left-1/2 after:w-1 after:-translate-x-1/2 focus-visible:ring-1 focus-visible:ring-ring focus-visible:ring-offset-1 focus-visible:outline-hidden data-[direction=vertical]:h-px data-[direction=vertical]:w-full data-[direction=vertical]:after:left-0 data-[direction=vertical]:after:h-1 data-[direction=vertical]:after:w-full data-[direction=vertical]:after:translate-x-0 data-[direction=vertical]:after:-translate-y-1/2 [&[data-direction=vertical]>div]:rotate-90',
+		'group/resizable-handle relative flex shrink-0 items-center justify-center outline-none',
+		withHandle
+			? 'w-6 data-[direction=vertical]:h-6 data-[direction=vertical]:w-full'
+			: 'w-px bg-outline-variant transition-[background-color,box-shadow] effects after:absolute after:-inset-x-1.5 after:inset-y-0 hover:bg-outline focus-visible:bg-secondary focus-visible:ring-1 focus-visible:ring-secondary data-[active=pointer]:bg-on-surface data-[direction=vertical]:h-px data-[direction=vertical]:w-full data-[direction=vertical]:after:inset-x-0 data-[direction=vertical]:after:-inset-y-1.5',
 		className
 	)}
 	{...restProps}
 >
 	{#if withHandle}
-		<div class="z-10 flex h-6 w-1 shrink-0 rounded-lg bg-border"></div>
+		<div
+			class="h-12 w-1 rounded-[6px] bg-outline outline-offset-2 transition-[width,height,background-color] spring-fast group-focus-visible/resizable-handle:outline-3 group-focus-visible/resizable-handle:outline-secondary group-data-[active=pointer]/resizable-handle:h-13 group-data-[active=pointer]/resizable-handle:w-3 group-data-[active=pointer]/resizable-handle:bg-on-surface group-data-[direction=vertical]/resizable-handle:h-1 group-data-[direction=vertical]/resizable-handle:w-12 group-data-[direction=vertical]/resizable-handle:group-data-[active=pointer]/resizable-handle:h-3 group-data-[direction=vertical]/resizable-handle:group-data-[active=pointer]/resizable-handle:w-13"
+		></div>
 	{/if}
 </ResizablePrimitive.PaneResizer>

@@ -19,8 +19,8 @@
 	role="group"
 	aria-roledescription="slide"
 	class={cn(
-		'min-w-0 shrink-0 grow-0 basis-full',
-		emblaCtx.orientation === 'horizontal' ? 'ps-4' : 'pt-4',
+		'relative min-w-0 shrink-0 grow-0 basis-(--carousel-item) overflow-hidden rounded-2xl last:me-(--carousel-end)',
+		emblaCtx.options?.loop && (emblaCtx.orientation === 'horizontal' ? 'last:me-2' : 'last:mb-2'),
 		className
 	)}
 	data-embla-slide=""

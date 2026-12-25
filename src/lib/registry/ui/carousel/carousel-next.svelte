@@ -1,10 +1,10 @@
 <script lang="ts">
-	import { Icon } from '#lib/components/ui/icon/index.js';
 	import chevronRightIcon from '@material-symbols/svg-600/rounded/chevron_right.svg?raw';
-	import { Button, type ButtonProps as Props } from '#lib/components/ui/button/index.js';
+	import type { WithoutChildren } from 'bits-ui';
+	import { Button, type ButtonProps } from '#lib/components/ui/button/index.js';
+	import { Icon } from '#lib/components/ui/icon/index.js';
 	import { cn } from '#lib/utils.js';
 	import { getEmblaContext } from './context.js';
-	import type { WithoutChildren } from 'bits-ui';
 
 	let {
 		ref = $bindable(null),
@@ -12,7 +12,7 @@
 		variant = 'outlined',
 		size = 'icon-sm',
 		...restProps
-	}: WithoutChildren<Props> = $props();
+	}: WithoutChildren<ButtonProps> = $props();
 
 	const emblaCtx = getEmblaContext('<Carousel.Next/>');
 </script>
@@ -24,7 +24,7 @@
 	aria-disabled={!emblaCtx.canScrollNext}
 	disabled={!emblaCtx.canScrollNext}
 	class={cn(
-		'absolute touch-manipulation rounded-full',
+		'absolute touch-manipulation',
 		emblaCtx.orientation === 'horizontal'
 			? 'inset-y-0 -end-12 my-auto'
 			: 'start-1/2 -bottom-12 -translate-x-1/2 rotate-90',
@@ -35,6 +35,6 @@
 	bind:ref
 	{...restProps}
 >
-	<Icon icon={chevronRightIcon} class="cn-rtl-flip" />
+	<Icon icon={chevronRightIcon} class="rtl:rotate-180" />
 	<span class="sr-only">Next slide</span>
 </Button>

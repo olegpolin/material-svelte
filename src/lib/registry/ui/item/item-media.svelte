@@ -1,14 +1,18 @@
 <script lang="ts" module>
-	import { tv, type VariantProps } from 'tailwind-variants';
+	import type { HTMLAttributes } from 'svelte/elements';
+	import { type VariantProps, tv } from 'tailwind-variants';
+	import { cn, type WithElementRef } from '#lib/utils.js';
 
 	export const itemMediaVariants = tv({
-		base: 'gap-2 group-has-data-[slot=item-description]/item:translate-y-0.5 group-has-data-[slot=item-description]/item:self-start flex shrink-0 items-center justify-center [&_svg]:pointer-events-none',
+		base: 'flex shrink-0 items-center justify-center gap-2 text-on-surface-variant group-data-disabled/item:text-inherit group-data-selected/item:text-inherit [&_svg]:pointer-events-none',
 		variants: {
 			variant: {
-				default: 'bg-transparent',
-				icon: "[&_svg:not([class*='size-'])]:size-4",
+				default: '',
+				icon: "[&_svg:not([class*='size-'])]:size-5",
 				image:
-					'size-10 overflow-hidden rounded-sm group-data-[size=sm]/item:size-8 group-data-[size=xs]/item:size-6 [&_img]:size-full [&_img]:object-cover'
+					'size-14 overflow-hidden rounded-sm group-data-[size=sm]/item:size-10 group-data-[size=xs]/item:size-8 [&_img]:size-full [&_img]:object-cover',
+				video:
+					'h-14 w-25 overflow-hidden rounded-sm [&_:is(img,video)]:size-full [&_:is(img,video)]:object-cover'
 			}
 		},
 		defaultVariants: {
@@ -20,9 +24,6 @@
 </script>
 
 <script lang="ts">
-	import { cn, type WithElementRef } from '#lib/utils.js';
-	import type { HTMLAttributes } from 'svelte/elements';
-
 	let {
 		ref = $bindable(null),
 		class: className,

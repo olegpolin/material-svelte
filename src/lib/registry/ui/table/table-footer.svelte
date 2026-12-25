@@ -1,6 +1,6 @@
 <script lang="ts">
-	import { cn, type WithElementRef } from '#lib/utils.js';
 	import type { HTMLAttributes } from 'svelte/elements';
+	import { cn, type WithElementRef } from '#lib/utils.js';
 
 	let {
 		ref = $bindable(null),
@@ -13,7 +13,10 @@
 <tfoot
 	bind:this={ref}
 	data-slot="table-footer"
-	class={cn('border-t bg-muted/50 font-medium [&>tr]:last:border-b-0', className)}
+	class={cn(
+		'border-t border-outline-variant type-title-sm [&_tr]:border-0 [&_tr]:hover:bg-transparent',
+		className
+	)}
 	{...restProps}
 >
 	{@render children?.()}

@@ -6,6 +6,7 @@ import Header from './card-header.svelte';
 import Title from './card-title.svelte';
 import Root from './card.svelte';
 
+export { cardVariants, type CardVariant } from './card.svelte';
 export {
 	Root,
 	Content,

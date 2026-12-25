@@ -14,6 +14,7 @@
 	const emblaCtx = getEmblaContext('<Carousel.Content/>');
 </script>
 
+<!-- svelte-ignore action_deprecated (Embla is only available as an action.) -->
 <div
 	data-slot="carousel-content"
 	class="overflow-hidden"
@@ -30,11 +31,7 @@
 >
 	<div
 		bind:this={ref}
-		class={cn(
-			'flex',
-			emblaCtx.orientation === 'horizontal' ? '-ms-4' : '-mt-4 flex-col',
-			className
-		)}
+		class={cn('flex gap-2', emblaCtx.orientation === 'vertical' && 'flex-col', className)}
 		data-embla-container=""
 		{...restProps}
 	>

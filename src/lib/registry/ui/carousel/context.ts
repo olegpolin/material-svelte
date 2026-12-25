@@ -18,13 +18,18 @@ type EmblaCarouselConfig = NonNullable<Parameters<typeof emblaCarouselSvelte>[1]
 export type CarouselOptions = EmblaCarouselConfig['options'];
 export type CarouselPlugins = EmblaCarouselConfig['plugins'];
 
-////
+/** Compose calls them multi-browse, hero, centered hero and uncontained carousels. */
+export type CarouselLayout = 'multi-browse' | 'hero' | 'centered-hero' | 'uncontained';
 
 export type CarouselProps = {
 	opts?: CarouselOptions;
 	plugins?: CarouselPlugins;
 	setApi?: (api: CarouselAPI | undefined) => void;
 	orientation?: 'horizontal' | 'vertical';
+	/** How items change their size while they scroll. Only for horizontal carousels. */
+	layout?: CarouselLayout;
+	/** Preferred width of the large items in pixels. */
+	itemWidth?: number;
 } & WithElementRef<HTMLAttributes<HTMLDivElement>>;
 
 const EMBLA_CAROUSEL_CONTEXT = Symbol('EMBLA_CAROUSEL_CONTEXT');

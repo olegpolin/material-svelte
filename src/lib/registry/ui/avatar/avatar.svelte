@@ -5,11 +5,11 @@
 	let {
 		ref = $bindable(null),
 		loadingStatus = $bindable('loading'),
-		size = 'default',
+		size = 'md',
 		class: className,
 		...restProps
 	}: AvatarPrimitive.RootProps & {
-		size?: 'default' | 'sm' | 'lg';
+		size?: 'xs' | 'sm' | 'md' | 'lg';
 	} = $props();
 </script>
 
@@ -19,7 +19,7 @@
 	data-slot="avatar"
 	data-size={size}
 	class={cn(
-		'group/avatar relative flex size-8 shrink-0 rounded-full select-none after:absolute after:inset-0 after:rounded-full after:border after:border-border after:mix-blend-darken data-[size=lg]:size-10 data-[size=sm]:size-6 dark:after:mix-blend-lighten',
+		'group/avatar relative flex size-10 shrink-0 rounded-full select-none data-[size=lg]:size-14 data-[size=sm]:size-8 data-[size=xs]:size-6',
 		className
 	)}
 	{...restProps}

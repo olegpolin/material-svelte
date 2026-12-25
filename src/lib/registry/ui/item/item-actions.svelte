@@ -1,6 +1,6 @@
 <script lang="ts">
-	import { cn, type WithElementRef } from '#lib/utils.js';
 	import type { HTMLAttributes } from 'svelte/elements';
+	import { cn, type WithElementRef } from '#lib/utils.js';
 
 	let {
 		ref = $bindable(null),
@@ -13,7 +13,10 @@
 <div
 	bind:this={ref}
 	data-slot="item-actions"
-	class={cn('flex items-center gap-2', className)}
+	class={cn(
+		"flex shrink-0 items-center gap-2 type-label-sm text-on-surface-variant group-data-selected/item:text-inherit group-data-disabled/item:text-inherit [&_svg:not([class*='size-'])]:size-5",
+		className
+	)}
 	{...restProps}
 >
 	{@render children?.()}

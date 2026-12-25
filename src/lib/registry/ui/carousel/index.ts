@@ -4,6 +4,7 @@ import Next from './carousel-next.svelte';
 import Previous from './carousel-previous.svelte';
 import Root from './carousel.svelte';
 
+export type { CarouselAPI, CarouselLayout } from './context.js';
 export {
 	Root,
 	Content,

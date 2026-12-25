@@ -6,6 +6,7 @@
 		type EmblaContext,
 		setEmblaContext
 	} from './context.js';
+	import { keylines } from './keylines.js';
 
 	let {
 		ref = $bindable(null),
@@ -13,6 +14,8 @@
 		plugins = [],
 		setApi = () => {},
 		orientation = 'horizontal',
+		layout = 'uncontained',
+		itemWidth,
 		class: className,
 		children,
 		...restProps
@@ -27,7 +30,13 @@
 		canScrollNext: false,
 		canScrollPrev: false,
 		handleKeyDown,
-		options: opts,
+		options: {
+			align: 'start',
+			breakpoints: { '(prefers-reduced-motion: reduce)': { duration: 0 } },
+			// The closest match to the snap spring of Compose.
+			...(layout !== 'uncontained' && { duration: 14, skipSnaps: layout === 'multi-browse' }),
+			...opts
+		},
 		plugins,
 		onInit,
 		scrollSnaps: [],
@@ -54,6 +63,7 @@
 		carouselState.selectedIndex = carouselState.api.selectedScrollSnap();
 		carouselState.canScrollNext = carouselState.api.canScrollNext();
 		carouselState.canScrollPrev = carouselState.api.canScrollPrev();
+		carouselState.scrollSnaps = carouselState.api.scrollSnapList();
 	}
 
 	function handleKeyDown(e: KeyboardEvent) {
@@ -69,15 +79,19 @@
 	function onInit(event: CustomEvent<CarouselAPI>) {
 		carouselState.api = event.detail;
 		setApi(carouselState.api);
-
-		carouselState.scrollSnaps = carouselState.api.scrollSnapList();
-		carouselState.api.on('select', onSelect);
+		carouselState.api.on('select', onSelect).on('reInit', onSelect);
 		onSelect();
 	}
 
 	$effect(() => {
+		if (carouselState.api && layout !== 'uncontained') {
+			return keylines(carouselState.api, layout, itemWidth);
+		}
+	});
+
+	$effect(() => {
 		return () => {
-			carouselState.api?.off('select', onSelect);
+			carouselState.api?.off('select', onSelect).off('reInit', onSelect);
 		};
 	});
 </script>
@@ -85,9 +99,11 @@
 <div
 	bind:this={ref}
 	data-slot="carousel"
+	data-layout={layout}
 	class={cn('relative', className)}
 	role="region"
 	aria-roledescription="carousel"
+	style:--carousel-item={itemWidth || layout === 'multi-browse' ? `${itemWidth ?? 186}px` : '100%'}
 	{...restProps}
 >
 	{@render children?.()}

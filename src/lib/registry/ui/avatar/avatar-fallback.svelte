@@ -13,7 +13,7 @@
 	bind:ref
 	data-slot="avatar-fallback"
 	class={cn(
-		'flex size-full items-center justify-center rounded-full bg-muted text-sm text-muted-foreground group-data-[size=sm]/avatar:text-xs',
+		'flex size-full items-center justify-center rounded-[inherit] bg-primary-container type-title-md text-on-primary-container group-data-[size=lg]/avatar:type-title-lg group-data-[size=sm]/avatar:type-title-sm group-data-[size=xs]/avatar:type-label-sm',
 		className
 	)}
 	{...restProps}
