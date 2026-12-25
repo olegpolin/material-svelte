@@ -2,6 +2,7 @@
 	import checkIcon from '@material-symbols/svg-600/rounded/check.svg?raw';
 	import paletteIcon from '@material-symbols/svg-600/rounded/palette.svg?raw';
 	import type { SchemeVariant } from '#lib/color-scheme.js';
+	import { Copy } from '#lib/copy.svelte.js';
 	import { siteTheme, updateSiteTheme } from '#lib/site-theme.svelte.js';
 	import { ripple } from '#lib/registry/lib/ripple.js';
 	import { Button } from '#lib/components/ui/button/index.js';
@@ -23,13 +24,7 @@
 	const defaultCss = layoutCss.slice(layoutCss.indexOf(':root'), layoutCss.indexOf('@theme'));
 
 	const isCustom = $derived(!Object.values(colors).includes(siteTheme.color));
-	let copied = $state(false);
-
-	async function copy() {
-		await navigator.clipboard.writeText(siteTheme.css || defaultCss);
-		copied = true;
-		setTimeout(() => (copied = false), 2000);
-	}
+	const copy = new Copy();
 </script>
 
 {#snippet option(label: string, selected: boolean, onclick: () => void)}
@@ -96,6 +91,8 @@
 		</fieldset>
 	</div>
 	<div class="flex items-end">
-		<Button size="md" onclick={copy}>{copied ? 'Copied' : 'Copy CSS'}</Button>
+		<Button size="md" onclick={() => copy.write(siteTheme.css || defaultCss)}>
+			{copy.copied ? 'Copied' : 'Copy CSS'}
+		</Button>
 	</div>
 </div>
