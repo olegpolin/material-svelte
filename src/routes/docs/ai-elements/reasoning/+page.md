@@ -58,9 +58,9 @@ description: Shows an agent's thinking while it streams.
 			{/if}
 		</Message.Content>
 	</Message.Root>
-	{#if !running}<Button variant="outlined" size="sm" class="mt-auto self-start" onclick={replay}>
-			Replay
-		</Button>{/if}
+	{#if !running}
+		<Button variant="outlined" size="sm" class="mt-auto self-start" onclick={replay}>Replay</Button>
+	{/if}
 </div>
 ```
 

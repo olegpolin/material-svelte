@@ -36,7 +36,7 @@
 		</Field.Group>
 	</div>
 	<div class="flex flex-wrap items-center justify-end gap-2">
-		<Button variant="text" size="md">Sign in instead</Button>
+		<Button variant="text" size="md" href="##">Sign in instead</Button>
 		<Button type="submit" size="md">Next</Button>
 	</div>
 </form>

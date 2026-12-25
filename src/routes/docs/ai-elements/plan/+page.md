@@ -78,9 +78,9 @@ description: The steps an agent plans to take, and how far it is.
 			{/if}
 		</Message.Content>
 	</Message.Root>
-	{#if !running}<Button variant="outlined" size="sm" class="mt-auto self-start" onclick={replay}>
-			Replay
-		</Button>{/if}
+	{#if !running}
+		<Button variant="outlined" size="sm" class="mt-auto self-start" onclick={replay}>Replay</Button>
+	{/if}
 </div>
 ```
 

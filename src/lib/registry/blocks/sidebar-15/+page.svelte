@@ -19,7 +19,7 @@
 			<div class="grid h-48 place-items-center rounded-2xl bg-tertiary-container">
 				<div class="size-28 bg-tertiary" style:clip-path={cookie12Sided}></div>
 			</div>
-			<h1 class="px-2 pt-4 type-headline-lg type-emphasized">Project tracker</h1>
+			<h2 class="px-2 pt-4 type-headline-lg type-emphasized">This week</h2>
 			<div class="flex flex-col gap-0.5">
 				{#each { length: 8 }, index (index)}
 					<div

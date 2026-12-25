@@ -22,11 +22,11 @@
 		<Field.Group>
 			<Input label="Email" type="email" autocomplete="email" required />
 			<Input label="Password" type="password" autocomplete="current-password" required />
-			<Button variant="text" class="self-start">Forgot password?</Button>
+			<Button variant="text" href="##" class="self-start">Forgot password?</Button>
 		</Field.Group>
 	</div>
 	<div class="flex flex-wrap items-center justify-end gap-2">
-		<Button variant="text" size="md">Create account</Button>
+		<Button variant="text" size="md" href="##">Create account</Button>
 		<Button type="submit" size="md">Sign in</Button>
 	</div>
 </form>

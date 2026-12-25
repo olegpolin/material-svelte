@@ -5,7 +5,10 @@ description: Displays conversational content in a message bubble. Supports varia
 
 <script>
   import InstallCommand from '#lib/components/install-command.svelte';
+  import { Toaster } from '#lib/components/ui/sonner/index.js';
 </script>
+
+<Toaster />
 
 ```svelte run
 <script lang="ts">
@@ -342,7 +345,7 @@ Use a [Tooltip](/docs/components/tooltip) for details, such as when a message wa
 				<Tooltip.Root>
 					<Tooltip.Trigger>
 						{#snippet child({ props })}
-							<Button variant="text" size="icon-xs" {...props}>
+							<Button variant="text" size="icon-xs" aria-label="Read" {...props}>
 								<Icon icon={checkIcon} />
 							</Button>
 						{/snippet}

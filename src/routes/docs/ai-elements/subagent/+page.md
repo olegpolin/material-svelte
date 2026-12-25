@@ -93,15 +93,15 @@ description: A subagent's run, with its tool calls and result.
 			{/if}
 		</Message.Content>
 	</Message.Root>
-	{#if !running}<Button variant="outlined" size="sm" class="mt-auto self-start" onclick={replay}>
-			Replay
-		</Button>{/if}
+	{#if !running}
+		<Button variant="outlined" size="sm" class="mt-auto self-start" onclick={replay}>Replay</Button>
+	{/if}
 </div>
 ```
 
 ## Installation
 
-Add the [Trace](/docs/components/trace), [Code Block](/docs/components/code-block) and [Badge](/docs/components/badge) components.
+Add the [Trace](/docs/components/trace), [Code Block](/docs/components/code-block), [Badge](/docs/components/badge) and [Spinner](/docs/components/spinner) components.
 
 ## Usage
 

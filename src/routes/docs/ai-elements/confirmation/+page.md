@@ -39,7 +39,7 @@ description: Asks for approval before a tool runs.
 			{#if status === 'asking'}
 				<Item.Root variant="segmented">
 					<Item.Media variant="icon"><Icon icon={terminalIcon} /></Item.Media>
-					<Item.Content>
+					<Item.Content class="basis-48">
 						<Item.Title>Run rm -rf dist?</Item.Title>
 						<Item.Description>The command runs in this project.</Item.Description>
 					</Item.Content>
@@ -65,14 +65,9 @@ description: Asks for approval before a tool runs.
 			{/if}
 		</Message.Content>
 	</Message.Root>
-	{#if status === 'approved' || status === 'denied'}<Button
-			variant="outlined"
-			size="sm"
-			class="mt-auto self-start"
-			onclick={replay}
-		>
-			Replay
-		</Button>{/if}
+	{#if status === 'approved' || status === 'denied'}
+		<Button variant="outlined" size="sm" class="mt-auto self-start" onclick={replay}>Replay</Button>
+	{/if}
 </div>
 ```
 
@@ -89,7 +84,7 @@ Add the [Item](/docs/components/item), [Button](/docs/components/button) and [Tr
 	<Item.Media variant="icon">
 		<Icon icon={terminalIcon} />
 	</Item.Media>
-	<Item.Content>
+	<Item.Content class="basis-48">
 		<Item.Title>Run {command}?</Item.Title>
 		<Item.Description>The command runs in this project.</Item.Description>
 	</Item.Content>

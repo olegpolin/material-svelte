@@ -22,7 +22,7 @@
 	data-slot="trace-line"
 	data-status={status}
 	class={cn(
-		'flex min-h-8 w-fit max-w-full min-w-0 items-center gap-2 type-label-lg text-on-surface-variant data-[status=error]:text-error data-[status=pending]:opacity-60 data-[status=running]:*:data-[slot=trace-title]:shimmer',
+		'flex min-h-8 w-fit max-w-full min-w-0 items-center gap-2 type-label-lg text-on-surface-variant data-[status=error]:text-error data-[status=pending]:opacity-80 data-[status=running]:*:data-[slot=trace-title]:shimmer',
 		className
 	)}
 	{...restProps}

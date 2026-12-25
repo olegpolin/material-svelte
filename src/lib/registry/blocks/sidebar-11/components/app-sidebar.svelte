@@ -79,7 +79,7 @@
 						<Sidebar.MenuButton size="sm" class="gap-1" {...props}>
 							<Icon
 								icon={chevronRightIcon}
-								class="-ms-1 transition-[rotate] spring-fast in-[[data-state=open]>button]:rotate-90"
+								class="-ms-1 transition-[rotate] spring-fast in-[[data-state=open]>button]:rotate-90 rtl:rotate-180 rtl:in-[[data-state=open]>button]:rotate-90"
 							/>
 							<Icon icon={folderFillIcon} class="me-2" />
 							<span>{name}</span>

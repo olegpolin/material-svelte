@@ -124,9 +124,9 @@ description: A summary that expands into the steps an agent took.
 			{/if}
 		</Message.Content>
 	</Message.Root>
-	{#if !running}<Button variant="outlined" size="sm" class="mt-auto self-start" onclick={replay}>
-			Replay
-		</Button>{/if}
+	{#if !running}
+		<Button variant="outlined" size="sm" class="mt-auto self-start" onclick={replay}>Replay</Button>
+	{/if}
 </div>
 ```
 
@@ -134,7 +134,7 @@ The summary says what happened, like "Researched in 3 steps". Each step inside i
 
 ## Installation
 
-Add the [Trace](/docs/components/trace), [Code Block](/docs/components/code-block) and [Badge](/docs/components/badge) components.
+Add the [Trace](/docs/components/trace), [Code Block](/docs/components/code-block), [Badge](/docs/components/badge) and [Spinner](/docs/components/spinner) components.
 
 ## Usage
 

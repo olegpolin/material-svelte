@@ -198,7 +198,7 @@ Use a `Sheet.Trigger` around the line to show long output in a [Sheet](/docs/com
 			<Trace.Line>
 				<Trace.Icon><Icon icon={descriptionIcon} /></Trace.Icon>
 				<Trace.Title>Read package.json</Trace.Title>
-				<Trace.Icon><Icon icon={chevronRightIcon} /></Trace.Icon>
+				<Trace.Icon><Icon icon={chevronRightIcon} class="rtl:-scale-x-100" /></Trace.Icon>
 			</Trace.Line>
 		</Sheet.Trigger>
 		<Sheet.Content>

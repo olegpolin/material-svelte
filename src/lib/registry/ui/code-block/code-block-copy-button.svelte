@@ -4,11 +4,9 @@
 	import { onDestroy } from 'svelte';
 	import { Button, type ButtonProps } from '#lib/components/ui/button/index.js';
 	import { Icon } from '#lib/components/ui/icon/index.js';
-	import { cn } from '#lib/utils.js';
 
 	let {
 		ref = $bindable(null),
-		class: className,
 		value,
 		variant = 'text',
 		size = 'icon-xs',
@@ -43,7 +41,6 @@
 	{variant}
 	{size}
 	aria-label={copied ? 'Copied' : 'Copy'}
-	class={cn(className)}
 	onclick={(e) => {
 		onclick?.(e);
 		copy();

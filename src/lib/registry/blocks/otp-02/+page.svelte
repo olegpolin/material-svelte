@@ -3,9 +3,9 @@
 	import OTPForm from './components/otp-form.svelte';
 </script>
 
-<div class="grid min-h-svh gap-4 p-4 lg:grid-cols-2">
+<main class="grid min-h-svh gap-4 p-4 lg:grid-cols-2">
 	<div class="flex items-center justify-center px-2 py-8">
 		<OTPForm />
 	</div>
 	<Cover class="hidden lg:block" />
-</div>
+</main>

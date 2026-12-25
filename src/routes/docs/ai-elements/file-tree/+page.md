@@ -45,11 +45,11 @@ description: The files an agent changed, as a folder tree.
 		<Collapsible.Root open>
 			<Collapsible.Trigger>
 				{#snippet child({ props })}
-					<Item.Root {...props} size="xs" onclick={props.onclick as () => void}>
+					<Item.Root {...props} size="xs">
 						<Item.Media variant="icon">
 							<Icon
 								icon={chevronRightIcon}
-								class="transition-transform spring-fast in-aria-expanded:rotate-90"
+								class="transition-[rotate] spring-fast in-aria-expanded:rotate-90 rtl:rotate-180 rtl:in-aria-expanded:rotate-90"
 							/>
 							<Icon icon={folderIcon} />
 						</Item.Media>

@@ -53,8 +53,8 @@
 									{#snippet child({ props })}
 										<Sidebar.MenuButton {...props}>
 											<span class="flex-1">{title}</span>
-											<Icon icon={addIcon} class="in-data-[state=open]:hidden" />
-											<Icon icon={removeIcon} class="in-data-[state=closed]:hidden" />
+											<Icon icon={addIcon} class="in-[[data-state=open]>button]:hidden" />
+											<Icon icon={removeIcon} class="in-[[data-state=closed]>button]:hidden" />
 										</Sidebar.MenuButton>
 									{/snippet}
 								</Collapsible.Trigger>

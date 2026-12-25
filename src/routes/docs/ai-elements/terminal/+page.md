@@ -90,14 +90,9 @@ description: A command an agent runs, with its output while it streams.
 			{/if}
 		</Message.Content>
 	</Message.Root>
-	{#if current === commands.length}<Button
-			variant="outlined"
-			size="sm"
-			class="mt-auto self-start"
-			onclick={replay}
-		>
-			Replay
-		</Button>{/if}
+	{#if current === commands.length}
+		<Button variant="outlined" size="sm" class="mt-auto self-start" onclick={replay}>Replay</Button>
+	{/if}
 </div>
 ```
 

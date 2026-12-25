@@ -14,9 +14,9 @@
 	import pieChartIcon from '@material-symbols/svg-600/rounded/pie_chart.svg?raw';
 	import sendIcon from '@material-symbols/svg-600/rounded/send.svg?raw';
 	import type { ComponentProps } from 'svelte';
+	import { Fab } from '#lib/components/ui/fab/index.js';
 	import { Icon } from '#lib/components/ui/icon/index.js';
 	import * as Sidebar from '#lib/components/ui/sidebar/index.js';
-	import { Fab } from '#lib/components/ui/fab/index.js';
 	import NavMain from './nav-main.svelte';
 	import NavProjects from './nav-projects.svelte';
 	import NavSecondary from './nav-secondary.svelte';
@@ -44,7 +44,7 @@
 
 <Sidebar.Root
 	bind:ref
-	class="top-(--header-height) h-[calc(100svh-var(--header-height))]!"
+	class="md:top-(--header-height) md:h-[calc(100svh-var(--header-height))]!"
 	{...restProps}
 >
 	<Sidebar.Header>

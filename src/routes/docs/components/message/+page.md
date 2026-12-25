@@ -19,7 +19,6 @@ description: Displays a message in a conversation, with optional avatar, header,
 	<Message.Root align="end">
 		<Message.Avatar>
 			<Avatar.Root>
-				<Avatar.Image src="/avatars/10.png" alt="@me" />
 				<Avatar.Fallback>ME</Avatar.Fallback>
 			</Avatar.Root>
 		</Message.Avatar>
@@ -32,7 +31,6 @@ description: Displays a message in a conversation, with optional avatar, header,
 	<Message.Root>
 		<Message.Avatar>
 			<Avatar.Root>
-				<Avatar.Image src="/avatars/02.png" alt="@rabbit" />
 				<Avatar.Fallback>R</Avatar.Fallback>
 			</Avatar.Root>
 		</Message.Avatar>
@@ -45,7 +43,6 @@ description: Displays a message in a conversation, with optional avatar, header,
 	<Message.Root align="end">
 		<Message.Avatar>
 			<Avatar.Root>
-				<Avatar.Image src="/avatars/10.png" alt="@me" />
 				<Avatar.Fallback>ME</Avatar.Fallback>
 			</Avatar.Root>
 		</Message.Avatar>
@@ -59,7 +56,6 @@ description: Displays a message in a conversation, with optional avatar, header,
 	<Message.Root>
 		<Message.Avatar>
 			<Avatar.Root>
-				<Avatar.Image src="/avatars/02.png" alt="@rabbit" />
 				<Avatar.Fallback>R</Avatar.Fallback>
 			</Avatar.Root>
 		</Message.Avatar>
@@ -131,7 +127,6 @@ The avatar lines up with the bottom of the message. Set `align="end"` on the mes
 	<Message.Root>
 		<Message.Avatar>
 			<Avatar.Root>
-				<Avatar.Image src="/avatars/03.png" alt="@avatar" />
 				<Avatar.Fallback>R</Avatar.Fallback>
 			</Avatar.Root>
 		</Message.Avatar>
@@ -144,8 +139,7 @@ The avatar lines up with the bottom of the message. Set `align="end"` on the mes
 	<Message.Root align="end">
 		<Message.Avatar>
 			<Avatar.Root>
-				<Avatar.Image src="/avatars/10.png" alt="@avatar" />
-				<Avatar.Fallback>R</Avatar.Fallback>
+				<Avatar.Fallback>ME</Avatar.Fallback>
 			</Avatar.Root>
 		</Message.Avatar>
 		<Message.Content>
@@ -157,7 +151,6 @@ The avatar lines up with the bottom of the message. Set `align="end"` on the mes
 	<Message.Root>
 		<Message.Avatar>
 			<Avatar.Root>
-				<Avatar.Image src="/avatars/03.png" alt="@avatar" />
 				<Avatar.Fallback>R</Avatar.Fallback>
 			</Avatar.Root>
 		</Message.Avatar>
@@ -202,7 +195,6 @@ Use `Message.Group` for messages from the same sender. Give the earlier messages
 		<Message.Root>
 			<Message.Avatar>
 				<Avatar.Root>
-					<Avatar.Image src="/avatars/02.png" alt="@avatar" />
 					<Avatar.Fallback>AC</Avatar.Fallback>
 				</Avatar.Root>
 			</Message.Avatar>

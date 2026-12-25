@@ -2,8 +2,8 @@
 	import wavingHandIcon from '@material-symbols/svg-600/rounded/waving_hand-fill.svg?raw';
 	import type { HTMLFormAttributes } from 'svelte/elements';
 	import { Button } from '#lib/components/ui/button/index.js';
-	import { Icon } from '#lib/components/ui/icon/index.js';
 	import * as Field from '#lib/components/ui/field/index.js';
+	import { Icon } from '#lib/components/ui/icon/index.js';
 	import { Input } from '#lib/components/ui/input/index.js';
 	import { flower } from '#lib/registry/lib/shapes.js';
 	import { cn } from '#lib/utils.js';

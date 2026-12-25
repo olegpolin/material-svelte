@@ -40,12 +40,14 @@
 		return () => observer.disconnect();
 	};
 
-	async function copy() {
-		await navigator.clipboard.writeText(
-			`npx shadcn-svelte@latest add ${siteConfig.url}/r/${name}.json`
-		);
-		copied = true;
-		setTimeout(() => (copied = false), 2000);
+	function copy() {
+		navigator.clipboard
+			.writeText(`npx shadcn-svelte@latest add ${siteConfig.url}/r/${name}.json`)
+			.then(() => {
+				copied = true;
+				setTimeout(() => (copied = false), 2000);
+			})
+			.catch(() => {});
 	}
 
 	/** The light or dark mode is shared through local storage, the colors are not. */

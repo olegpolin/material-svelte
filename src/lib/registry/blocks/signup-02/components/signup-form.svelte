@@ -24,6 +24,6 @@
 	</Field.Group>
 	<div class="flex flex-col gap-2">
 		<Button type="submit" size="md">Create account</Button>
-		<Button variant="text" size="md">Sign in instead</Button>
+		<Button variant="text" size="md" href="##">Sign in instead</Button>
 	</div>
 </form>

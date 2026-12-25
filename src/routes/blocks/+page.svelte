@@ -28,8 +28,8 @@
 				bind:value={() => category, (value) => value && (category = value as BlockCategory)}
 				aria-label="Category"
 			>
-				{#each categories as category (category)}
-					<ToggleGroup.Item value={category}>{category}</ToggleGroup.Item>
+				{#each categories as name (name)}
+					<ToggleGroup.Item value={name}>{name}</ToggleGroup.Item>
 				{/each}
 			</ToggleGroup.Root>
 		</div>

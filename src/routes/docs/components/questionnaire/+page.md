@@ -5,7 +5,10 @@ description: A multi-step questionnaire with single-choice, multiple-choice, fre
 
 <script>
   import InstallCommand from '#lib/components/install-command.svelte';
+  import { Toaster } from '#lib/components/ui/sonner/index.js';
 </script>
+
+<Toaster />
 
 ```svelte run
 <script lang="ts">
@@ -795,13 +798,7 @@ Use the state of each question to build your own navigation.
 
 	<Questionnaire.Actions>
 		<Questionnaire.Previous />
-		<Questionnaire.Next
-			class="data-[status=unanswered]:opacity-50"
-			disabled={unanswered}
-			variant="tonal"
-		>
-			Next
-		</Questionnaire.Next>
+		<Questionnaire.Next disabled={unanswered} variant="tonal">Next</Questionnaire.Next>
 		<Questionnaire.Submit disabled={unanswered}>Save permissions</Questionnaire.Submit>
 	</Questionnaire.Actions>
 </Questionnaire.Root>

@@ -62,9 +62,9 @@ description: A failed tool call with its stack frames.
 			{/if}
 		</Message.Content>
 	</Message.Root>
-	{#if !running}<Button variant="outlined" size="sm" class="mt-auto self-start" onclick={replay}>
-			Replay
-		</Button>{/if}
+	{#if !running}
+		<Button variant="outlined" size="sm" class="mt-auto self-start" onclick={replay}>Replay</Button>
+	{/if}
 </div>
 ```
 

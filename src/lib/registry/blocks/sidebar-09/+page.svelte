@@ -38,7 +38,7 @@
 				<p>See you soon,<br />{mail.from.split(' ')[0]}</p>
 			</div>
 			<div class="flex gap-2">
-				<Button variant="tonal" size="md"><Icon icon={replyIcon} />Reply</Button>
+				<Button size="md"><Icon icon={replyIcon} />Reply</Button>
 				<Button variant="tonal" size="md"><Icon icon={forwardIcon} />Forward</Button>
 			</div>
 		</article>

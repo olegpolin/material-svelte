@@ -376,7 +376,7 @@ Put a line in a link to open another page.
 			</Trace.Icon>
 			<Trace.Title>Read src/lib/docs.ts</Trace.Title>
 			<Trace.Icon>
-				<Icon icon={chevronRightIcon} />
+				<Icon icon={chevronRightIcon} class="rtl:-scale-x-100" />
 			</Trace.Icon>
 		</Trace.Line>
 	</a>
@@ -433,7 +433,7 @@ Put a line in a link to open another page.
 				</Trace.Icon>
 				<Trace.Title>Searched the web for cache keys</Trace.Title>
 				<Trace.Icon>
-					<Icon icon={chevronRightIcon} />
+					<Icon icon={chevronRightIcon} class="rtl:-scale-x-100" />
 				</Trace.Icon>
 			</Trace.Line>
 		</Dialog.Trigger>
@@ -485,7 +485,7 @@ Put a line in a link to open another page.
 				</Trace.Icon>
 				<Trace.Title>Explored 4 files</Trace.Title>
 				<Trace.Icon>
-					<Icon icon={chevronRightIcon} />
+					<Icon icon={chevronRightIcon} class="rtl:-scale-x-100" />
 				</Trace.Icon>
 			</Trace.Line>
 		</Sheet.Trigger>
@@ -642,7 +642,7 @@ A trace can hold other traces.
 						</Trace.Icon>
 						<Trace.Title>Read the last twelve deploys</Trace.Title>
 						<Trace.Icon>
-							<Icon icon={chevronRightIcon} />
+							<Icon icon={chevronRightIcon} class="rtl:-scale-x-100" />
 						</Trace.Icon>
 					</Trace.Line>
 				</a>
@@ -767,7 +767,7 @@ A trace can hold other traces.
 									+{file.additions} −{file.deletions}
 								</Trace.Description>
 								<Trace.Icon>
-									<Icon icon={chevronRightIcon} />
+									<Icon icon={chevronRightIcon} class="rtl:-scale-x-100" />
 								</Trace.Icon>
 							</Trace.Line>
 						</Sheet.Trigger>
@@ -875,7 +875,7 @@ Put all the work of one reply behind a single line.
 						</Trace.Icon>
 						<Trace.Title>Read src/lib/docs.ts</Trace.Title>
 						<Trace.Icon>
-							<Icon icon={chevronRightIcon} />
+							<Icon icon={chevronRightIcon} class="rtl:-scale-x-100" />
 						</Trace.Icon>
 					</Trace.Line>
 				</a>

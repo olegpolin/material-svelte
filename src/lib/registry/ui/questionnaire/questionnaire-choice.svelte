@@ -29,10 +29,10 @@
 	<span
 		aria-hidden="true"
 		data-slot="questionnaire-choice-indicator"
-		class="pointer-events-none relative m-px size-4.5 shrink-0 rounded-[2px] border-2 border-on-surface-variant transition-colors effects group-data-invalid/questionnaire-choice:border-error group-data-[type=radio]/questionnaire-choice:m-0 group-data-[type=radio]/questionnaire-choice:size-5 group-data-[type=radio]/questionnaire-choice:rounded-full group-data-checked/questionnaire-choice:border-primary group-data-[type=checkbox]/questionnaire-choice:group-data-checked/questionnaire-choice:bg-primary group-data-disabled/questionnaire-choice:border-on-surface/38"
+		class="pointer-events-none relative m-px size-4.5 shrink-0 rounded-[2px] border-2 border-current text-on-surface-variant transition-colors effects group-data-invalid/questionnaire-choice:text-error group-data-[type=radio]/questionnaire-choice:m-0 group-data-[type=radio]/questionnaire-choice:size-5 group-data-[type=radio]/questionnaire-choice:rounded-full group-data-checked/questionnaire-choice:text-primary group-data-[type=checkbox]/questionnaire-choice:group-data-checked/questionnaire-choice:bg-current group-data-disabled/questionnaire-choice:text-on-surface group-data-disabled/questionnaire-choice:opacity-38"
 	>
 		<span
-			class="absolute inset-0.75 scale-0 rounded-full bg-primary transition-[scale] spring-fast group-data-[type=checkbox]/questionnaire-choice:hidden group-data-checked/questionnaire-choice:scale-100"
+			class="absolute inset-0.75 scale-0 rounded-full bg-current transition-[scale] spring-fast group-data-[type=checkbox]/questionnaire-choice:hidden group-data-checked/questionnaire-choice:scale-100"
 		></span>
 		<svg
 			viewBox="0 0 18 18"

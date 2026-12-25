@@ -19,7 +19,7 @@
 
 	const mergedProps = $derived({
 		class: cn(
-			'state-layer absolute! inset-0 z-10 cursor-pointer rounded-[inherit] focus-ring outline-none',
+			'state-layer absolute! inset-0 z-10 cursor-pointer rounded-[inherit] focus-ring outline-none focus-visible:-outline-offset-3',
 			className
 		),
 		'data-slot': 'attachment-trigger',

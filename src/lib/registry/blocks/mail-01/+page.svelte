@@ -63,35 +63,37 @@
 		</NavigationRail.Content>
 	</NavigationRail.Root>
 
-	<section
-		aria-label={folder}
-		class={[
-			'relative flex min-h-0 flex-1 flex-col md:max-w-2/5 lg:max-w-104',
-			reading && 'max-md:hidden'
-		]}
-	>
-		<MailList mails={visible} selected={mails[selected]} onselect={open} />
-	</section>
+	<main class="flex min-h-0 min-w-0 flex-1">
+		<section
+			aria-label={folder}
+			class={[
+				'relative flex min-w-0 flex-1 flex-col md:max-w-2/5 lg:max-w-104',
+				reading && 'max-md:hidden'
+			]}
+		>
+			<MailList mails={visible} selected={mails[selected]} onselect={open} />
+		</section>
 
-	<main
-		class={[
-			'min-w-0 flex-1 overflow-y-auto bg-surface transition-[translate,opacity] spring md:m-2 md:rounded-3xl max-md:starting:translate-x-1/4 max-md:starting:opacity-0',
-			!reading && 'max-md:hidden'
-		]}
-	>
-		{#if mails[selected]}
-			<MailView
-				bind:mail={mails[selected]}
-				onback={() => (reading = false)}
-				onmove={(folder) => {
-					const index = visible.indexOf(mails[selected]);
-					const next = visible[index + 1] ?? visible[index - 1];
-					mails[selected].folder = folder;
-					selectedId = next?.id;
-					reading = false;
-				}}
-			/>
-		{/if}
+		<div
+			class={[
+				'min-w-0 flex-1 overflow-y-auto bg-surface transition-[translate,opacity] spring md:m-2 md:rounded-3xl max-md:starting:translate-x-1/4 max-md:starting:opacity-0',
+				!reading && 'max-md:hidden'
+			]}
+		>
+			{#if mails[selected]}
+				<MailView
+					bind:mail={mails[selected]}
+					onback={() => (reading = false)}
+					onmove={(folder) => {
+						const index = visible.indexOf(mails[selected]);
+						const next = visible[index + 1] ?? visible[index - 1];
+						mails[selected].folder = folder;
+						selectedId = next?.id;
+						reading = false;
+					}}
+				/>
+			{/if}
+		</div>
 	</main>
 
 	{#if !reading}

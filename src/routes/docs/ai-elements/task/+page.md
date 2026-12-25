@@ -85,9 +85,9 @@ description: The steps an agent takes, shown as it takes them.
 			{/if}
 		</Message.Content>
 	</Message.Root>
-	{#if done === 5}<Button variant="outlined" size="sm" class="mt-auto self-start" onclick={replay}>
-			Replay
-		</Button>{/if}
+	{#if done === 5}
+		<Button variant="outlined" size="sm" class="mt-auto self-start" onclick={replay}>Replay</Button>
+	{/if}
 </div>
 ```
 
@@ -95,7 +95,7 @@ Use a task when the agent only knows the next step after the last one. When it k
 
 ## Installation
 
-Add the [Trace](/docs/components/trace) component.
+Add the [Trace](/docs/components/trace) and [Spinner](/docs/components/spinner) components.
 
 ## Usage
 

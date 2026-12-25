@@ -32,11 +32,11 @@
 	<Field.Group>
 		<Input label="Email" type="email" autocomplete="email" required />
 		<Input label="Password" type="password" autocomplete="current-password" required />
-		<Button variant="text" class="self-start">Forgot password?</Button>
+		<Button variant="text" href="##" class="self-start">Forgot password?</Button>
 	</Field.Group>
 	<div class="flex flex-col gap-2">
 		<Button type="submit" size="md">Sign in</Button>
-		<Button variant="text" size="md">Create account</Button>
+		<Button variant="text" size="md" href="##">Create account</Button>
 	</div>
 	<Field.Separator>or</Field.Separator>
 	<ButtonGroup.Root variant="connected" class="w-full" aria-label="Continue with">

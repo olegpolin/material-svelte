@@ -25,7 +25,7 @@
 									<span class="flex-1">{name}</span>
 									<Icon
 										icon={keyboardArrowDownIcon}
-										class="transition-[rotate] spring-fast in-data-[state=open]:rotate-180"
+										class="transition-[rotate] spring-fast in-[[data-state=open]>button]:rotate-180"
 									/>
 								</Sidebar.MenuButton>
 							{/snippet}

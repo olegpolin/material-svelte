@@ -38,7 +38,7 @@
 									{title}
 									<Icon
 										icon={keyboardArrowDownIcon}
-										class="ms-auto transition-[rotate] spring-fast in-data-[state=open]:rotate-180"
+										class="ms-auto transition-[rotate] spring-fast in-[[data-state=open]>button]:rotate-180"
 									/>
 								</Collapsible.Trigger>
 							{/snippet}
