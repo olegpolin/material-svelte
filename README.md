@@ -1,56 +1,44 @@
-# sv
+# material-svelte
 
-Everything you need to build a Svelte project, powered by [`sv`](https://github.com/sveltejs/cli).
+[Material 3 Expressive](https://m3.material.io) components for Svelte, based on [shadcn-svelte](https://www.shadcn-svelte.com).
 
-## Creating a project
+**[View the docs](https://material-svelte.flenze.com)**
 
-If you're seeing this, you've probably already done this step. Congrats!
+[![The home page of material-svelte](static/showcase.png)](https://material-svelte.flenze.com)
+
+Not affiliated with Google.
+
+## Use the components
+
+Follow the [installation guide](https://material-svelte.flenze.com/docs/installation), then add components with the shadcn-svelte CLI:
 
 ```sh
-# create a new project
-npx sv create my-app
+npx shadcn-svelte@latest add https://material-svelte.flenze.com/r/button.json
 ```
 
-To recreate this project with the same configuration:
+## Develop
 
 ```sh
-# recreate this project
-npx sv@1.12.1 create --template minimal --types ts --no-add-ons --install npm .
-```
-
-## Adding features
-
-Add features to your project with `sv add`:
-
-```sh
-npx sv add
-```
-
-For example, to add Tailwind CSS:
-
-```sh
-npx sv add tailwindcss
-```
-
-## Developing
-
-Once you've created a project and installed dependencies with `npm install` (or `pnpm install` or `yarn`), start a development server:
-
-```sh
+npm install
 npm run dev
-
-# or start the server and open the app in a new browser tab
-npm run dev -- --open
 ```
 
-## Building
+- **Theme:** the `theme` item in `registry.json`. The site uses it too, in `src/routes/layout.css`, so change both.
+- **Components:** `src/lib/registry/ui/<name>`. List every file in `registry.json`.
+- **Docs:** `src/routes/docs/components/<name>/+page.md`. A code block marked `svelte run` is shown as a live preview.
 
-To create a production version of your app:
+Import components from `#lib/components/ui`, the path they have in the projects that install them.
+
+Before you commit, run:
 
 ```sh
+npm run format
+npm run check
 npm run build
 ```
 
-You can preview the production build with `npm run preview`.
+The build also generates the registry in `static/r`. To try it locally, run `npm run dev` and add `http://localhost:5173/r/button.json`.
 
-> To deploy your app, you may need to install an [adapter](https://svelte.dev/docs/kit/adapters) for your target environment.
+## License
+
+[MIT](LICENSE)
