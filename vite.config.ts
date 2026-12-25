@@ -1,3 +1,8 @@
+import { external_links } from '@mdsvex/plugin-external-links';
+import { toc } from '@mdsvex/plugin-toc';
+import { anchors } from '@mdsvex/plugin-anchors';
+import { code_blocks } from '@mdsvex/plugin-code-blocks';
+import { mdsvex } from 'mdsvex';
 import tailwindcss from '@tailwindcss/vite';
 import adapter from '@sveltejs/adapter-auto';
 import { sveltekit } from '@sveltejs/kit/vite';
@@ -5,6 +10,10 @@ import { defineConfig } from 'vite';
 
 export default defineConfig({
 	plugins: [
+		mdsvex({
+			heading_ids: true,
+			plugins: [code_blocks(), anchors(), toc(), external_links()]
+		}),
 		tailwindcss(),
 		sveltekit({
 			compilerOptions: {
