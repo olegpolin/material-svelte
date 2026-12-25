@@ -2,7 +2,7 @@
 	import checkIcon from '@material-symbols/svg-600/rounded/check.svg?raw';
 	import paletteIcon from '@material-symbols/svg-600/rounded/palette.svg?raw';
 	import type { SchemeVariant } from '#lib/color-scheme.js';
-	import { siteTheme } from '#lib/site-theme.svelte.js';
+	import { siteTheme, updateSiteTheme } from '#lib/site-theme.svelte.js';
 	import { ripple } from '#lib/registry/lib/ripple.js';
 	import { Button } from '#lib/components/ui/button/index.js';
 	import { Icon } from '#lib/components/ui/icon/index.js';
@@ -21,16 +21,8 @@
 
 	let copied = $state(false);
 
-	async function update(changes: Partial<typeof siteTheme>) {
-		Object.assign(siteTheme, changes);
-		// Loaded on demand, because the color library is large.
-		const { createColorScheme } = await import('#lib/color-scheme.js');
-		const { color, variant, contrast } = siteTheme;
-		siteTheme.css = createColorScheme(color, variant, contrast);
-	}
-
 	async function copy() {
-		if (!siteTheme.css) await update({});
+		if (!siteTheme.css) await updateSiteTheme();
 		await navigator.clipboard.writeText(siteTheme.css);
 		copied = true;
 		setTimeout(() => (copied = false), 2000);
@@ -63,7 +55,7 @@
 						'state-layer grid size-14 cursor-pointer place-items-center text-white focus-ring transition-[border-radius] spring-fast',
 						selected ? 'rounded-lg' : 'rounded-[28px]'
 					]}
-					onclick={() => update({ color })}
+					onclick={() => updateSiteTheme({ color })}
 					{@attach ripple}
 				>
 					{#if selected}<Icon icon={checkIcon} />{/if}
@@ -78,20 +70,20 @@
 					aria-label="Custom color"
 					class="absolute inset-0 size-full cursor-pointer opacity-0"
 					value={siteTheme.color}
-					oninput={(e) => update({ color: e.currentTarget.value })}
+					oninput={(e) => updateSiteTheme({ color: e.currentTarget.value })}
 				/>
 			</label>
 		</fieldset>
 		<fieldset class="flex flex-wrap gap-2">
 			<legend class="mb-3 type-title-md">Style</legend>
 			{#each variants as variant (variant)}
-				{@render option(variant, variant === siteTheme.variant, () => update({ variant }))}
+				{@render option(variant, variant === siteTheme.variant, () => updateSiteTheme({ variant }))}
 			{/each}
 		</fieldset>
 		<fieldset class="flex flex-wrap gap-2">
 			<legend class="mb-3 type-title-md">Contrast</legend>
 			{#each Object.entries(contrasts) as [name, contrast] (name)}
-				{@render option(name, contrast === siteTheme.contrast, () => update({ contrast }))}
+				{@render option(name, contrast === siteTheme.contrast, () => updateSiteTheme({ contrast }))}
 			{/each}
 		</fieldset>
 	</div>

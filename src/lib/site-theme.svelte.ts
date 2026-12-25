@@ -8,3 +8,10 @@ export const siteTheme = $state({
 	/** Empty for the default theme. */
 	css: ''
 });
+
+export async function updateSiteTheme(changes: Partial<Omit<typeof siteTheme, 'css'>> = {}) {
+	Object.assign(siteTheme, changes);
+	// Loaded on demand, because the color library is large.
+	const { createColorScheme } = await import('#lib/color-scheme.js');
+	siteTheme.css = createColorScheme(siteTheme.color, siteTheme.variant, siteTheme.contrast);
+}
