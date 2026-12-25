@@ -12,7 +12,6 @@
 
 <div
 	bind:this={ref}
-	role="list"
 	data-slot="item-group"
 	class={cn(
 		'group/item-group flex w-full flex-col has-data-[variant=segmented]:gap-0.5',
