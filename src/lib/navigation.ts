@@ -32,6 +32,7 @@ export const docsNav = [
 			{ title: 'Installation', href: '/docs/installation' },
 			{ title: 'Theming', href: '/docs/theming' },
 			{ title: 'Dark Mode', href: '/docs/dark-mode' },
+			{ title: 'RTL', href: '/docs/rtl' },
 			{ title: 'CLI', href: '/docs/cli' },
 			{ title: 'Components', href: '/docs/components' }
 		]
