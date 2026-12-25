@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { Select as SelectPrimitive } from 'bits-ui';
+	import { menuGroup } from '#lib/components/ui/dropdown-menu/menu.js';
 	import { cn } from '#lib/utils.js';
 
 	let {
@@ -12,6 +13,6 @@
 <SelectPrimitive.Group
 	bind:ref
 	data-slot="select-group"
-	class={cn('scroll-my-1 p-1', className)}
+	class={cn(menuGroup, className)}
 	{...restProps}
 />

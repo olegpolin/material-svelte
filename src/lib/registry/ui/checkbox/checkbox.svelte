@@ -1,8 +1,6 @@
 <script lang="ts">
 	import { Checkbox as CheckboxPrimitive } from 'bits-ui';
-	import { Icon } from '#lib/components/ui/icon/index.js';
-	import removeIcon from '@material-symbols/svg-600/rounded/remove.svg?raw';
-	import checkIcon from '@material-symbols/svg-600/rounded/check.svg?raw';
+	import { ripple } from '#lib/registry/lib/ripple.js';
 	import { cn, type WithoutChildrenOrChild } from '#lib/utils.js';
 
 	let {
@@ -12,29 +10,43 @@
 		class: className,
 		...restProps
 	}: WithoutChildrenOrChild<CheckboxPrimitive.RootProps> = $props();
+
+	const selected = $derived(checked || indeterminate);
 </script>
 
 <CheckboxPrimitive.Root
 	bind:ref
-	data-slot="checkbox"
-	class={cn(
-		'peer relative flex size-4 shrink-0 items-center justify-center rounded-[4px] border border-input transition-colors outline-none group-has-disabled/field:opacity-50 group-has-[:focus-visible]/field-label:ring-0 group-has-[:focus-visible]/field-label:not-data-checked:border-input after:absolute after:-inset-x-3 after:-inset-y-2 focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 aria-invalid:aria-checked:border-primary dark:bg-input/30 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40 data-checked:border-primary data-checked:bg-primary data-checked:text-primary-foreground group-has-[:focus-visible]/field-label:data-checked:border-primary dark:data-checked:bg-primary',
-		className
-	)}
 	bind:checked
 	bind:indeterminate
+	data-slot="checkbox"
+	class={cn(
+		'peer group/checkbox state-layer touch-target block size-4.5 shrink-0 cursor-pointer rounded-[2px] border-2 transition-colors effects outline-none before:-inset-3.25 before:rounded-full before:outline-secondary before:[--ripple-x:50%] before:[--ripple-y:50%] focus-visible:before:outline-3 disabled:cursor-default aria-invalid:text-error',
+		selected
+			? 'border-transparent bg-primary text-primary active:text-on-surface disabled:bg-on-surface/38 aria-invalid:bg-error'
+			: 'border-on-surface-variant text-on-surface hover:border-on-surface focus-visible:border-on-surface active:text-primary disabled:border-on-surface/38 aria-invalid:border-error',
+		className
+	)}
+	{@attach ripple}
 	{...restProps}
 >
 	{#snippet children({ checked, indeterminate })}
-		<div
+		<svg
+			viewBox="0 0 18 18"
+			fill="none"
+			aria-hidden="true"
 			data-slot="checkbox-indicator"
-			class="grid place-content-center text-current transition-none [&>svg]:size-3.5"
+			class="absolute -inset-0.5 stroke-on-primary stroke-2 group-disabled/checkbox:stroke-surface group-aria-invalid/checkbox:stroke-on-error"
 		>
-			{#if indeterminate}
-				<Icon icon={removeIcon} />
-			{:else if checked}
-				<Icon icon={checkIcon} />
-			{/if}
-		</div>
+			<path
+				d={indeterminate ? 'M4.5 9L7.2 9L13.5 9' : 'M4.5 9L7.2 11.7L13.5 5.4'}
+				pathLength="1"
+				stroke-linecap="square"
+				stroke-dasharray="1 2"
+				class={cn(
+					'transition-[d,stroke-dashoffset] spring',
+					!checked && !indeterminate && 'invisible delay-100 duration-0 [stroke-dashoffset:1.2]'
+				)}
+			/>
+		</svg>
 	{/snippet}
 </CheckboxPrimitive.Root>

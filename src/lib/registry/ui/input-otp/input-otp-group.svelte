@@ -14,10 +14,7 @@
 	bind:this={ref}
 	data-slot="input-otp-group"
 	aria-hidden="true"
-	class={cn(
-		'flex items-center rounded-lg has-aria-invalid:border-destructive has-aria-invalid:ring-3 has-aria-invalid:ring-destructive/20 dark:has-aria-invalid:ring-destructive/40',
-		className
-	)}
+	class={cn('flex min-w-0 items-center gap-0.5', className)}
 	{...restProps}
 >
 	{@render children?.()}

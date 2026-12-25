@@ -15,10 +15,10 @@
 	bind:ref
 	data-slot="select-scroll-down-button"
 	class={cn(
-		"z-10 flex cursor-default items-center justify-center bg-popover py-1 [&_svg:not([class*='size-'])]:size-4",
+		'flex h-6 shrink-0 cursor-default items-center justify-center rounded-b-lg bg-surface-container-low text-on-surface-variant',
 		className
 	)}
 	{...restProps}
 >
-	<Icon icon={keyboardArrowDownIcon} />
+	<Icon class="size-5" icon={keyboardArrowDownIcon} />
 </SelectPrimitive.ScrollDownButton>

@@ -1,13 +1,17 @@
 <script lang="ts">
 	import { PinInput as InputOTPPrimitive } from 'bits-ui';
+	import { textFieldVariants, type TextFieldVariant } from '#lib/components/ui/input/index.js';
 	import { cn } from '#lib/utils.js';
 
 	let {
 		ref = $bindable(null),
 		cell,
+		variant = 'filled',
 		class: className,
 		...restProps
-	}: InputOTPPrimitive.CellProps = $props();
+	}: InputOTPPrimitive.CellProps & {
+		variant?: TextFieldVariant;
+	} = $props();
 </script>
 
 <InputOTPPrimitive.Cell
@@ -15,7 +19,9 @@
 	bind:ref
 	data-slot="input-otp-slot"
 	class={cn(
-		'relative flex size-8 items-center justify-center border-y border-r border-input text-sm transition-all outline-none first:rounded-l-lg first:border-l last:rounded-r-lg aria-invalid:border-destructive data-[active=true]:z-10 data-[active=true]:border-ring data-[active=true]:ring-3 data-[active=true]:ring-ring/50 data-[active=true]:aria-invalid:border-destructive data-[active=true]:aria-invalid:ring-destructive/20 dark:bg-input/30 dark:data-[active=true]:aria-invalid:ring-destructive/40',
+		textFieldVariants({ variant }),
+		'relative flex h-14 w-12 items-center justify-center rounded-xs outline-primary group-has-disabled/input-otp:border-on-surface/12 group-has-disabled/input-otp:text-on-surface/38 first:rounded-s-lg last:rounded-e-lg aria-invalid:outline-error data-[active=true]:outline-2 data-[active=true]:-outline-offset-2 data-[active=true]:outline-solid',
+		variant === 'filled' && 'group-has-disabled/input-otp:bg-on-surface/10',
 		className
 	)}
 	{...restProps}
@@ -25,7 +31,7 @@
 			{cell.char}
 			{#if cell.hasFakeCaret}
 				<div class="pointer-events-none absolute inset-0 flex items-center justify-center">
-					<div class="h-4 w-px animate-caret-blink bg-foreground duration-1000"></div>
+					<div class="h-6 w-0.5 animate-caret-blink bg-primary duration-1000"></div>
 				</div>
 			{/if}
 		</div>

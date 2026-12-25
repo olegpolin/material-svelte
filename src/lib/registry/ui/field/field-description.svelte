@@ -14,9 +14,7 @@
 	bind:this={ref}
 	data-slot="field-description"
 	class={cn(
-		'text-left text-sm leading-normal font-normal text-muted-foreground group-has-data-horizontal/field:text-balance [[data-variant=legend]+&]:-mt-1.5',
-		'last:mt-0 nth-last-2:-mt-1',
-		'[&>a]:underline [&>a]:underline-offset-4 [&>a:hover]:text-primary',
+		'text-start type-body-sm text-on-surface-variant group-has-data-horizontal/field:text-balance group-data-[disabled=true]/field:text-on-surface/38 peer-[*]/text-field:-mt-1 peer-[*]/text-field:px-4 [&>a]:text-primary [&>a]:underline [&>a]:underline-offset-4 [[data-slot=field-legend]+&]:-mt-2',
 		className
 	)}
 	{...restProps}

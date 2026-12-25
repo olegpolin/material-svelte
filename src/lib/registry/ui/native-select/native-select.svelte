@@ -1,42 +1,64 @@
 <script lang="ts">
-	import { Icon } from '#lib/components/ui/icon/index.js';
-	import keyboardArrowDownIcon from '@material-symbols/svg-600/rounded/keyboard_arrow_down.svg?raw';
-	import { cn, type WithElementRef } from '#lib/utils.js';
+	import arrowDropDownIcon from '@material-symbols/svg-600/rounded/arrow_drop_down.svg?raw';
 	import type { HTMLSelectAttributes } from 'svelte/elements';
-
-	type NativeSelectProps = Omit<WithElementRef<HTMLSelectAttributes, HTMLSelectElement>, 'size'> & {
-		size?: 'sm' | 'default';
-	};
+	import { Icon } from '#lib/components/ui/icon/index.js';
+	import {
+		textFieldLabelVariants,
+		textFieldVariants,
+		type TextFieldVariant
+	} from '#lib/components/ui/input/index.js';
+	import { cn, type WithElementRef } from '#lib/utils.js';
 
 	let {
 		ref = $bindable(null),
 		value = $bindable(),
+		variant = 'filled',
+		label,
 		class: className,
-		size = 'default',
 		children,
 		...restProps
-	}: NativeSelectProps = $props();
+	}: Omit<WithElementRef<HTMLSelectAttributes, HTMLSelectElement>, 'size'> & {
+		variant?: TextFieldVariant;
+		/** A label inside the field. It floats to the top unless the selected option's value is empty. */
+		label?: string;
+	} = $props();
 </script>
 
-<div
-	class={cn('group/native-select relative w-fit has-[select:disabled]:opacity-50', className)}
+<svelte:element
+	this={label ? 'label' : 'div'}
+	class={cn(
+		textFieldVariants({ variant }),
+		'group/native-select relative block h-14 w-fit min-w-28',
+		className
+	)}
 	data-slot="native-select-wrapper"
-	data-size={size}
 >
 	<select
 		bind:value
 		bind:this={ref}
 		data-slot="native-select"
-		data-size={size}
-		class="h-8 w-full min-w-0 appearance-none rounded-lg border border-input bg-transparent py-1 pr-8 pl-2.5 text-sm transition-colors outline-none select-none selection:bg-primary selection:text-primary-foreground placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 disabled:pointer-events-none disabled:cursor-not-allowed aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 data-[size=sm]:h-7 data-[size=sm]:rounded-[min(var(--radius-md),10px)] data-[size=sm]:py-0.5 dark:bg-input/30 dark:hover:bg-input/50 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40"
+		class={cn(
+			'peer size-full cursor-pointer appearance-none truncate rounded-[inherit] ps-4 pe-14 focus-ring outline-none disabled:cursor-default disabled:opacity-100',
+			label && 'pt-6 pb-2 has-[option[value=""]:checked]:text-transparent'
+		)}
 		{...restProps}
 	>
 		{@render children?.()}
 	</select>
+	{#if label}
+		<span
+			data-slot="text-field-label"
+			class={cn(
+				textFieldLabelVariants(),
+				'max-w-[calc(100%-4.5rem)] peer-has-[option[value=""]:checked]:[--label-scale:1] peer-has-[option[value=""]:checked]:[--label-y:16px]'
+			)}
+		>
+			{label}
+		</span>
+	{/if}
 	<Icon
-		icon={keyboardArrowDownIcon}
-		class="pointer-events-none absolute top-1/2 right-2.5 size-4 -translate-y-1/2 text-muted-foreground select-none"
-		aria-hidden
+		icon={arrowDropDownIcon}
+		class="pointer-events-none absolute end-4 top-1/2 -translate-y-1/2 peer-enabled:text-on-surface-variant peer-aria-invalid:text-error"
 		data-slot="native-select-icon"
 	/>
-</div>
+</svelte:element>

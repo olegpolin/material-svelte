@@ -1,7 +1,6 @@
 <script lang="ts">
 	import { RadioGroup as RadioGroupPrimitive } from 'bits-ui';
-	import { Icon } from '#lib/components/ui/icon/index.js';
-	import circleIcon from '@material-symbols/svg-600/rounded/circle.svg?raw';
+	import { ripple } from '#lib/registry/lib/ripple.js';
 	import { cn, type WithoutChildrenOrChild } from '#lib/utils.js';
 
 	let {
@@ -15,19 +14,19 @@
 	bind:ref
 	data-slot="radio-group-item"
 	class={cn(
-		'group/radio-group-item peer relative flex aspect-square size-4 shrink-0 rounded-full border border-input outline-none group-has-[:focus-visible]/field-label:ring-0 group-has-[:focus-visible]/field-label:not-data-checked:border-input after:absolute after:-inset-x-3 after:-inset-y-2 focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 aria-invalid:aria-checked:border-primary dark:bg-input/30 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40 data-checked:border-primary data-checked:bg-primary data-checked:text-primary-foreground group-has-[:focus-visible]/field-label:data-checked:border-primary dark:data-checked:bg-primary',
+		'peer group/radio-group-item state-layer touch-target block size-5 shrink-0 cursor-pointer rounded-full border-2 border-on-surface-variant text-on-surface transition-colors effects outline-none before:-inset-3 before:outline-secondary before:[--ripple-x:50%] before:[--ripple-y:50%] hover:border-on-surface focus-visible:border-on-surface focus-visible:before:outline-3 active:text-primary disabled:cursor-default disabled:border-on-surface/38 aria-invalid:border-error aria-invalid:text-error data-checked:border-primary data-checked:text-primary data-checked:active:text-on-surface data-checked:disabled:border-on-surface/38 data-checked:aria-invalid:border-error data-checked:aria-invalid:text-error',
 		className
 	)}
+	{@attach ripple}
 	{...restProps}
 >
 	{#snippet children({ checked })}
-		<div data-slot="radio-group-indicator" class="flex size-4 items-center justify-center">
-			{#if checked}
-				<Icon
-					icon={circleIcon}
-					class="absolute top-1/2 left-1/2 size-2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-primary-foreground"
-				/>
-			{/if}
-		</div>
+		<span
+			data-slot="radio-group-indicator"
+			class={cn(
+				'absolute inset-0.75 rounded-full bg-primary transition-[scale] spring-fast group-disabled/radio-group-item:bg-on-surface/38 group-aria-invalid/radio-group-item:bg-error',
+				!checked && 'scale-0'
+			)}
+		></span>
 	{/snippet}
 </RadioGroupPrimitive.Item>

@@ -17,10 +17,6 @@
 	bind:value
 	data-slot="input-otp"
 	spellcheck={false}
-	class={cn(
-		'cn-input-otp flex items-center has-disabled:opacity-50',
-		'disabled:cursor-not-allowed',
-		className
-	)}
+	class={cn('group/input-otp flex min-w-0 items-center gap-2', className)}
 	{...restProps}
 />

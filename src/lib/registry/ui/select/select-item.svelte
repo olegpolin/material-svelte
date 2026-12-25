@@ -1,7 +1,9 @@
 <script lang="ts">
-	import { Select as SelectPrimitive } from 'bits-ui';
-	import { Icon } from '#lib/components/ui/icon/index.js';
 	import checkIcon from '@material-symbols/svg-600/rounded/check.svg?raw';
+	import { Select as SelectPrimitive } from 'bits-ui';
+	import { menuItem } from '#lib/components/ui/dropdown-menu/menu.js';
+	import { Icon } from '#lib/components/ui/icon/index.js';
+	import { ripple } from '#lib/registry/lib/ripple.js';
 	import { cn, type WithoutChild } from '#lib/utils.js';
 
 	let {
@@ -20,24 +22,26 @@
 	{label}
 	data-slot="select-item"
 	class={cn(
-		"relative flex w-full cursor-default items-center gap-1.5 rounded-md py-1 pr-8 pl-1.5 text-sm outline-hidden select-none focus:bg-accent focus:text-accent-foreground not-data-[variant=destructive]:focus:**:text-accent-foreground data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 *:[span]:last:flex *:[span]:last:items-center *:[span]:last:gap-2",
-		'data-highlighted:bg-accent data-highlighted:text-accent-foreground',
+		menuItem,
+		'data-highlighted:[--state-opacity:10%] data-selected:rounded-md data-selected:bg-(--menu-selected) data-selected:text-(--on-menu-selected) data-selected:[--on-menu-variant:var(--on-menu-selected)]',
 		className
 	)}
+	{@attach ripple}
 	{...restProps}
 >
 	{#snippet children({ selected, highlighted })}
-		<span class="pointer-events-none absolute right-2 flex size-4 items-center justify-center">
-			{#if selected}
-				<Icon icon={checkIcon} class="pointer-events-none" />
-			{/if}
+		<span
+			class={cn(
+				'flex w-5 shrink-0 overflow-hidden transition-[width,margin,opacity] spring-fast',
+				!selected && '-me-2 w-0 opacity-0'
+			)}
+		>
+			<Icon icon={checkIcon} />
 		</span>
-		<span class="flex flex-1 shrink-0 gap-2 whitespace-nowrap">
-			{#if childrenProp}
-				{@render childrenProp({ selected, highlighted })}
-			{:else}
-				{label || value}
-			{/if}
-		</span>
+		{#if childrenProp}
+			{@render childrenProp({ selected, highlighted })}
+		{:else}
+			{label || value}
+		{/if}
 	{/snippet}
 </SelectPrimitive.Item>

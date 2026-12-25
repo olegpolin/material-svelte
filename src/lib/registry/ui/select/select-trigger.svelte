@@ -1,30 +1,64 @@
 <script lang="ts">
+	import arrowDropDownIcon from '@material-symbols/svg-600/rounded/arrow_drop_down.svg?raw';
 	import { Select as SelectPrimitive } from 'bits-ui';
 	import { Icon } from '#lib/components/ui/icon/index.js';
-	import keyboardArrowDownIcon from '@material-symbols/svg-600/rounded/keyboard_arrow_down.svg?raw';
+	import {
+		textFieldLabelVariants,
+		textFieldVariants,
+		type TextFieldVariant
+	} from '#lib/components/ui/input/index.js';
 	import { cn, type WithoutChild } from '#lib/utils.js';
+
+	const uid = $props.id();
 
 	let {
 		ref = $bindable(null),
+		variant = 'filled',
+		label,
 		class: className,
 		children,
-		size = 'default',
 		...restProps
 	}: WithoutChild<SelectPrimitive.TriggerProps> & {
-		size?: 'sm' | 'default';
+		variant?: TextFieldVariant;
+		/** A label inside the field. It floats to the top when the menu is open or has a value. */
+		label?: string;
 	} = $props();
 </script>
 
 <SelectPrimitive.Trigger
 	bind:ref
 	data-slot="select-trigger"
-	data-size={size}
+	aria-labelledby={label && `${uid}-label`}
 	class={cn(
-		"flex w-fit items-center justify-between gap-1.5 rounded-lg border border-input bg-transparent py-2 pr-2 pl-2.5 text-sm whitespace-nowrap transition-colors outline-none select-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 data-placeholder:text-muted-foreground data-[size=default]:h-8 data-[size=sm]:h-7 data-[size=sm]:rounded-[min(var(--radius-md),10px)] *:data-[slot=select-value]:line-clamp-1 *:data-[slot=select-value]:flex *:data-[slot=select-value]:flex *:data-[slot=select-value]:items-center *:data-[slot=select-value]:gap-1.5 dark:bg-input/30 dark:hover:bg-input/50 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+		textFieldVariants({ variant }),
+		'group/select-trigger relative flex h-14 w-fit min-w-28 cursor-pointer items-center gap-4 px-4 text-start whitespace-nowrap focus-ring select-none disabled:cursor-default',
+		label
+			? 'data-placeholder:data-closed:[--label-scale:1] data-placeholder:data-closed:[--label-y:16px]'
+			: 'not-disabled:data-placeholder:text-on-surface-variant',
 		className
 	)}
 	{...restProps}
 >
-	{@render children?.()}
-	<Icon icon={keyboardArrowDownIcon} class="pointer-events-none size-4 text-muted-foreground" />
+	{#if label}
+		<span
+			id="{uid}-label"
+			data-slot="text-field-label"
+			class={cn(textFieldLabelVariants(), 'max-w-[calc(100%-4.5rem)]')}
+		>
+			{label}
+		</span>
+	{/if}
+	<span
+		class={cn(
+			'flex min-w-0 flex-1 items-center gap-2 *:truncate',
+			label &&
+				'translate-y-2 transition-opacity effects-fast group-data-placeholder/select-trigger:group-data-closed/select-trigger:opacity-0'
+		)}
+	>
+		{@render children?.()}
+	</span>
+	<Icon
+		icon={arrowDropDownIcon}
+		class="shrink-0 transition-[rotate] spring-fast group-not-disabled/select-trigger:text-on-surface-variant group-aria-invalid/select-trigger:text-error group-data-open/select-trigger:rotate-180"
+	/>
 </SelectPrimitive.Trigger>

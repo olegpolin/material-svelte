@@ -1,48 +1,100 @@
+<script lang="ts" module>
+	import { type VariantProps, tv } from 'tailwind-variants';
+
+	// For an input, select or button, or for an element around one.
+	export const textFieldVariants = tv({
+		base: 'peer/text-field w-full min-w-0 rounded-lg bg-(--field) type-body-lg text-on-surface caret-primary transition-[background-color,border-color,color] effects-fast outline-none hover:bg-[color-mix(in_srgb,var(--field),var(--on-surface)_8%)] [--label-color:var(--on-surface-variant)] has-[:placeholder-shown:not(:focus,:autofill)]:[--label-scale:1] has-[:placeholder-shown:not(:focus,:autofill)]:[--label-y:16px] [&:is([aria-invalid=true],:has([aria-invalid=true]))]:caret-error [&:is([aria-invalid=true],:has([aria-invalid=true]))]:[--label-color:var(--error)] [&:is(:disabled,:has(:is(input,textarea,select):disabled))]:text-on-surface/38 [&:is(:disabled,:has(:is(input,textarea,select):disabled))]:[--label-color:currentColor]',
+		variants: {
+			variant: {
+				filled:
+					'[--field:var(--surface-container)] [&:is([aria-invalid=true],:has([aria-invalid=true]))]:[--field:var(--error-container)] [&:is(:disabled,:has(:is(input,textarea,select):disabled))]:bg-on-surface/10',
+				outlined:
+					'border border-outline-variant [--field:transparent] [&:is([aria-invalid=true],:has([aria-invalid=true]))]:border-error [&:is(:disabled,:has(:is(input,textarea,select):disabled))]:border-on-surface/12 [&:is(:disabled,:has(:is(input,textarea,select):disabled))]:bg-transparent'
+			}
+		},
+		defaultVariants: {
+			variant: 'filled'
+		}
+	});
+
+	export const textFieldLabelVariants = tv({
+		base: 'pointer-events-none absolute start-4 top-0 max-w-[calc(100%-2rem)] origin-top-left translate-y-(--label-y,7px) scale-(--label-scale,0.75) truncate type-body-lg text-(--label-color) transition-[translate,scale,color] spring-fast rtl:origin-top-right'
+	});
+
+	export type TextFieldVariant = VariantProps<typeof textFieldVariants>['variant'];
+</script>
+
 <script lang="ts">
-	import { cn, type WithElementRef } from '#lib/utils.js';
 	import type { HTMLInputAttributes, HTMLInputTypeAttribute } from 'svelte/elements';
+	import { cn, type WithElementRef } from '#lib/utils.js';
 
 	type InputType = Exclude<HTMLInputTypeAttribute, 'file'>;
 
 	type Props = WithElementRef<
 		Omit<HTMLInputAttributes, 'type'> &
 			({ type: 'file'; files?: FileList | null } | { type?: InputType; files?: undefined })
-	>;
+	> & {
+		/** Pass `null` for an input without a container. */
+		variant?: TextFieldVariant | null;
+		/** A label inside the field. It floats to the top when the field is focused or filled. */
+		label?: string;
+	};
 
 	let {
 		ref = $bindable(null),
 		value = $bindable(),
 		type,
 		files = $bindable(),
+		variant = 'filled',
+		label,
+		placeholder,
 		class: className,
 		'data-slot': dataSlot = 'input',
 		...restProps
 	}: Props = $props();
+
+	const inputClass = $derived(
+		cn(
+			'w-full min-w-0 bg-transparent outline-none placeholder:text-on-surface-variant autofill:[-webkit-text-fill-color:var(--on-surface)] autofill:[transition:background-color_99999s] file:border-0 file:bg-transparent file:p-0 file:text-primary disabled:file:text-on-surface/38 disabled:placeholder:text-on-surface/38',
+			label
+				? 'h-full px-4 pt-6 pb-2 placeholder:transition-opacity placeholder:effects-fast not-focus:placeholder:opacity-0'
+				: [variant && textFieldVariants({ variant }), 'h-14 px-4', className]
+		)
+	);
 </script>
 
-{#if type === 'file'}
-	<input
-		bind:this={ref}
-		data-slot={dataSlot}
-		class={cn(
-			'h-8 w-full min-w-0 rounded-lg border border-input bg-transparent px-2.5 py-1 text-base transition-colors outline-none file:inline-flex file:h-6 file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-foreground placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 disabled:pointer-events-none disabled:cursor-not-allowed disabled:bg-input/50 disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 md:text-sm dark:bg-input/30 dark:disabled:bg-input/80 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40',
-			className
-		)}
-		type="file"
-		bind:files
-		bind:value
-		{...restProps}
-	/>
+{#snippet input()}
+	{#if type === 'file'}
+		<input
+			bind:this={ref}
+			data-slot={dataSlot}
+			class={inputClass}
+			type="file"
+			bind:files
+			bind:value
+			{...restProps}
+		/>
+	{:else}
+		<input
+			bind:this={ref}
+			data-slot={dataSlot}
+			class={inputClass}
+			{type}
+			placeholder={placeholder ?? (label && ' ')}
+			bind:value
+			{...restProps}
+		/>
+	{/if}
+{/snippet}
+
+{#if label}
+	<label
+		data-slot="text-field"
+		class={cn(variant && textFieldVariants({ variant }), 'relative block h-14', className)}
+	>
+		{@render input()}
+		<span data-slot="text-field-label" class={textFieldLabelVariants()}>{label}</span>
+	</label>
 {:else}
-	<input
-		bind:this={ref}
-		data-slot={dataSlot}
-		class={cn(
-			'h-8 w-full min-w-0 rounded-lg border border-input bg-transparent px-2.5 py-1 text-base transition-colors outline-none file:inline-flex file:h-6 file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-foreground placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 disabled:pointer-events-none disabled:cursor-not-allowed disabled:bg-input/50 disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 md:text-sm dark:bg-input/30 dark:disabled:bg-input/80 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40',
-			className
-		)}
-		{type}
-		bind:value
-		{...restProps}
-	/>
+	{@render input()}
 {/if}

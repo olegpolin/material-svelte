@@ -17,7 +17,7 @@
 	bind:this={ref}
 	data-slot="input-otp-separator"
 	role="separator"
-	class={cn("flex items-center [&_svg:not([class*='size-'])]:size-4", className)}
+	class={cn('flex shrink-0 items-center text-on-surface-variant', className)}
 	{...restProps}
 >
 	{#if children}

@@ -38,7 +38,10 @@
 		bind:this={ref}
 		role="alert"
 		data-slot="field-error"
-		class={cn('text-sm font-normal text-destructive', className)}
+		class={cn(
+			'type-body-sm text-error peer-[*]/text-field:-mt-1 peer-[*]/text-field:px-4',
+			className
+		)}
 		{...restProps}
 	>
 		{#if children}
@@ -46,7 +49,7 @@
 		{:else if singleErrorMessage}
 			{singleErrorMessage}
 		{:else if isMultipleErrors}
-			<ul class="ml-4 flex list-disc flex-col gap-1">
+			<ul class="ms-4 flex list-disc flex-col gap-1">
 				{#each errors ?? [] as error, index (index)}
 					{#if error?.message}
 						<li>{error.message}</li>

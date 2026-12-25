@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { Select as SelectPrimitive } from 'bits-ui';
+	import { menuLabel } from '#lib/components/ui/dropdown-menu/menu.js';
 	import { cn } from '#lib/utils.js';
 	import type { ComponentProps } from 'svelte';
 
@@ -14,7 +15,7 @@
 <SelectPrimitive.GroupHeading
 	bind:ref
 	data-slot="select-group-heading"
-	class={cn('px-1.5 py-1 text-xs text-muted-foreground', className)}
+	class={cn(menuLabel, className)}
 	{...restProps}
 >
 	{@render children?.()}
