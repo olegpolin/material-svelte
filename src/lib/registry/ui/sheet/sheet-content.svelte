@@ -1,17 +1,35 @@
 <script lang="ts" module>
-	export type Side = 'top' | 'right' | 'bottom' | 'left';
+	import { type VariantProps, tv } from 'tailwind-variants';
+
+	export const sheetVariants = tv({
+		base: 'fixed z-50 flex flex-col bg-surface-container-low text-on-surface shadow-xs duration-500 ease-emphasized outline-none motion-reduce:animate-none! data-open:animate-in data-closed:animate-out data-closed:effects',
+		variants: {
+			side: {
+				top: 'inset-x-0 top-0 mx-auto max-h-[calc(100dvh-4.5rem)] w-full max-w-160 rounded-b-2xl data-open:slide-in-from-top data-closed:slide-out-to-top',
+				right:
+					'inset-y-0 right-0 w-[calc(100%-3.5rem)] max-w-100 rounded-l-lg data-open:slide-in-from-right data-closed:slide-out-to-right',
+				bottom:
+					'inset-x-0 bottom-0 mx-auto max-h-[calc(100dvh-4.5rem)] w-full max-w-160 rounded-t-2xl data-open:slide-in-from-bottom data-closed:slide-out-to-bottom',
+				left: 'inset-y-0 left-0 w-[calc(100%-3.5rem)] max-w-100 rounded-r-lg data-open:slide-in-from-left data-closed:slide-out-to-left'
+			}
+		},
+		defaultVariants: {
+			side: 'right'
+		}
+	});
+
+	export type Side = VariantProps<typeof sheetVariants>['side'];
 </script>
 
 <script lang="ts">
-	import { Dialog as SheetPrimitive } from 'bits-ui';
-	import { Icon } from '#lib/components/ui/icon/index.js';
 	import closeIcon from '@material-symbols/svg-600/rounded/close.svg?raw';
+	import { Dialog as SheetPrimitive } from 'bits-ui';
+	import type { ComponentProps, Snippet } from 'svelte';
 	import { Button } from '#lib/components/ui/button/index.js';
+	import { Icon } from '#lib/components/ui/icon/index.js';
 	import { cn, type WithoutChildrenOrChild } from '#lib/utils.js';
 	import SheetOverlay from './sheet-overlay.svelte';
 	import SheetPortal from './sheet-portal.svelte';
-	import type { Snippet } from 'svelte';
-	import type { ComponentProps } from 'svelte';
 
 	let {
 		ref = $bindable(null),
@@ -35,17 +53,14 @@
 		bind:ref
 		data-slot="sheet-content"
 		data-side={side}
-		class={cn(
-			'fixed z-50 flex flex-col gap-4 bg-popover bg-clip-padding text-sm text-popover-foreground shadow-lg transition duration-200 ease-in-out data-[side=bottom]:inset-x-0 data-[side=bottom]:bottom-0 data-[side=bottom]:h-auto data-[side=bottom]:border-t data-[side=left]:inset-y-0 data-[side=left]:left-0 data-[side=left]:h-full data-[side=left]:w-3/4 data-[side=left]:border-r data-[side=right]:inset-y-0 data-[side=right]:right-0 data-[side=right]:h-full data-[side=right]:w-3/4 data-[side=right]:border-l data-[side=top]:inset-x-0 data-[side=top]:top-0 data-[side=top]:h-auto data-[side=top]:border-b data-[side=left]:sm:max-w-sm data-[side=right]:sm:max-w-sm data-open:animate-in data-open:fade-in-0 data-[side=bottom]:data-open:slide-in-from-bottom-10 data-[side=left]:data-open:slide-in-from-left-10 data-[side=right]:data-open:slide-in-from-right-10 data-[side=top]:data-open:slide-in-from-top-10 data-closed:animate-out data-closed:fade-out-0 data-[side=bottom]:data-closed:slide-out-to-bottom-10 data-[side=left]:data-closed:slide-out-to-left-10 data-[side=right]:data-closed:slide-out-to-right-10 data-[side=top]:data-closed:slide-out-to-top-10',
-			className
-		)}
+		class={cn(sheetVariants({ side }), className)}
 		{...restProps}
 	>
 		{@render children?.()}
 		{#if showCloseButton}
 			<SheetPrimitive.Close data-slot="sheet-close">
 				{#snippet child({ props })}
-					<Button variant="text" class="absolute top-3 right-3" size="icon-sm" {...props}>
+					<Button variant="text" class="absolute top-4 right-4" size="icon-sm" {...props}>
 						<Icon icon={closeIcon} />
 						<span class="sr-only">Close</span>
 					</Button>

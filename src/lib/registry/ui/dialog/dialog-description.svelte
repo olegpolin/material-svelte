@@ -12,9 +12,6 @@
 <DialogPrimitive.Description
 	bind:ref
 	data-slot="dialog-description"
-	class={cn(
-		'text-sm text-muted-foreground *:[a]:underline *:[a]:underline-offset-3 *:[a]:hover:text-foreground',
-		className
-	)}
+	class={cn('type-body-md text-on-surface-variant [&_a]:text-primary [&_a]:underline', className)}
 	{...restProps}
 />

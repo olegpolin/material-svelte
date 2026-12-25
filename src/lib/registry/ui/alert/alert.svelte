@@ -2,16 +2,17 @@
 	import { type VariantProps, tv } from 'tailwind-variants';
 
 	export const alertVariants = tv({
-		base: "grid gap-0.5 rounded-lg border px-2.5 py-2 text-left text-sm has-data-[slot=alert-action]:relative has-data-[slot=alert-action]:pr-18 has-[>svg]:grid-cols-[auto_1fr] has-[>svg]:gap-x-2 *:[svg]:row-span-2 *:[svg]:translate-y-0.5 *:[svg]:text-current *:[svg:not([class*='size-'])]:size-4 group/alert relative w-full",
+		base: 'group/alert grid w-full gap-x-4 rounded-md p-4 text-start type-body-md has-data-[slot=alert-action]:sm:grid-cols-[1fr_auto] has-[>svg]:grid-cols-[auto_1fr] has-[>svg]:has-data-[slot=alert-action]:sm:grid-cols-[auto_1fr_auto] *:[svg]:row-span-2 *:[svg]:shrink-0',
 		variants: {
 			variant: {
-				default: 'bg-card text-card-foreground',
-				destructive:
-					'text-destructive bg-card *:data-[slot=alert-description]:text-destructive/90 *:[svg]:text-current'
+				filled: 'bg-surface-container-highest text-on-surface *:[svg]:text-primary',
+				tonal: 'bg-secondary-container text-on-secondary-container',
+				outlined: 'border border-outline-variant bg-surface text-on-surface *:[svg]:text-primary',
+				error: 'bg-error-container text-on-error-container'
 			}
 		},
 		defaultVariants: {
-			variant: 'default'
+			variant: 'filled'
 		}
 	});
 
@@ -19,13 +20,13 @@
 </script>
 
 <script lang="ts">
-	import { cn, type WithElementRef } from '#lib/utils.js';
 	import type { HTMLAttributes } from 'svelte/elements';
+	import { cn, type WithElementRef } from '#lib/utils.js';
 
 	let {
 		ref = $bindable(null),
 		class: className,
-		variant = 'default',
+		variant = 'filled',
 		children,
 		...restProps
 	}: WithElementRef<HTMLAttributes<HTMLDivElement>> & {

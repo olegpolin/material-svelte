@@ -1,31 +1,75 @@
 <script lang="ts">
-	import { Icon } from '#lib/components/ui/icon/index.js';
-	import progressActivityIcon from '@material-symbols/svg-600/rounded/progress_activity.svg?raw';
-	import { cn } from '#lib/utils.js';
 	import type { SVGAttributes } from 'svelte/elements';
+	import { cn } from '#lib/utils.js';
 
-	let {
-		class: className,
-		role = 'status',
-		// we add name, color, and stroke for compatibility with different icon libraries props.
-		// only forward them when set, otherwise `stroke: undefined` overrides the icon's `currentColor`
-		name,
-		color,
-		stroke,
-		className: legacyClassName,
-		'aria-label': ariaLabel = 'Loading',
-		...restProps
-	}: SVGAttributes<SVGSVGElement> = $props();
+	let { class: className, ...restProps }: SVGAttributes<SVGSVGElement> = $props();
 </script>
 
-<Icon
-	icon={progressActivityIcon}
-	{role}
-	{...name != null ? { name } : {}}
-	{...color != null ? { color } : {}}
-	{...stroke != null ? { stroke } : {}}
-	{...legacyClassName != null ? { className: legacyClassName } : {}}
-	aria-label={ariaLabel}
-	class={cn('size-4 animate-spin', className)}
+<svg
+	viewBox="0 0 24 24"
+	width="24"
+	height="24"
+	fill="none"
+	data-slot="spinner"
+	role="status"
+	aria-label="Loading"
+	class={cn('shrink-0', className)}
 	{...restProps}
-/>
+>
+	<circle
+		cx="12"
+		cy="12"
+		r="9.5"
+		pathLength="100"
+		stroke="currentColor"
+		stroke-width="2.5"
+		stroke-linecap="round"
+		stroke-dasharray="10 100"
+	/>
+</svg>
+
+<style>
+	svg {
+		animation:
+			turn 6s linear infinite,
+			step 6s cubic-bezier(0.05, 0.7, 0.1, 1) infinite;
+	}
+
+	circle {
+		animation: length 6s cubic-bezier(0.2, 0, 0, 1) infinite;
+	}
+
+	@keyframes turn {
+		to {
+			transform: rotate(1080deg);
+		}
+	}
+
+	@keyframes step {
+		0% {
+			rotate: 0deg;
+		}
+		5%,
+		25% {
+			rotate: 90deg;
+		}
+		30%,
+		50% {
+			rotate: 180deg;
+		}
+		55%,
+		75% {
+			rotate: 270deg;
+		}
+		80%,
+		100% {
+			rotate: 360deg;
+		}
+	}
+
+	@keyframes length {
+		50% {
+			stroke-dasharray: 87 100;
+		}
+	}
+</style>

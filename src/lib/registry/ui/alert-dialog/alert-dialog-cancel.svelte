@@ -5,12 +5,13 @@
 		type ButtonVariant,
 		type ButtonSize
 	} from '#lib/components/ui/button/index.js';
+	import { ripple } from '#lib/registry/lib/ripple.js';
 	import { cn } from '#lib/utils.js';
 
 	let {
 		ref = $bindable(null),
 		class: className,
-		variant = 'outlined',
+		variant = 'text',
 		size = 'sm',
 		...restProps
 	}: AlertDialogPrimitive.CancelProps & {
@@ -22,6 +23,7 @@
 <AlertDialogPrimitive.Cancel
 	bind:ref
 	data-slot="alert-dialog-cancel"
-	class={cn(buttonVariants({ variant, size }), '', className)}
+	class={cn(buttonVariants({ variant, size }), className)}
+	{@attach ripple}
 	{...restProps}
 />

@@ -3,10 +3,17 @@
 
 	let {
 		shouldScaleBackground = true,
+		autoFocus = true,
 		open = $bindable(false),
 		activeSnapPoint = $bindable(null),
 		...restProps
 	}: DrawerPrimitive.RootProps = $props();
 </script>
 
-<DrawerPrimitive.NestedRoot {shouldScaleBackground} bind:open bind:activeSnapPoint {...restProps} />
+<DrawerPrimitive.NestedRoot
+	{shouldScaleBackground}
+	{autoFocus}
+	bind:open
+	bind:activeSnapPoint
+	{...restProps}
+/>

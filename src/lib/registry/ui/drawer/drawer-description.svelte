@@ -12,6 +12,6 @@
 <DrawerPrimitive.Description
 	bind:ref
 	data-slot="drawer-description"
-	class={cn('text-sm text-muted-foreground', className)}
+	class={cn('type-body-md text-on-surface-variant', className)}
 	{...restProps}
 />

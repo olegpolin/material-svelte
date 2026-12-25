@@ -13,7 +13,10 @@
 <div
 	bind:this={ref}
 	data-slot="dialog-header"
-	class={cn('flex flex-col gap-2', className)}
+	class={cn(
+		'flex flex-col gap-4 group-has-[>[data-slot=dialog-close]]/dialog-content:pe-10 [&>svg]:self-center [&>svg]:text-secondary [&>svg~[data-slot=dialog-title]]:text-center',
+		className
+	)}
 	{...restProps}
 >
 	{@render children?.()}
