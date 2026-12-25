@@ -1,13 +1,14 @@
-import Root from "./item.svelte";
-import Group from "./item-group.svelte";
-import Separator from "./item-separator.svelte";
-import Header from "./item-header.svelte";
-import Footer from "./item-footer.svelte";
-import Content from "./item-content.svelte";
-import Title from "./item-title.svelte";
-import Description from "./item-description.svelte";
-import Actions from "./item-actions.svelte";
-import Media from "./item-media.svelte";
+import Actions from './item-actions.svelte';
+import Content from './item-content.svelte';
+import Description from './item-description.svelte';
+import Footer from './item-footer.svelte';
+import Group from './item-group.svelte';
+import Header from './item-header.svelte';
+import Media from './item-media.svelte';
+import Overline from './item-overline.svelte';
+import Separator from './item-separator.svelte';
+import Title from './item-title.svelte';
+import Root from './item.svelte';
 
 export {
 	Root,
@@ -16,6 +17,7 @@ export {
 	Header,
 	Footer,
 	Content,
+	Overline,
 	Title,
 	Description,
 	Actions,
@@ -27,8 +29,9 @@ export {
 	Header as ItemHeader,
 	Footer as ItemFooter,
 	Content as ItemContent,
+	Overline as ItemOverline,
 	Title as ItemTitle,
 	Description as ItemDescription,
 	Actions as ItemActions,
-	Media as ItemMedia,
+	Media as ItemMedia
 };

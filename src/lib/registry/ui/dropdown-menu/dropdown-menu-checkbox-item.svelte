@@ -1,9 +1,12 @@
 <script lang="ts">
-	import { DropdownMenu as DropdownMenuPrimitive } from "bits-ui";
-	import CheckIcon from "@lucide/svelte/icons/check";
-	import MinusIcon from "@lucide/svelte/icons/minus";
-	import { cn, type WithoutChildrenOrChild } from "#lib/utils.js";
-	import type { Snippet } from "svelte";
+	import { DropdownMenu as DropdownMenuPrimitive } from 'bits-ui';
+	import { Icon } from '#lib/components/ui/icon/index.js';
+	import removeIcon from '@material-symbols/svg-600/rounded/remove.svg?raw';
+	import checkIcon from '@material-symbols/svg-600/rounded/check.svg?raw';
+	import { ripple } from '#lib/registry/lib/ripple.js';
+	import { cn, type WithoutChildrenOrChild } from '#lib/utils.js';
+	import { menuItem, menuItemIndicator } from './menu.js';
+	import type { Snippet } from 'svelte';
 
 	let {
 		ref = $bindable(null),
@@ -11,6 +14,7 @@
 		indeterminate = $bindable(false),
 		class: className,
 		children: childrenProp,
+		closeOnSelect = false,
 		...restProps
 	}: WithoutChildrenOrChild<DropdownMenuPrimitive.CheckboxItemProps> & {
 		children?: Snippet;
@@ -19,24 +23,17 @@
 
 <DropdownMenuPrimitive.CheckboxItem
 	bind:ref
+	{closeOnSelect}
 	bind:checked
 	bind:indeterminate
 	data-slot="dropdown-menu-checkbox-item"
-	class={cn(
-		"focus:bg-foreground/8 focus:text-foreground data-highlighted:bg-foreground/8 data-highlighted:text-foreground relative flex cursor-default items-center gap-3 py-3 ps-10 pe-4 min-h-12 text-sm outline-hidden select-none data-[disabled]:pointer-events-none data-[disabled]:opacity-40 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-5 transition-colors",
-		className
-	)}
+	class={cn(menuItem, className)}
+	{@attach ripple}
 	{...restProps}
 >
-	{#snippet children({ checked, indeterminate })}
-		<span
-			class="pointer-events-none absolute start-3 flex size-4 items-center justify-center"
-		>
-			{#if indeterminate}
-				<MinusIcon class="size-4" />
-			{:else}
-				<CheckIcon class={cn("size-4", !checked && "text-transparent")} />
-			{/if}
+	{#snippet children({ indeterminate })}
+		<span data-slot="dropdown-menu-checkbox-item-indicator" class={menuItemIndicator}>
+			<Icon icon={indeterminate ? removeIcon : checkIcon} />
 		</span>
 		{@render childrenProp?.()}
 	{/snippet}

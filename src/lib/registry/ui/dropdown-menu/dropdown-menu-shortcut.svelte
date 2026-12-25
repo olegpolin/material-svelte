@@ -1,6 +1,7 @@
 <script lang="ts">
-	import type { HTMLAttributes } from "svelte/elements";
-	import { cn, type WithElementRef } from "#lib/utils.js";
+	import { cn, type WithElementRef } from '#lib/utils.js';
+	import { menuShortcut } from './menu.js';
+	import type { HTMLAttributes } from 'svelte/elements';
 
 	let {
 		ref = $bindable(null),
@@ -13,7 +14,7 @@
 <span
 	bind:this={ref}
 	data-slot="dropdown-menu-shortcut"
-	class={cn("text-muted-foreground ms-auto text-xs tracking-widest", className)}
+	class={cn(menuShortcut, className)}
 	{...restProps}
 >
 	{@render children?.()}

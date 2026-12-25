@@ -1,6 +1,6 @@
 <script lang="ts">
-	import { cn, type WithElementRef } from "#lib/utils.js";
-	import type { HTMLAttributes } from "svelte/elements";
+	import type { HTMLAttributes } from 'svelte/elements';
+	import { cn, type WithElementRef } from '#lib/utils.js';
 
 	let {
 		ref = $bindable(null),
@@ -13,10 +13,7 @@
 <div
 	bind:this={ref}
 	data-slot="empty-content"
-	class={cn(
-		"gap-2.5 text-sm flex w-full max-w-sm min-w-0 flex-col items-center text-balance",
-		className
-	)}
+	class={cn('flex w-full max-w-sm min-w-0 flex-col items-center gap-2 type-body-md', className)}
 	{...restProps}
 >
 	{@render children?.()}

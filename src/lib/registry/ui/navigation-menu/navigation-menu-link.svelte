@@ -1,6 +1,7 @@
 <script lang="ts">
-	import { NavigationMenu as NavigationMenuPrimitive } from "bits-ui";
-	import { cn } from "#lib/utils.js";
+	import { NavigationMenu as NavigationMenuPrimitive } from 'bits-ui';
+	import { ripple } from '#lib/registry/lib/ripple.js';
+	import { cn } from '#lib/utils.js';
 
 	let {
 		ref = $bindable(null),
@@ -13,8 +14,9 @@
 	bind:ref
 	data-slot="navigation-menu-link"
 	class={cn(
-		"data-[active=true]:focus:bg-accent data-[active=true]:hover:bg-accent data-[active=true]:bg-accent/50 data-[active=true]:text-accent-foreground hover:bg-accent hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground focus-visible:ring-ring/50 [&_svg:not([class*='text-'])]:text-muted-foreground flex flex-col gap-1 rounded-sm p-2 text-sm transition-all outline-none focus-visible:ring-[3px] focus-visible:outline-1 [&_svg:not([class*='size-'])]:size-4",
+		"state-layer flex items-center gap-3 rounded-md p-3 type-label-lg text-on-surface focus-ring transition-[background-color,color] effects outline-none in-data-[slot=navigation-menu-content]:focus-visible:outline-offset-0 data-active:bg-secondary-container data-active:text-on-secondary-container [&_p]:type-body-md [&_p]:text-on-surface-variant [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-5",
 		className
 	)}
+	{@attach ripple}
 	{...restProps}
 />

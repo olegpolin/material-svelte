@@ -1,42 +1,48 @@
 <script lang="ts" module>
-	import { tv, type VariantProps } from "tailwind-variants";
+	import { type VariantProps, tv } from 'tailwind-variants';
+
 	export const sheetVariants = tv({
-		base: "bg-popover text-popover-foreground data-[state=open]:animate-in data-[state=closed]:animate-out fixed z-50 flex flex-col gap-4 shadow-2xl transition ease-out data-[state=closed]:duration-200 data-[state=open]:duration-300",
+		base: 'fixed z-50 flex flex-col bg-surface-container-low text-on-surface shadow-xs duration-500 ease-emphasized outline-none motion-reduce:animate-none! data-open:animate-in data-closed:animate-out data-closed:effects-fast',
 		variants: {
 			side: {
-				top: "data-[state=closed]:slide-out-to-top data-[state=open]:slide-in-from-top inset-x-0 top-0 h-auto rounded-b-3xl",
-				bottom: "data-[state=closed]:slide-out-to-bottom data-[state=open]:slide-in-from-bottom inset-x-0 bottom-0 h-auto rounded-t-3xl",
-				left: "data-[state=closed]:slide-out-to-start data-[state=open]:slide-in-from-start inset-y-0 start-0 h-full w-3/4 sm:max-w-sm rounded-e-3xl",
-				right: "data-[state=closed]:slide-out-to-end data-[state=open]:slide-in-from-end inset-y-0 end-0 h-full w-3/4 sm:max-w-sm rounded-s-3xl",
-			},
+				top: 'inset-x-0 top-0 mx-auto max-h-[calc(100dvh-4.5rem)] w-full max-w-160 rounded-b-2xl data-open:slide-in-from-top data-closed:slide-out-to-top',
+				right:
+					'inset-y-0 right-0 w-[calc(100%-3.5rem)] max-w-100 rounded-l-lg data-open:slide-in-from-right data-closed:slide-out-to-right',
+				bottom:
+					'inset-x-0 bottom-0 mx-auto max-h-[calc(100dvh-4.5rem)] w-full max-w-160 rounded-t-2xl data-open:slide-in-from-bottom data-closed:slide-out-to-bottom',
+				left: 'inset-y-0 left-0 w-[calc(100%-3.5rem)] max-w-100 rounded-r-lg data-open:slide-in-from-left data-closed:slide-out-to-left'
+			}
 		},
 		defaultVariants: {
-			side: "right",
-		},
+			side: 'right'
+		}
 	});
 
-	export type Side = VariantProps<typeof sheetVariants>["side"];
+	export type Side = VariantProps<typeof sheetVariants>['side'];
 </script>
 
 <script lang="ts">
-	import { Dialog as SheetPrimitive } from "bits-ui";
-	import XIcon from "@lucide/svelte/icons/x";
-	import type { Snippet } from "svelte";
-	import SheetPortal from "./sheet-portal.svelte";
-	import SheetOverlay from "./sheet-overlay.svelte";
-	import { cn, type WithoutChildrenOrChild } from "#lib/utils.js";
-	import type { ComponentProps } from "svelte";
+	import closeIcon from '@material-symbols/svg-600/rounded/close.svg?raw';
+	import { Dialog as SheetPrimitive } from 'bits-ui';
+	import type { ComponentProps, Snippet } from 'svelte';
+	import { Button } from '#lib/components/ui/button/index.js';
+	import { Icon } from '#lib/components/ui/icon/index.js';
+	import { cn, type WithoutChildrenOrChild } from '#lib/utils.js';
+	import SheetOverlay from './sheet-overlay.svelte';
+	import SheetPortal from './sheet-portal.svelte';
 
 	let {
 		ref = $bindable(null),
 		class: className,
-		side = "right",
+		side = 'right',
+		showCloseButton = true,
 		portalProps,
 		children,
 		...restProps
 	}: WithoutChildrenOrChild<SheetPrimitive.ContentProps> & {
 		portalProps?: WithoutChildrenOrChild<ComponentProps<typeof SheetPortal>>;
 		side?: Side;
+		showCloseButton?: boolean;
 		children: Snippet;
 	} = $props();
 </script>
@@ -46,15 +52,20 @@
 	<SheetPrimitive.Content
 		bind:ref
 		data-slot="sheet-content"
+		data-side={side}
 		class={cn(sheetVariants({ side }), className)}
 		{...restProps}
 	>
 		{@render children?.()}
-		<SheetPrimitive.Close
-			class="ring-offset-background focus-visible:ring-ring absolute end-4 top-4 rounded-xs opacity-70 transition-opacity hover:opacity-100 focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-hidden disabled:pointer-events-none"
-		>
-			<XIcon class="size-4" />
-			<span class="sr-only">Close</span>
-		</SheetPrimitive.Close>
+		{#if showCloseButton}
+			<SheetPrimitive.Close data-slot="sheet-close">
+				{#snippet child({ props })}
+					<Button variant="text" class="absolute end-4 top-4" size="icon-sm" {...props}>
+						<Icon icon={closeIcon} />
+						<span class="sr-only">Close</span>
+					</Button>
+				{/snippet}
+			</SheetPrimitive.Close>
+		{/if}
 	</SheetPrimitive.Content>
 </SheetPortal>

@@ -1,13 +1,15 @@
 <script lang="ts">
-	import { cn } from "#lib/utils.js";
-	import { Command as CommandPrimitive } from "bits-ui";
+	import { Command as CommandPrimitive } from 'bits-ui';
+	import { cn } from '#lib/utils.js';
 
 	export type CommandRootApi = CommandPrimitive.Root;
 
 	let {
 		api = $bindable(null),
 		ref = $bindable(null),
-		value = $bindable(""),
+		value = $bindable(''),
+		// Without this, the page scrolls to the top when a command menu opens in a popover.
+		disableInitialScroll = true,
 		class: className,
 		...restProps
 	}: CommandPrimitive.RootProps & {
@@ -19,7 +21,8 @@
 	bind:this={api}
 	bind:value
 	bind:ref
+	{disableInitialScroll}
 	data-slot="command"
-	class={cn("bg-popover text-popover-foreground rounded-2xl! p-2 flex size-full flex-col overflow-hidden", className)}
+	class={cn('flex size-full flex-col gap-0.5 overflow-hidden text-on-surface', className)}
 	{...restProps}
 />

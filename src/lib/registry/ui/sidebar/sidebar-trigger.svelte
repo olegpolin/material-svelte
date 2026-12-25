@@ -1,9 +1,11 @@
 <script lang="ts">
-	import { Button } from "#lib/registry/ui/button/index.js";
-	import { cn } from "#lib/utils.js";
-	import PanelLeftIcon from "@lucide/svelte/icons/panel-left";
-	import type { ComponentProps } from "svelte";
-	import { useSidebar } from "./context.svelte.js";
+	import menuIcon from '@material-symbols/svg-600/rounded/menu.svg?raw';
+	import menuOpenIcon from '@material-symbols/svg-600/rounded/menu_open.svg?raw';
+	import type { ComponentProps } from 'svelte';
+	import { Button } from '#lib/components/ui/button/index.js';
+	import { Icon } from '#lib/components/ui/icon/index.js';
+	import { cn } from '#lib/utils.js';
+	import { useSidebar } from './context.svelte.js';
 
 	let {
 		ref = $bindable(null),
@@ -18,11 +20,12 @@
 </script>
 
 <Button
+	bind:ref
 	data-sidebar="trigger"
 	data-slot="sidebar-trigger"
-	variant="ghost"
-	size="icon"
-	class={cn("size-7", className)}
+	variant="text"
+	size="icon-sm"
+	class={className}
 	type="button"
 	onclick={(e) => {
 		onclick?.(e);
@@ -30,6 +33,10 @@
 	}}
 	{...restProps}
 >
-	<PanelLeftIcon />
+	<!-- CSS picks the icon, because the server does not know the size of the screen. -->
+	<Icon icon={menuIcon} class={cn('rtl:-scale-x-100', sidebar.open && 'md:hidden')} />
+	{#if sidebar.open}
+		<Icon icon={menuOpenIcon} class="max-md:hidden rtl:-scale-x-100" />
+	{/if}
 	<span class="sr-only">Toggle Sidebar</span>
 </Button>

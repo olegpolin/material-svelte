@@ -1,20 +1,24 @@
 <script lang="ts">
-	import { cn } from "#lib/utils.js";
-	import type { ComponentProps } from "svelte";
-	import { Input } from "#lib/registry/ui/input/index.js";
+	import type { ComponentProps } from 'svelte';
+	import { Input } from '#lib/components/ui/input/index.js';
+	import { cn } from '#lib/utils.js';
 
 	let {
 		ref = $bindable(null),
 		value = $bindable(),
 		class: className,
 		...props
-	}: ComponentProps<typeof Input> = $props();
+	}: Omit<ComponentProps<typeof Input>, 'variant'> = $props();
 </script>
 
 <Input
 	bind:ref
+	variant={null}
 	data-slot="input-group-control"
-	class={cn("rounded-none border-0 bg-transparent shadow-none ring-0 focus-visible:ring-0 disabled:bg-transparent aria-invalid:ring-0 dark:bg-transparent dark:disabled:bg-transparent flex-1", className)}
+	class={cn(
+		'flex-1 bg-transparent group-has-[>[data-align=block-end]]/input-group:flex-none group-has-[>[data-align=block-start]]/input-group:flex-none',
+		className
+	)}
 	bind:value
-	{...props}
+	{...props as object}
 />

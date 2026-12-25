@@ -1,8 +1,9 @@
 <script lang="ts">
-	import { Accordion as AccordionPrimitive } from "bits-ui";
-	import { cn, type WithoutChild } from "#lib/utils.js";
-	import ChevronDownIcon from '@lucide/svelte/icons/chevron-down';
-	import ChevronUpIcon from '@lucide/svelte/icons/chevron-up';
+	import keyboardArrowDownIcon from '@material-symbols/svg-600/rounded/keyboard_arrow_down.svg?raw';
+	import { Accordion as AccordionPrimitive } from 'bits-ui';
+	import { Icon } from '#lib/components/ui/icon/index.js';
+	import { ripple } from '#lib/registry/lib/ripple.js';
+	import { cn, type WithoutChild } from '#lib/utils.js';
 
 	let {
 		ref = $bindable(null),
@@ -11,22 +12,26 @@
 		children,
 		...restProps
 	}: WithoutChild<AccordionPrimitive.TriggerProps> & {
-		level?: AccordionPrimitive.HeaderProps["level"];
+		level?: AccordionPrimitive.HeaderProps['level'];
 	} = $props();
 </script>
 
-<AccordionPrimitive.Header {level} class="flex">
+<AccordionPrimitive.Header {level} class="flex rounded-[inherit]">
 	<AccordionPrimitive.Trigger
-		data-slot="accordion-trigger"
 		bind:ref
+		data-slot="accordion-trigger"
 		class={cn(
-			"focus-visible:ring-ring/50 **:data-[slot=accordion-trigger-icon]:text-muted-foreground rounded-lg py-4 text-left text-base font-medium text-foreground focus-visible:ring-3 **:data-[slot=accordion-trigger-icon]:ml-auto **:data-[slot=accordion-trigger-icon]:size-5 **:data-[slot=accordion-trigger-icon]:transition-transform group/accordion-trigger relative flex flex-1 items-center justify-between transition-colors outline-none disabled:pointer-events-none disabled:opacity-40",
+			'group/accordion-trigger state-layer flex min-h-14 flex-1 cursor-pointer items-center justify-between gap-3 rounded-[inherit] px-4 py-3 text-start type-body-lg text-on-surface focus-visible:outline-3 focus-visible:-outline-offset-3 focus-visible:outline-secondary disabled:cursor-default disabled:text-on-surface/38',
 			className
 		)}
+		{@attach ripple}
 		{...restProps}
 	>
 		{@render children?.()}
-		<ChevronDownIcon data-slot="accordion-trigger-icon" class="cn-accordion-trigger-icon pointer-events-none shrink-0 group-aria-expanded/accordion-trigger:hidden" />
-		<ChevronUpIcon data-slot="accordion-trigger-icon" class="cn-accordion-trigger-icon pointer-events-none hidden shrink-0 group-aria-expanded/accordion-trigger:inline" />
+		<Icon
+			icon={keyboardArrowDownIcon}
+			data-slot="accordion-trigger-icon"
+			class="pointer-events-none -my-2 h-10 w-8 rounded-full px-1.5 py-2.5 transition-[rotate,background-color] spring-fast group-aria-expanded/accordion-trigger:rotate-180 group-aria-expanded/accordion-trigger:bg-surface"
+		/>
 	</AccordionPrimitive.Trigger>
 </AccordionPrimitive.Header>

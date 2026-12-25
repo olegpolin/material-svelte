@@ -1,7 +1,8 @@
 <script lang="ts">
-	import { Select as SelectPrimitive } from "bits-ui";
-	import { cn, type WithoutChildrenOrChild } from "#lib/utils.js";
-	import ChevronDownIcon from '@lucide/svelte/icons/chevron-down';
+	import { Select as SelectPrimitive } from 'bits-ui';
+	import { Icon } from '#lib/components/ui/icon/index.js';
+	import keyboardArrowDownIcon from '@material-symbols/svg-600/rounded/keyboard_arrow_down.svg?raw';
+	import { cn, type WithoutChildrenOrChild } from '#lib/utils.js';
 
 	let {
 		ref = $bindable(null),
@@ -13,8 +14,11 @@
 <SelectPrimitive.ScrollDownButton
 	bind:ref
 	data-slot="select-scroll-down-button"
-	class={cn("bg-popover z-10 flex cursor-default items-center justify-center py-1 [&_svg:not([class*='size-'])]:size-4 bottom-0 w-full", className)}
+	class={cn(
+		'flex h-6 shrink-0 cursor-default items-center justify-center rounded-b-lg bg-surface-container-low text-on-surface-variant',
+		className
+	)}
 	{...restProps}
 >
-	<ChevronDownIcon  />
+	<Icon class="size-5" icon={keyboardArrowDownIcon} />
 </SelectPrimitive.ScrollDownButton>

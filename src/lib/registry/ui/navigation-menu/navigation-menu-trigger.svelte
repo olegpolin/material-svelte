@@ -1,15 +1,17 @@
 <script lang="ts" module>
-	import { cn } from "#lib/utils.js";
-	import { tv } from "tailwind-variants";
+	import { tv } from 'tailwind-variants';
+	import { cn } from '#lib/utils.js';
 
 	export const navigationMenuTriggerStyle = tv({
-		base: "bg-transparent text-foreground hover:bg-foreground/8 focus:bg-foreground/12 data-[state=open]:bg-foreground/12 focus-visible:ring-ring/50 group inline-flex h-10 w-max items-center justify-center rounded-full px-4 py-2 text-sm font-medium transition-colors outline-none focus-visible:ring-[3px] disabled:pointer-events-none disabled:opacity-40",
+		base: 'group/navigation-menu-trigger state-layer touch-target inline-flex h-10 w-max cursor-pointer items-center justify-center gap-1 rounded-full px-4 type-label-lg text-on-surface-variant focus-ring transition-[background-color,color] effects outline-none select-none data-open:bg-secondary-container data-open:text-on-secondary-container disabled:pointer-events-none disabled:text-on-surface/38'
 	});
 </script>
 
 <script lang="ts">
-	import { NavigationMenu as NavigationMenuPrimitive } from "bits-ui";
-	import ChevronDownIcon from "@lucide/svelte/icons/chevron-down";
+	import arrowDropDownIcon from '@material-symbols/svg-600/rounded/arrow_drop_down.svg?raw';
+	import { NavigationMenu as NavigationMenuPrimitive } from 'bits-ui';
+	import { Icon } from '#lib/components/ui/icon/index.js';
+	import { ripple } from '#lib/registry/lib/ripple.js';
 
 	let {
 		ref = $bindable(null),
@@ -22,13 +24,13 @@
 <NavigationMenuPrimitive.Trigger
 	bind:ref
 	data-slot="navigation-menu-trigger"
-	class={cn(navigationMenuTriggerStyle(), "group", className)}
+	class={cn(navigationMenuTriggerStyle(), className)}
+	{@attach ripple}
 	{...restProps}
 >
 	{@render children?.()}
-
-	<ChevronDownIcon
-		class="relative top-[1px] ms-1 size-3 transition duration-300 group-data-[state=open]:rotate-180"
-		aria-hidden="true"
+	<Icon
+		icon={arrowDropDownIcon}
+		class="-me-1 size-5 transition-transform spring-fast group-data-open/navigation-menu-trigger:rotate-180"
 	/>
 </NavigationMenuPrimitive.Trigger>

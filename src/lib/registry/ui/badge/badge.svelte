@@ -1,49 +1,53 @@
 <script lang="ts" module>
-	import { type VariantProps, tv } from "tailwind-variants";
+	import type { HTMLAnchorAttributes } from 'svelte/elements';
+	import { type VariantProps, tv } from 'tailwind-variants';
+	import { cn, type WithElementRef } from '#lib/utils.js';
 
 	export const badgeVariants = tv({
-		base: "focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive inline-flex w-fit shrink-0 items-center justify-center gap-1.5 overflow-hidden rounded-full border px-2.5 py-1 text-xs font-medium tracking-[0.025em] whitespace-nowrap transition-colors focus-visible:ring-[3px] [a&]:active:scale-[0.97] [&>svg]:pointer-events-none [&>svg]:size-3",
+		base: 'inline-flex w-fit shrink-0 items-center justify-center overflow-hidden rounded-full whitespace-nowrap [&>svg]:pointer-events-none',
 		variants: {
 			variant: {
-				default:
-					"bg-primary text-primary-foreground [a&]:hover:bg-primary/92 border-transparent",
-				secondary:
-					"bg-secondary text-secondary-foreground [a&]:hover:bg-secondary/85 border-transparent",
-				destructive:
-					"bg-destructive [a&]:hover:bg-destructive/92 focus-visible:ring-destructive/30 dark:focus-visible:ring-destructive/40 border-transparent text-white",
-				outline: "text-foreground border-border [a&]:hover:bg-foreground/8",
+				error: 'bg-error text-on-error',
+				filled: 'bg-primary text-on-primary',
+				tonal: 'bg-secondary-container text-on-secondary-container',
+				outlined: 'text-on-surface-variant inset-ring inset-ring-outline-variant'
 			},
+			size: {
+				sm: 'h-4 min-w-4 gap-0.5 px-1 type-label-sm empty:size-1.5 empty:min-w-0 empty:p-0 [&>svg]:size-3',
+				md: 'h-6 min-w-6 gap-1 px-2 type-label-md has-data-[icon=inline-end]:pe-1.5 has-data-[icon=inline-start]:ps-1.5 [&>svg]:size-4'
+			}
 		},
 		defaultVariants: {
-			variant: "default",
-		},
+			variant: 'error'
+		}
 	});
 
-	export type BadgeVariant = VariantProps<typeof badgeVariants>["variant"];
+	export type BadgeVariant = VariantProps<typeof badgeVariants>['variant'];
+	export type BadgeSize = VariantProps<typeof badgeVariants>['size'];
 </script>
 
 <script lang="ts">
-	import type { HTMLAnchorAttributes } from "svelte/elements";
-	import { cn, type WithElementRef } from "#lib/utils.js";
-
 	let {
 		ref = $bindable(null),
 		href,
 		class: className,
-		variant = "default",
+		variant = 'error',
+		size = variant === 'error' ? 'sm' : 'md',
 		children,
 		...restProps
 	}: WithElementRef<HTMLAnchorAttributes> & {
 		variant?: BadgeVariant;
+		/** A notification (`sm`) or a status label (`md`). Only the `error` variant is `sm` by default. */
+		size?: BadgeSize;
 	} = $props();
 </script>
 
 <svelte:element
-	this={href ? "a" : "span"}
+	this={href ? 'a' : 'span'}
 	bind:this={ref}
 	data-slot="badge"
 	{href}
-	class={cn(badgeVariants({ variant }), className)}
+	class={cn(badgeVariants({ variant, size }), href && 'state-layer focus-ring', className)}
 	{...restProps}
 >
 	{@render children?.()}

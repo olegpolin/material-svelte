@@ -1,13 +1,17 @@
 <script lang="ts">
-	import { cn, type WithElementRef } from "#lib/utils.js";
-	import type { HTMLAttributes } from "svelte/elements";
+	import type { HTMLAttributes } from 'svelte/elements';
+	import { textFieldVariants, type TextFieldVariant } from '#lib/components/ui/input/index.js';
+	import { cn, type WithElementRef } from '#lib/utils.js';
 
 	let {
 		ref = $bindable(null),
 		class: className,
+		variant = 'filled',
 		children,
 		...props
-	}: WithElementRef<HTMLAttributes<HTMLDivElement>> = $props();
+	}: WithElementRef<HTMLAttributes<HTMLDivElement>> & {
+		variant?: TextFieldVariant;
+	} = $props();
 </script>
 
 <div
@@ -15,7 +19,10 @@
 	data-slot="input-group"
 	role="group"
 	class={cn(
-		"group/input-group border-input has-[[data-slot=input-group-control]:focus-visible]:border-primary has-[[data-slot=input-group-control]:focus-visible]:ring-primary has-[[data-slot][aria-invalid=true]]:ring-destructive/20 has-[[data-slot][aria-invalid=true]]:border-destructive dark:has-[[data-slot][aria-invalid=true]]:ring-destructive/40 h-14 rounded-sm border transition-colors in-data-[slot=combobox-content]:focus-within:border-inherit in-data-[slot=combobox-content]:focus-within:ring-0 has-disabled:opacity-40 has-[[data-slot=input-group-control]:focus-visible]:ring-1 has-[[data-slot][aria-invalid=true]]:ring-1 has-[>[data-align=block-end]]:h-auto has-[>[data-align=block-end]]:flex-col has-[>[data-align=block-start]]:h-auto has-[>[data-align=block-start]]:flex-col has-[>[data-align=block-end]]:[&>input]:pt-3 has-[>[data-align=block-start]]:[&>input]:pb-3 has-[>[data-align=inline-end]]:[&>input]:pr-1.5 has-[>[data-align=inline-start]]:[&>input]:pl-1.5 relative flex w-full min-w-0 items-center outline-none has-[>textarea]:h-auto",
+		textFieldVariants({ variant }),
+		'group/input-group relative flex h-14 items-center has-[textarea]:h-auto has-[textarea]:min-h-14 has-[>[data-align=block-end]]:h-auto has-[>[data-align=block-end]]:flex-col has-[>[data-align=block-start]]:h-auto has-[>[data-align=block-start]]:flex-col',
+		// With a prefix, the label starts before the prefix instead of at the input.
+		'has-[>[data-align=inline-start]>[data-slot=input-group-text]]:**:data-[slot=text-field]:static has-[>[data-align=inline-start]>[data-slot=input-group-text]]:has-[>[data-align=inline-start]>svg]:**:data-[slot=text-field-label]:start-14',
 		className
 	)}
 	{...props}

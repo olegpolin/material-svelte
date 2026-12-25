@@ -1,7 +1,8 @@
 <script lang="ts">
-	import type { Separator as SeparatorPrimitive } from "bits-ui";
-	import { Separator } from "#lib/registry/ui/separator/index.js";
-	import { cn } from "#lib/utils.js";
+	import { Separator } from '#lib/components/ui/separator/index.js';
+	import { menuSeparator } from '#lib/components/ui/dropdown-menu/menu.js';
+	import { cn } from '#lib/utils.js';
+	import type { Separator as SeparatorPrimitive } from 'bits-ui';
 
 	let {
 		ref = $bindable(null),
@@ -13,6 +14,6 @@
 <Separator
 	bind:ref
 	data-slot="select-separator"
-	class={cn("bg-border -mx-1 my-1 h-px pointer-events-none", className)}
+	class={cn(menuSeparator, 'pointer-events-none w-auto!', className)}
 	{...restProps}
 />

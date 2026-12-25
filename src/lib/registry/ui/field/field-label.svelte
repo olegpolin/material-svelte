@@ -1,7 +1,7 @@
 <script lang="ts">
-	import { Label } from "#lib/registry/ui/label/index.js";
-	import { cn } from "#lib/utils.js";
-	import type { ComponentProps } from "svelte";
+	import { Label } from '#lib/components/ui/label/index.js';
+	import { cn } from '#lib/utils.js';
+	import type { ComponentProps } from 'svelte';
 
 	let {
 		ref = $bindable(null),
@@ -15,8 +15,9 @@
 	bind:ref
 	data-slot="field-label"
 	class={cn(
-		"has-data-checked:bg-primary/5 has-data-checked:border-primary/30 dark:has-data-checked:border-primary/20 dark:has-data-checked:bg-primary/10 gap-2 leading-snug group-data-[disabled=true]/field:opacity-50 has-[>[data-slot=field]]:rounded-lg has-[>[data-slot=field]]:border *:data-[slot=field]:p-2.5 group/field-label peer/field-label flex w-fit leading-snug",
-		"has-[>[data-slot=field]]:w-full has-[>[data-slot=field]]:flex-col",
+		'group/field-label peer/field-label flex w-fit gap-2 group-data-[disabled=true]/field:text-on-surface/38 group-data-vertical/field:type-label-lg',
+		// Around a field, the label is a card.
+		'has-[>[data-slot=field]]:state-layer has-[>[data-slot=field]]:w-full has-[>[data-slot=field]]:cursor-pointer has-[>[data-slot=field]]:flex-col has-[>[data-slot=field]]:rounded-lg has-[>[data-slot=field]]:border has-[>[data-slot=field]]:border-outline-variant has-[>[data-slot=field]]:transition-colors has-[>[data-slot=field]]:effects-fast has-[>[data-slot=field]]:has-data-checked:border-transparent has-[>[data-slot=field]]:has-data-checked:bg-secondary-container has-[>[data-slot=field]]:has-data-checked:text-on-secondary-container has-[>[data-slot=field]]:has-data-disabled:pointer-events-none *:data-[slot=field]:p-4',
 		className
 	)}
 	{...restProps}

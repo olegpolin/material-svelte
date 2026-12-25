@@ -1,49 +1,44 @@
 # material-svelte
 
-A collection of UI components for Svelte with the [Material Design 3 Expressive](https://m3.material.io) style, based on [shadcn-svelte](https://www.shadcn-svelte.com).
+[Material 3 Expressive](https://m3.material.io) components for Svelte, based on [shadcn-svelte](https://shadcn-svelte.com).
 
-Not affiliated with Google or the official Material Design team.
+**[View the docs](https://material-svelte.flenze.com)**
 
-Docs and component previews: **[material-svelte.flenze.com](https://material-svelte.flenze.com)**
+[![The home page of material-svelte](static/showcase.png)](https://material-svelte.flenze.com)
 
-[![A showcase of material-svelte components](static/showcase.png)](https://material-svelte.flenze.com)
+Not affiliated with Google.
 
-Built with [shadcn-svelte-registry-template](https://github.com/olegpolin/shadcn-svelte-registry-template).
+## Use the components
 
-## Usage
-
-Components are distributed through a shadcn-svelte registry, so you add them to your own SvelteKit app with the shadcn-svelte CLI:
+Follow the [installation guide](https://material-svelte.flenze.com/docs/installation), then add components with the shadcn-svelte CLI:
 
 ```sh
 npx shadcn-svelte@latest add https://material-svelte.flenze.com/r/button.json
 ```
 
-See the [installation guide](https://material-svelte.flenze.com/docs/installation) for the full setup (theme and fonts), and each component's docs page for its add command.
-
-## Developing
-
-This section is for working on the library itself.
-
-Install dependencies with `npm install`, then start the docs site:
+## Develop
 
 ```sh
+npm install
 npm run dev
 ```
 
-To build the registry JSON files in `static/r` from `registry.json`:
+- **Theme:** the `theme` item in `registry.json`. The site uses it too, in `src/routes/layout.css`, so change both.
+- **Components:** `src/lib/registry/ui/<name>`. List every file in `registry.json`.
+- **Docs:** `src/routes/docs/components/<name>/+page.md`. A code block marked `svelte run` is shown as a live preview.
+
+Import components from `#lib/components/ui`, the path they have in the projects that install them.
+
+Before you commit, run:
 
 ```sh
-npm run registry:build
-```
-
-## Building
-
-To create a production version of the docs site:
-
-```sh
+npm run format
+npm run check
 npm run build
 ```
 
-This also runs the registry build script.
+The build also generates the registry in `static/r`. To try it locally, run `npm run dev` and add `http://localhost:5173/r/button.json`.
 
-You can preview the production build with `npm run preview`.
+## License
+
+[MIT](LICENSE)

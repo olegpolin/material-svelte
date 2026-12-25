@@ -1,15 +1,15 @@
 <script lang="ts">
-	import { Avatar as AvatarPrimitive } from "bits-ui";
-	import { cn } from "#lib/utils.js";
+	import { Avatar as AvatarPrimitive } from 'bits-ui';
+	import { cn } from '#lib/utils.js';
 
 	let {
 		ref = $bindable(null),
-		loadingStatus = $bindable("loading"),
-		size = "default",
+		loadingStatus = $bindable('loading'),
+		size = 'md',
 		class: className,
 		...restProps
 	}: AvatarPrimitive.RootProps & {
-		size?: "default" | "sm" | "lg";
+		size?: 'xs' | 'sm' | 'md' | 'lg';
 	} = $props();
 </script>
 
@@ -19,7 +19,7 @@
 	data-slot="avatar"
 	data-size={size}
 	class={cn(
-		"group/avatar relative flex shrink-0 select-none overflow-hidden rounded-full bg-secondary text-secondary-foreground size-10 data-[size=lg]:size-14 data-[size=sm]:size-8",
+		'group/avatar relative flex size-10 shrink-0 rounded-full select-none data-[size=lg]:size-14 data-[size=sm]:size-8 data-[size=xs]:size-6',
 		className
 	)}
 	{...restProps}

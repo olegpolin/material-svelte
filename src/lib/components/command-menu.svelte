@@ -1,94 +1,57 @@
 <script lang="ts">
-  import * as Command from '#lib/registry/ui/command/index.js';
-  import * as Dialog from '#lib/registry/ui/dialog/index.js';
-  import { Button } from '#lib/registry/ui/button/index.js';
-  import CornerDownLeftIcon from '@lucide/svelte/icons/corner-down-left';
-  import { goto } from '$app/navigation';
-  import { page } from '$app/state';
-  import type { ComponentLink } from '#lib/utils/navigation.js';
+	import searchIcon from '@material-symbols/svg-600/rounded/search.svg?raw';
+	import { allPages } from '#lib/navigation.js';
+	import { Button } from '#lib/components/ui/button/index.js';
+	import * as Command from '#lib/components/ui/command/index.js';
+	import { Icon } from '#lib/components/ui/icon/index.js';
 
-  let open = $state(false);
+	let open = $state(false);
 
-  const componentLinks = $derived((page.data.componentLinks ?? []) as ComponentLink[]);
-
-  function handleKeydown(e: KeyboardEvent) {
-    if ((e.key === 'k' && (e.metaKey || e.ctrlKey)) || e.key === '/') {
-      if (
-        (e.target instanceof HTMLElement && e.target.isContentEditable) ||
-        e.target instanceof HTMLInputElement ||
-        e.target instanceof HTMLTextAreaElement ||
-        e.target instanceof HTMLSelectElement
-      ) {
-        return;
-      }
-      e.preventDefault();
-      open = !open;
-    }
-  }
+	function onkeydown(e: KeyboardEvent) {
+		const isTyping = (e.target as Element).closest('input, textarea, select, [contenteditable]');
+		if ((e.key === 'k' && (e.metaKey || e.ctrlKey)) || (e.key === '/' && !isTyping)) {
+			e.preventDefault();
+			open = !open;
+		}
+	}
 </script>
 
-<svelte:document onkeydown={handleKeydown} />
+<svelte:window {onkeydown} />
 
-<Dialog.Root bind:open>
-  <Dialog.Trigger>
-    {#snippet child({ props })}
-      <Button
-        {...props}
-        variant="ghost"
-        class="bg-muted relative h-8 w-full justify-start pl-3 font-medium shadow-none sm:pr-12 md:w-48 lg:w-56 xl:w-64 dark:bg-card"
-      >
-        <span class="hidden lg:inline-flex">Search components...</span>
-        <span class="inline-flex lg:hidden">Search...</span>
-      </Button>
-    {/snippet}
-  </Dialog.Trigger>
-  <Dialog.Content
-    showCloseButton={false}
-    class="rounded-xl border-none bg-clip-padding p-2 pb-11 shadow-2xl ring-4 ring-border/60 bg-popover"
-  >
-    <Dialog.Header class="sr-only">
-      <Dialog.Title>Search components...</Dialog.Title>
-      <Dialog.Description>Search for a component to navigate to...</Dialog.Description>
-    </Dialog.Header>
-    <Command.Root class="rounded-none bg-transparent">
-      <Command.Input placeholder="Search components..." />
-      <Command.List tabindex={-1} class="no-scrollbar min-h-80 scroll-pt-2 scroll-pb-1.5">
-        <Command.Empty class="py-12 text-center text-sm text-muted-foreground">
-          No results found.
-        </Command.Empty>
-        <Command.Group
-          heading="Components"
-          class="!p-0 [&_[data-command-group-heading]]:scroll-mt-16 [&_[data-command-group-heading]]:!p-3 [&_[data-command-group-heading]]:!pb-1"
-        >
-          {#each componentLinks as link (link.title)}
-            <Command.Item
-              class="h-9 rounded-md border border-transparent !px-3 font-medium data-[selected=true]:border-input data-[selected=true]:bg-input/50"
-              value={link.title}
-              onSelect={() => {
-                open = false;
-                if (link.href) goto(link.href);
-              }}
-            >
-              <div
-                class="aspect-square size-4 rounded-full border border-dashed border-muted-foreground"
-              ></div>
-              {link.title}
-            </Command.Item>
-          {/each}
-        </Command.Group>
-      </Command.List>
-    </Command.Root>
-    <div
-      class="absolute inset-x-0 bottom-0 z-20 flex h-10 items-center gap-2 rounded-b-xl border-t border-t-border bg-muted/40 px-4 text-xs font-medium text-muted-foreground"
-    >
-      <div class="flex items-center gap-2">
-        <div
-          class="pointer-events-none inline-flex h-5 w-5 items-center justify-center rounded-sm border bg-muted font-sans text-xs font-medium text-muted-foreground select-none"
-        >
-          <CornerDownLeftIcon class="size-3" />
-        </div>
-        Go to Page
-      </div>
-    </div>
-  </Dialog.Content>
-</Dialog.Root>
+<Button
+	variant="tonal"
+	class="hidden w-56 justify-start bg-surface-container-highest px-3 text-on-surface-variant sm:flex xl:w-72"
+	onclick={() => (open = true)}
+>
+	<Icon icon={searchIcon} />
+	Search
+</Button>
+<Button
+	variant="text"
+	size="icon-sm"
+	class="sm:hidden"
+	aria-label="Search"
+	onclick={() => (open = true)}
+>
+	<Icon icon={searchIcon} />
+</Button>
+
+<Command.Dialog bind:open title="Search" description="Search for a page to open.">
+	<Command.Input placeholder="Search" />
+	<Command.List>
+		<Command.Empty>No results found.</Command.Empty>
+		{#each allPages as group (group.title)}
+			<Command.Group heading={group.title}>
+				{#each group.items as item (item.href)}
+					<Command.LinkItem
+						href={item.href}
+						value="{item.title} {group.title}"
+						onSelect={() => (open = false)}
+					>
+						{item.title}
+					</Command.LinkItem>
+				{/each}
+			</Command.Group>
+		{/each}
+	</Command.List>
+</Command.Dialog>

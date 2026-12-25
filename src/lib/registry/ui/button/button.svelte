@@ -1,89 +1,109 @@
 <script lang="ts" module>
-	import { cn, type WithElementRef } from "#lib/utils.js";
-	import type { HTMLAnchorAttributes, HTMLButtonAttributes } from "svelte/elements";
-	import { type VariantProps, tv } from "tailwind-variants";
+	import type { HTMLAnchorAttributes, HTMLButtonAttributes } from 'svelte/elements';
+	import { type VariantProps, tv } from 'tailwind-variants';
+	import { cn, type WithElementRef } from '#lib/utils.js';
 
 	export const buttonVariants = tv({
-		base: [
-			"relative inline-flex shrink-0 items-center justify-center gap-2 rounded-full",
-			"text-sm font-medium tracking-[0.0071em] whitespace-nowrap select-none",
-			"transition-[background-color,color,box-shadow,border-radius,transform] duration-200 ease-out",
-			"outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:border-ring",
-			"aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive",
-			"disabled:pointer-events-none disabled:opacity-40 aria-disabled:pointer-events-none aria-disabled:opacity-40",
-			"[&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-5",
-			"active:scale-[0.97]",
-		].join(" "),
+		base: "group/button state-layer focus-ring touch-target inline-flex shrink-0 cursor-pointer items-center justify-center rounded-(--corner) [--corner:var(--corner-rest)] whitespace-nowrap transition-[border-radius,box-shadow,background-color,color] effects outline-none select-none not-disabled:active:[--corner:var(--corner-pressed)] disabled:cursor-default disabled:text-on-surface/38 disabled:shadow-none aria-disabled:pointer-events-none aria-disabled:text-on-surface/38 aria-disabled:shadow-none [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-(--icon-size)",
 		variants: {
 			variant: {
-				default: [
-					"bg-primary text-primary-foreground",
-					"hover:bg-primary/92 hover:shadow-sm",
-					"active:bg-primary active:rounded-xl",
-				].join(" "),
-				destructive: [
-					"bg-destructive text-white",
-					"hover:bg-destructive/92 hover:shadow-sm",
-					"active:bg-destructive active:rounded-xl",
-					"focus-visible:ring-destructive/30 dark:focus-visible:ring-destructive/40",
-				].join(" "),
-				outline: [
-					"border border-border bg-transparent text-primary",
-					"hover:bg-primary/8",
-					"active:bg-primary/12 active:rounded-xl",
-					"dark:border-input",
-				].join(" "),
-				secondary: [
-					"bg-secondary text-secondary-foreground",
-					"hover:bg-secondary/85 hover:shadow-sm",
-					"active:bg-secondary active:rounded-xl",
-				].join(" "),
-				ghost: [
-					"bg-transparent text-primary",
-					"hover:bg-primary/8",
-					"active:bg-primary/12 active:rounded-xl",
-				].join(" "),
-				link: "text-primary underline-offset-4 hover:underline rounded-sm",
+				filled: 'bg-primary text-on-primary',
+				tonal: 'bg-secondary-container text-on-secondary-container',
+				elevated: 'bg-surface-container-low text-primary shadow-xs',
+				outlined: 'inset-ring inset-ring-outline-variant text-on-surface-variant',
+				text: 'text-primary',
+				error: 'bg-error text-on-error'
 			},
 			size: {
-				default: "h-10 px-4 has-[>svg]:px-4",
-				sm: "h-8 px-3 text-[13px] has-[>svg]:px-3 [&_svg:not([class*='size-'])]:size-4",
-				lg: "h-14 px-6 text-[15px] has-[>svg]:px-6 [&_svg:not([class*='size-'])]:size-6",
-				icon: "size-10 px-0",
-				"icon-sm": "size-8 px-0 [&_svg:not([class*='size-'])]:size-4",
-				"icon-lg": "size-14 px-0 [&_svg:not([class*='size-'])]:size-6",
+				xs: 'h-8 gap-1 px-3 type-label-lg [--icon-size:20px]',
+				sm: 'h-10 gap-2 px-4 type-label-lg [--icon-size:20px]',
+				md: 'h-14 gap-2 px-6 type-title-md [--icon-size:24px]',
+				lg: 'h-24 gap-3 px-12 type-headline-sm [--icon-size:32px]',
+				xl: 'h-34 gap-4 px-16 type-headline-lg [--icon-size:40px]',
+				'icon-xs': 'size-8 [--icon-size:20px] data-[width=narrow]:w-7 data-[width=wide]:w-10',
+				'icon-sm': 'size-10 [--icon-size:24px] data-[width=narrow]:w-8 data-[width=wide]:w-13',
+				'icon-md': 'size-14 [--icon-size:24px] data-[width=narrow]:w-12 data-[width=wide]:w-18',
+				'icon-lg': 'size-24 [--icon-size:32px] data-[width=narrow]:w-16 data-[width=wide]:w-32',
+				'icon-xl': 'size-34 [--icon-size:40px] data-[width=narrow]:w-26 data-[width=wide]:w-46'
 			},
+			shape: {
+				round: '[--corner-rest:var(--corner-full)]',
+				square: '[--corner-rest:var(--corner-square)]'
+			}
 		},
 		compoundVariants: [
+			// Full corners are half the height instead of `rounded-full`, so that they can morph.
 			{
-				variant: "link",
-				class: "active:scale-100 active:rounded-sm",
+				size: ['xs', 'icon-xs'],
+				class:
+					'[--corner-full:16px] [--corner-inner:8px] [--corner-pressed:8px] [--corner-square:12px]'
 			},
+			{
+				size: ['sm', 'icon-sm'],
+				class:
+					'[--corner-full:20px] [--corner-inner:8px] [--corner-pressed:8px] [--corner-square:12px]'
+			},
+			{
+				size: ['md', 'icon-md'],
+				class:
+					'[--corner-full:28px] [--corner-inner:8px] [--corner-pressed:12px] [--corner-square:16px]'
+			},
+			{
+				size: ['lg', 'icon-lg'],
+				class:
+					'[--corner-full:48px] [--corner-inner:16px] [--corner-pressed:16px] [--corner-square:28px]'
+			},
+			{
+				size: ['xl', 'icon-xl'],
+				class:
+					'[--corner-full:68px] [--corner-inner:20px] [--corner-pressed:16px] [--corner-square:28px]'
+			},
+			{ variant: 'outlined', size: ['lg', 'icon-lg'], class: 'inset-ring-2' },
+			{ variant: 'outlined', size: ['xl', 'icon-xl'], class: 'inset-ring-3' },
+			{
+				variant: 'text',
+				size: ['icon-xs', 'icon-sm', 'icon-md', 'icon-lg', 'icon-xl'],
+				class: 'text-on-surface-variant'
+			},
+			{
+				variant: ['filled', 'tonal', 'elevated', 'error'],
+				class: 'disabled:bg-on-surface/10 aria-disabled:bg-on-surface/10'
+			}
 		],
 		defaultVariants: {
-			variant: "default",
-			size: "default",
-		},
+			variant: 'filled',
+			size: 'sm',
+			shape: 'round'
+		}
 	});
 
-	export type ButtonVariant = VariantProps<typeof buttonVariants>["variant"];
-	export type ButtonSize = VariantProps<typeof buttonVariants>["size"];
+	export type ButtonVariant = VariantProps<typeof buttonVariants>['variant'];
+	export type ButtonSize = VariantProps<typeof buttonVariants>['size'];
+	export type ButtonShape = VariantProps<typeof buttonVariants>['shape'];
+	export type ButtonWidth = 'narrow' | 'wide';
 
 	export type ButtonProps = WithElementRef<HTMLButtonAttributes> &
 		WithElementRef<HTMLAnchorAttributes> & {
 			variant?: ButtonVariant;
 			size?: ButtonSize;
+			shape?: ButtonShape;
+			/** Width of an icon button. */
+			width?: ButtonWidth;
 		};
 </script>
 
 <script lang="ts">
+	import { ripple } from '#lib/registry/lib/ripple.js';
+
 	let {
 		class: className,
-		variant = "default",
-		size = "default",
+		variant = 'filled',
+		size = 'sm',
+		shape = 'round',
+		width,
 		ref = $bindable(null),
 		href = undefined,
-		type = "button",
+		type = 'button',
 		disabled,
 		children,
 		...restProps
@@ -94,11 +114,14 @@
 	<a
 		bind:this={ref}
 		data-slot="button"
-		class={cn(buttonVariants({ variant, size }), className)}
+		data-size={size}
+		data-width={width}
+		class={cn(buttonVariants({ variant, size, shape }), className)}
 		href={disabled ? undefined : href}
 		aria-disabled={disabled}
-		role={disabled ? "link" : undefined}
+		role={disabled ? 'link' : undefined}
 		tabindex={disabled ? -1 : undefined}
+		{@attach ripple}
 		{...restProps}
 	>
 		{@render children?.()}
@@ -107,9 +130,12 @@
 	<button
 		bind:this={ref}
 		data-slot="button"
-		class={cn(buttonVariants({ variant, size }), className)}
+		data-size={size}
+		data-width={width}
+		class={cn(buttonVariants({ variant, size, shape }), className)}
 		{type}
 		{disabled}
+		{@attach ripple}
 		{...restProps}
 	>
 		{@render children?.()}

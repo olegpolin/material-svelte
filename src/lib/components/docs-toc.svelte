@@ -1,27 +1,36 @@
 <script lang="ts">
-  import { resolve } from '$app/paths';
-  import type { TocEntry } from '#lib/utils/toc.js';
+	import type { TocHeading } from '@mdsvex/plugin-toc';
 
-  let {
-    entries,
-    slug,
-    class: className
-  }: { entries: TocEntry[]; slug: string; class?: string } = $props();
+	let { headings }: { headings: TocHeading[] } = $props();
 
-  const hrefPrefix = $derived(resolve('/docs/[...slug]', { slug: slug === 'index' ? '' : slug }));
+	let scrollY = $state(0);
+
+	// The last heading above or in the top fifth of the window, or the last one at the end of the page.
+	const active = $derived(
+		scrollY > 0
+			? headings.findLast(
+					({ id }) =>
+						document.getElementById(id)!.getBoundingClientRect().top < innerHeight / 5 ||
+						scrollY + innerHeight >= document.documentElement.scrollHeight - 1
+				)
+			: undefined
+	);
 </script>
 
-{#if entries.length}
-  <div class={['flex flex-col gap-2 p-4 pt-0 text-sm', className]}>
-    <p class="sticky top-0 h-6 bg-background text-xs text-muted-foreground">On This Page</p>
-    {#each entries as item (item.url)}
-      <a
-        href={`${hrefPrefix}${item.url}`}
-        class="text-[0.8rem] text-muted-foreground no-underline transition-colors hover:text-foreground data-[depth=1]:ps-4 data-[depth=2]:ps-6"
-        data-depth={item.depth}
-      >
-        {item.title}
-      </a>
-    {/each}
-  </div>
-{/if}
+<svelte:window bind:scrollY />
+
+<nav aria-label="On this page" class="flex flex-col px-6 pb-8">
+	<p class="px-3 pb-2 type-title-sm">On this page</p>
+	{#each headings as heading (heading.id)}
+		<a
+			href="#{heading.id}"
+			class={[
+				'state-layer rounded-full px-3 py-1.5 type-body-md focus-ring',
+				heading === active ? 'text-primary' : 'text-on-surface-variant',
+				heading.depth > 2 && 'ml-3'
+			]}
+		>
+			{heading.text}
+		</a>
+	{/each}
+</nav>

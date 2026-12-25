@@ -1,86 +1,57 @@
 <script lang="ts">
-  import type { Snippet } from 'svelte';
-  import { onDestroy } from 'svelte';
-  import { page } from '$app/state';
-  import { Button } from '#lib/registry/ui/button/index.js';
-  import CopyIcon from '@lucide/svelte/icons/copy';
-  import CheckIcon from '@lucide/svelte/icons/check';
+	import type { Component, Snippet } from 'svelte';
+	import CopyButton from '#lib/components/copy-button.svelte';
+	import { Button } from '#lib/components/ui/button/index.js';
 
-  let {
-    source,
-    name,
-    class: className,
-    children
-  }: {
-    source?: string;
-    name?: string;
-    class?: string;
-    children?: Snippet;
-  } = $props();
+	// Replaces every markdown code block. A block marked `run` also passes itself as `module`.
+	let {
+		code,
+		title,
+		module,
+		children
+	}: { code: string; title?: string; module?: { default: Component }; children: Snippet } =
+		$props();
 
-  const registryExampleSources = $derived(
-    page.data.exampleSources as Record<string, string> | undefined
-  );
-  let resolvedSource = $derived(source ?? (name ? registryExampleSources?.[name] : undefined));
-  let displaySource = $derived(
-    resolvedSource?.replaceAll('#lib/registry/ui', '#lib/components/ui')
-  );
-  let copySource = $derived(displaySource?.replace(/^\n+/, ''));
-  let showCommandTopLine = $derived(
-    copySource?.trimStart().startsWith('npx shadcn-svelte') ?? false
-  );
-  let renderedSource = $derived(showCommandTopLine && copySource ? `\n${copySource}` : copySource);
-
-  let copied = $state(false);
-  let copyResetTimer: ReturnType<typeof setTimeout> | undefined;
-
-  const copyToClipboard = async (text: string) => {
-    if (typeof navigator === 'undefined' || !navigator.clipboard?.writeText) {
-      return;
-    }
-
-    await navigator.clipboard.writeText(text);
-    copied = true;
-
-    if (copyResetTimer) {
-      clearTimeout(copyResetTimer);
-    }
-
-    copyResetTimer = setTimeout(() => {
-      copied = false;
-    }, 2000);
-  };
-
-  onDestroy(() => {
-    if (copyResetTimer) {
-      clearTimeout(copyResetTimer);
-    }
-  });
+	const Demo = $derived(module?.default);
+	let expanded = $state(false);
 </script>
 
-<div data-slot="code" class={['relative overflow-hidden rounded-lg [&_pre]:max-h-100', className]}>
-  {#if children}
-    {@render children()}
-  {:else if displaySource}
-    <Button
-      data-slot="copy-button"
-      size="icon"
-      variant="ghost"
-      class="absolute inset-e-2 top-3 z-10 size-7 bg-primary-foreground text-muted-foreground hover:opacity-100 focus-visible:opacity-100"
-      onclick={() => copySource && copyToClipboard(copySource)}
-    >
-      <span class="sr-only">Copy</span>
-      {#if copied}
-        <CheckIcon />
-      {:else}
-        <CopyIcon />
-      {/if}
-    </Button>
-    <figure>
-      <pre
-        class="overflow-x-auto bg-muted/40 p-4 text-sm leading-relaxed text-foreground"><code
-          >{renderedSource}</code
-        ></pre>
-    </figure>
-  {/if}
-</div>
+{#if Demo}
+	<div data-slot="component-preview" class="mt-4 mb-12 flex flex-col">
+		<div
+			class="flex min-h-72 items-center justify-center overflow-x-auto rounded-t-2xl border border-b-0 p-6 sm:p-10"
+		>
+			<Demo />
+		</div>
+		<div
+			class={[
+				'relative overflow-hidden rounded-b-2xl bg-surface-container',
+				!expanded && 'max-h-28'
+			]}
+		>
+			<div inert={!expanded}>{@render children()}</div>
+			{#if expanded}
+				<CopyButton text={code} />
+			{:else}
+				<div
+					class="absolute inset-0 flex items-center justify-center bg-linear-to-t from-surface-container to-transparent"
+				>
+					<Button variant="elevated" size="xs" onclick={() => (expanded = true)}>View code</Button>
+				</div>
+			{/if}
+		</div>
+	</div>
+{:else}
+	<figure
+		data-slot="code-block"
+		class="relative mt-6 overflow-hidden rounded-2xl bg-surface-container"
+	>
+		{#if title}
+			<figcaption class="px-4 pt-3.5 font-mono type-label-md text-on-surface-variant">
+				{title}
+			</figcaption>
+		{/if}
+		{@render children()}
+		<CopyButton text={code} />
+	</figure>
+{/if}

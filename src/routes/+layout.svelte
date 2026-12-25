@@ -1,63 +1,43 @@
 <script lang="ts">
-  import './layout.css';
-  import favicon from '#lib/assets/favicon.svg';
-  import { siteUrl } from '#lib/constants.js';
-  import { navigating } from '$app/state';
-  import { fade } from 'svelte/transition';
-  import { ModeWatcher, toggleMode } from 'mode-watcher';
-  import { Toaster } from '#lib/registry/ui/sonner/index.js';
-  import * as Tooltip from '#lib/registry/ui/tooltip/index.js';
-  import Header from '#lib/components/header.svelte';
-  import Footer from '#lib/components/footer.svelte';
-  import type { LayoutProps } from './$types';
+	import './layout.css';
+	import { page } from '$app/state';
+	import font from '@fontsource-variable/google-sans-flex/files/google-sans-flex-latin-rond-normal.woff2?url';
+	import { ModeWatcher } from 'mode-watcher';
+	import favicon from '#lib/assets/favicon.svg';
+	import SiteFooter from '#lib/components/site-footer.svelte';
+	import SiteHeader from '#lib/components/site-header.svelte';
+	import { siteTheme } from '#lib/site-theme.svelte.js';
+	import { Button } from '#lib/components/ui/button/index.js';
+	import { Toaster } from '#lib/components/ui/sonner/index.js';
+	import type { LayoutProps } from './$types';
 
-  let { children, data }: LayoutProps = $props();
-
-  // Toggle light/dark mode with "d"
-  function handleKeydown(e: KeyboardEvent) {
-    if ((e.key !== 'd' && e.key !== 'D') || e.metaKey || e.ctrlKey || e.altKey || e.repeat) return;
-    if (
-      (e.target instanceof HTMLElement && e.target.isContentEditable) ||
-      e.target instanceof HTMLInputElement ||
-      e.target instanceof HTMLTextAreaElement ||
-      e.target instanceof HTMLSelectElement ||
-      // don't fight bits-ui menu typeahead (e.g. the theme dropdown itself)
-      (e.target instanceof Element && e.target.closest('[role="menu"]'))
-    ) {
-      return;
-    }
-
-    e.preventDefault();
-    toggleMode();
-  }
+	let { children }: LayoutProps = $props();
 </script>
 
-<svelte:window onkeydown={handleKeydown} />
-
 <svelte:head>
-  <link rel="icon" href={favicon} />
-  <meta property="og:image" content={`${siteUrl}/showcase.png`} />
+	<link rel="icon" href={favicon} />
+	<link rel="preload" href={font} as="font" type="font/woff2" crossorigin="anonymous" />
 </svelte:head>
 
-<ModeWatcher defaultMode="light" />
+<ModeWatcher />
+<Toaster />
 
-<Toaster richColors />
-
-{#if navigating.to}
-  <div
-    class="fixed top-0 left-0 z-100 h-1 w-full animate-slide-gradient bg-linear-to-r from-red-500 via-orange-300 to-red-500 bg-size-[200%_100%]"
-    in:fade={{ delay: 300 }}
-  ></div>
+{#if siteTheme.css}
+	<!-- In the body, so that it comes after the global stylesheet. -->
+	<svelte:element this={'style'}>{siteTheme.css}</svelte:element>
 {/if}
 
-<div class="flex min-h-svh flex-col">
-  <Header sidebarNavLinks={data.sidebarNavLinks} />
-
-  <main class="flex flex-1 flex-col">
-    <Tooltip.Provider>
-      {@render children()}
-    </Tooltip.Provider>
-  </main>
-
-  <Footer />
-</div>
+{#if page.route.id?.startsWith('/view/')}
+	{@render children()}
+{:else}
+	<div class="flex min-h-svh flex-col bg-surface-container">
+		<Button href="#main" class="fixed top-3 left-4 z-50 not-focus:sr-only">Skip to content</Button>
+		<SiteHeader />
+		<main id="main" class="flex flex-1 flex-col">
+			{@render children()}
+		</main>
+		{#if !page.url.pathname.startsWith('/docs')}
+			<SiteFooter />
+		{/if}
+	</div>
+{/if}
