@@ -41,7 +41,7 @@
 					aria-label={name}
 					aria-pressed={color === siteTheme.color}
 					class="group cursor-pointer rounded-full p-1 focus-ring"
-					onclick={() => updateSiteTheme({ color, variant: 'Vibrant' })}
+					onclick={() => updateSiteTheme({ color })}
 				>
 					<span
 						class="block size-12 transition-[scale,rotate] spring group-hover:scale-110 group-active:scale-90 group-aria-pressed:rotate-45 sm:size-16"
