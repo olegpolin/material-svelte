@@ -2,7 +2,9 @@
 	import { DropdownMenu as DropdownMenuPrimitive } from 'bits-ui';
 	import { Icon } from '#lib/components/ui/icon/index.js';
 	import checkIcon from '@material-symbols/svg-600/rounded/check.svg?raw';
+	import { ripple } from '#lib/registry/lib/ripple.js';
 	import { cn, type WithoutChild } from '#lib/utils.js';
+	import { menuItem, menuItemIndicator } from './menu.js';
 
 	let {
 		ref = $bindable(null),
@@ -17,20 +19,13 @@
 	bind:ref
 	{closeOnSelect}
 	data-slot="dropdown-menu-radio-item"
-	class={cn(
-		"relative flex cursor-default items-center gap-1.5 rounded-md py-1 pr-8 pl-1.5 text-sm outline-hidden select-none focus:bg-accent focus:text-accent-foreground focus:**:text-accent-foreground data-inset:pl-7 data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
-		className
-	)}
+	class={cn(menuItem, className)}
+	{@attach ripple}
 	{...restProps}
 >
 	{#snippet children({ checked })}
-		<span
-			class="pointer-events-none absolute right-2 flex items-center justify-center"
-			data-slot="dropdown-menu-radio-item-indicator"
-		>
-			{#if checked}
-				<Icon icon={checkIcon} />
-			{/if}
+		<span data-slot="dropdown-menu-radio-item-indicator" class={menuItemIndicator}>
+			<Icon icon={checkIcon} />
 		</span>
 		{@render childrenProp?.({ checked })}
 	{/snippet}

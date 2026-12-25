@@ -3,7 +3,9 @@
 	import { Icon } from '#lib/components/ui/icon/index.js';
 	import removeIcon from '@material-symbols/svg-600/rounded/remove.svg?raw';
 	import checkIcon from '@material-symbols/svg-600/rounded/check.svg?raw';
+	import { ripple } from '#lib/registry/lib/ripple.js';
 	import { cn, type WithoutChildrenOrChild } from '#lib/utils.js';
+	import { menuItem, menuItemIndicator } from '#lib/components/ui/dropdown-menu/menu.js';
 	import type { Snippet } from 'svelte';
 
 	let {
@@ -28,21 +30,13 @@
 	bind:indeterminate
 	data-slot="menubar-checkbox-item"
 	data-inset={inset}
-	class={cn(
-		'relative flex cursor-default items-center gap-1.5 rounded-md py-1 pr-1.5 pl-7 text-sm outline-hidden select-none focus:bg-accent focus:text-accent-foreground focus:**:text-accent-foreground data-inset:pl-7 data-disabled:pointer-events-none [&_svg]:pointer-events-none [&_svg]:shrink-0',
-		className
-	)}
+	class={cn(menuItem, className)}
+	{@attach ripple}
 	{...restProps}
 >
-	{#snippet children({ checked: checked, indeterminate: indeterminate })}
-		<span
-			class="pointer-events-none absolute left-1.5 flex size-4 items-center justify-center [&_svg:not([class*='size-'])]:size-4"
-		>
-			{#if indeterminate}
-				<Icon icon={removeIcon} />
-			{:else if checked}
-				<Icon icon={checkIcon} />
-			{/if}
+	{#snippet children({ indeterminate })}
+		<span data-slot="menubar-checkbox-item-indicator" class={menuItemIndicator}>
+			<Icon icon={indeterminate ? removeIcon : checkIcon} />
 		</span>
 		{@render childrenProp?.()}
 	{/snippet}

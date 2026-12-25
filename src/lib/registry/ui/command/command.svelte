@@ -8,6 +8,8 @@
 		api = $bindable(null),
 		ref = $bindable(null),
 		value = $bindable(''),
+		// Without this, the page scrolls to the top when a command menu opens in a popover.
+		disableInitialScroll = true,
 		class: className,
 		...restProps
 	}: CommandPrimitive.RootProps & {
@@ -19,10 +21,8 @@
 	bind:this={api}
 	bind:value
 	bind:ref
+	{disableInitialScroll}
 	data-slot="command"
-	class={cn(
-		'flex size-full flex-col overflow-hidden rounded-xl! bg-popover p-1 text-popover-foreground',
-		className
-	)}
+	class={cn('flex size-full flex-col gap-0.5 overflow-hidden text-on-surface', className)}
 	{...restProps}
 />

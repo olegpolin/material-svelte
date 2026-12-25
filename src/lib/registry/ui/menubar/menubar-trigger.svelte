@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { Menubar as MenubarPrimitive } from 'bits-ui';
+	import { ripple } from '#lib/registry/lib/ripple.js';
 	import { cn } from '#lib/utils.js';
 
 	let {
@@ -13,8 +14,9 @@
 	bind:ref
 	data-slot="menubar-trigger"
 	class={cn(
-		'flex items-center rounded-sm px-1.5 py-[2px] text-sm font-medium outline-hidden select-none hover:bg-muted aria-expanded:bg-muted',
+		'state-layer touch-target flex h-10 cursor-pointer items-center rounded-full px-4 type-label-lg text-on-surface-variant focus-ring transition-[background-color,color] effects outline-none select-none data-open:bg-secondary-container data-open:text-on-secondary-container data-disabled:pointer-events-none data-disabled:text-on-surface/38',
 		className
 	)}
+	{@attach ripple}
 	{...restProps}
 />

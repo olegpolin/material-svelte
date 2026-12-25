@@ -14,7 +14,7 @@
 	bind:this={ref}
 	data-slot="command-shortcut"
 	class={cn(
-		'ml-auto text-xs tracking-widest text-muted-foreground group-data-selected/command-item:text-foreground',
+		'ms-auto type-label-lg text-on-surface-variant group-data-checked/command-item:text-current group-data-disabled/command-item:text-current',
 		className
 	)}
 	{...restProps}

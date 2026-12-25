@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { ContextMenu as ContextMenuPrimitive } from 'bits-ui';
 	import { cn } from '#lib/utils.js';
+	import { menuLabel } from '#lib/components/ui/dropdown-menu/menu.js';
 
 	let {
 		ref = $bindable(null),
@@ -16,6 +17,6 @@
 	bind:ref
 	data-slot="context-menu-group-heading"
 	data-inset={inset}
-	class={cn('px-1.5 py-1 text-xs font-medium text-muted-foreground data-inset:pl-7', className)}
+	class={cn(menuLabel, className)}
 	{...restProps}
 />

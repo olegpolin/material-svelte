@@ -12,6 +12,6 @@
 <ContextMenuPrimitive.Trigger
 	bind:ref
 	data-slot="context-menu-trigger"
-	class={cn('select-none', className)}
+	class={cn('outline-none select-none', className)}
 	{...restProps}
 />
