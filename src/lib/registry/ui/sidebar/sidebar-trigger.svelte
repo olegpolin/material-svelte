@@ -1,10 +1,10 @@
 <script lang="ts">
-	import { Icon } from '#lib/components/ui/icon/index.js';
-	import leftPanelOpenIcon from '@material-symbols/svg-600/rounded/left_panel_open.svg?raw';
-	import { Button } from '#lib/components/ui/button/index.js';
-	import { cn } from '#lib/utils.js';
-	import { useSidebar } from './context.svelte.js';
+	import menuIcon from '@material-symbols/svg-600/rounded/menu.svg?raw';
+	import menuOpenIcon from '@material-symbols/svg-600/rounded/menu_open.svg?raw';
 	import type { ComponentProps } from 'svelte';
+	import { Button } from '#lib/components/ui/button/index.js';
+	import { Icon } from '#lib/components/ui/icon/index.js';
+	import { useSidebar } from './context.svelte.js';
 
 	let {
 		ref = $bindable(null),
@@ -24,7 +24,7 @@
 	data-slot="sidebar-trigger"
 	variant="text"
 	size="icon-sm"
-	class={cn(className)}
+	class={className}
 	type="button"
 	onclick={(e) => {
 		onclick?.(e);
@@ -32,6 +32,9 @@
 	}}
 	{...restProps}
 >
-	<Icon icon={leftPanelOpenIcon} class="cn-rtl-flip" />
+	<Icon
+		icon={sidebar.open && !sidebar.isMobile ? menuOpenIcon : menuIcon}
+		class="rtl:-scale-x-100"
+	/>
 	<span class="sr-only">Toggle Sidebar</span>
 </Button>

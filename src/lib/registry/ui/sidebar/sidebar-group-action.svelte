@@ -1,7 +1,9 @@
 <script lang="ts">
-	import { cn, type WithElementRef } from '#lib/utils.js';
 	import type { Snippet } from 'svelte';
+	import { createAttachmentKey } from 'svelte/attachments';
 	import type { HTMLButtonAttributes } from 'svelte/elements';
+	import { ripple } from '#lib/registry/lib/ripple.js';
+	import { cn, type WithElementRef } from '#lib/utils.js';
 
 	let {
 		ref = $bindable(null),
@@ -13,13 +15,16 @@
 		child?: Snippet<[{ props: Record<string, unknown> }]>;
 	} = $props();
 
+	const rippleKey = createAttachmentKey();
+
 	const mergedProps = $derived({
 		class: cn(
-			'text-sidebar-foreground ring-sidebar-ring hover:bg-sidebar-accent hover:text-sidebar-accent-foreground absolute top-3.5 right-3 w-5 rounded-md p-0 focus-visible:ring-2 [&>svg]:size-4 flex aspect-square items-center justify-center outline-hidden transition-transform group-data-[collapsible=icon]:hidden after:absolute after:-inset-2 md:after:hidden [&>svg]:shrink-0',
+			'absolute end-6 top-4 flex size-8 cursor-pointer items-center justify-center state-layer rounded-full focus-ring text-on-surface-variant outline-none group-data-[collapsible=icon]:hidden [&>svg]:size-5 [&>svg]:shrink-0',
 			className
 		),
 		'data-slot': 'sidebar-group-action',
 		'data-sidebar': 'group-action',
+		[rippleKey]: ripple,
 		...restProps
 	});
 </script>

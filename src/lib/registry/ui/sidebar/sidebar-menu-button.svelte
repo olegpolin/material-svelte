@@ -2,21 +2,22 @@
 	import { tv, type VariantProps } from 'tailwind-variants';
 
 	export const sidebarMenuButtonVariants = tv({
-		base: 'ring-sidebar-ring hover:bg-sidebar-accent hover:text-sidebar-accent-foreground active:bg-sidebar-accent active:text-sidebar-accent-foreground data-active:bg-sidebar-accent data-active:text-sidebar-accent-foreground data-open:hover:bg-sidebar-accent data-open:hover:text-sidebar-accent-foreground gap-2 rounded-md p-2 text-left text-sm transition-[width,height,padding] group-has-data-[sidebar=menu-action]/menu-item:pr-8 group-data-[collapsible=icon]:size-8! group-data-[collapsible=icon]:p-2! focus-visible:ring-2 data-active:font-medium peer/menu-button group/menu-button flex w-full items-center overflow-hidden outline-hidden disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 [&_svg]:size-4 [&_svg]:shrink-0 [&>span:last-child]:truncate',
+		base: 'peer/menu-button group/menu-button flex w-full cursor-pointer items-center state-layer overflow-hidden rounded-full focus-ring text-start type-label-lg whitespace-nowrap text-on-surface-variant transition-[gap,background-color,color] spring outline-none group-has-data-[sidebar=menu-action]/menu-item:pe-12 disabled:pointer-events-none disabled:text-on-surface/38 aria-disabled:pointer-events-none aria-disabled:text-on-surface/38 data-active:bg-secondary-container data-active:text-on-secondary-container [&_svg]:shrink-0 [&>span:last-child]:truncate',
 		variants: {
 			variant: {
-				default: 'hover:bg-sidebar-accent hover:text-sidebar-accent-foreground',
-				outline:
-					'bg-background hover:bg-sidebar-accent hover:text-sidebar-accent-foreground shadow-[0_0_0_1px_var(--sidebar-border)] hover:shadow-[0_0_0_1px_var(--sidebar-accent)]'
+				text: '',
+				outlined: 'inset-ring inset-ring-outline-variant data-active:inset-ring-0'
 			},
+			// Collapsed to icons, the wider gap moves the label out of the button.
 			size: {
-				default: 'h-8 text-sm',
-				sm: 'h-7 text-xs',
-				lg: 'h-12 text-sm group-data-[collapsible=icon]:p-0!'
+				default:
+					"h-14 gap-3 px-4 group-data-[collapsible=icon]:gap-4 [&_svg:not([class*='size-'])]:size-6",
+				sm: "h-10 gap-3 px-4.5 group-data-[collapsible=icon]:gap-4.5 [&_svg:not([class*='size-'])]:size-5",
+				lg: "h-16 gap-2 px-3 group-data-[collapsible=icon]:gap-3 [&_svg:not([class*='size-'])]:size-6"
 			}
 		},
 		defaultVariants: {
-			variant: 'default',
+			variant: 'text',
 			size: 'default'
 		}
 	});
@@ -27,18 +28,20 @@
 
 <script lang="ts">
 	import { mergeProps } from 'bits-ui';
+	import type { ComponentProps, Snippet } from 'svelte';
+	import { createAttachmentKey } from 'svelte/attachments';
+	import type { HTMLAttributes } from 'svelte/elements';
 	import * as Tooltip from '#lib/components/ui/tooltip/index.js';
+	import { ripple } from '#lib/registry/lib/ripple.js';
 	import { cn, type WithElementRef, type WithoutChildrenOrChild } from '#lib/utils.js';
 	import { useSidebar } from './context.svelte.js';
-	import type { ComponentProps, Snippet } from 'svelte';
-	import type { HTMLAttributes } from 'svelte/elements';
 
 	let {
 		ref = $bindable(null),
 		class: className,
 		children,
 		child,
-		variant = 'default',
+		variant = 'text',
 		size = 'default',
 		isActive = false,
 		tooltipContent,
@@ -55,34 +58,37 @@
 
 	const sidebar = useSidebar();
 
-	const buttonProps = $derived({
+	const rippleKey = createAttachmentKey();
+
+	const buttonProps: Record<string, unknown> = $derived({
 		class: cn(sidebarMenuButtonVariants({ variant, size }), className),
 		'data-slot': 'sidebar-menu-button',
 		'data-sidebar': 'menu-button',
 		'data-size': size,
 		'data-active': isActive,
+		'aria-current': isActive ? 'page' : undefined,
+		[rippleKey]: ripple,
 		...restProps
 	});
 </script>
 
-{#snippet Button({ props }: { props?: Record<string, unknown> })}
-	{@const mergedProps = mergeProps(buttonProps, props)}
+{#snippet Button(props: Record<string, unknown>)}
 	{#if child}
-		{@render child({ props: mergedProps })}
+		{@render child({ props })}
 	{:else}
-		<button bind:this={ref} {...mergedProps}>
+		<button bind:this={ref} {...props}>
 			{@render children?.()}
 		</button>
 	{/if}
 {/snippet}
 
 {#if !tooltipContent}
-	{@render Button({})}
+	{@render Button(buttonProps)}
 {:else}
 	<Tooltip.Root>
 		<Tooltip.Trigger>
 			{#snippet child({ props })}
-				{@render Button({ props })}
+				{@render Button(mergeProps(buttonProps, props))}
 			{/snippet}
 		</Tooltip.Trigger>
 		<Tooltip.Content

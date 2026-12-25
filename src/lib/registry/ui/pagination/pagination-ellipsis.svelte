@@ -1,8 +1,8 @@
 <script lang="ts">
-	import { Icon } from '#lib/components/ui/icon/index.js';
 	import moreHorizIcon from '@material-symbols/svg-600/rounded/more_horiz.svg?raw';
-	import { cn, type WithElementRef, type WithoutChildren } from '#lib/utils.js';
 	import type { HTMLAttributes } from 'svelte/elements';
+	import { Icon } from '#lib/components/ui/icon/index.js';
+	import { cn, type WithElementRef, type WithoutChildren } from '#lib/utils.js';
 
 	let {
 		ref = $bindable(null),
@@ -16,7 +16,7 @@
 	aria-hidden="true"
 	data-slot="pagination-ellipsis"
 	class={cn(
-		"flex size-8 items-center items-center justify-center justify-center [&_svg:not([class*='size-'])]:size-4",
+		"flex size-10 items-center justify-center text-on-surface-variant [&_svg:not([class*='size-'])]:size-5",
 		className
 	)}
 	{...restProps}

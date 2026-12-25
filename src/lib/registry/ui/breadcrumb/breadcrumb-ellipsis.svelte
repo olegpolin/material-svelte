@@ -1,8 +1,8 @@
 <script lang="ts">
-	import { Icon } from '#lib/components/ui/icon/index.js';
 	import moreHorizIcon from '@material-symbols/svg-600/rounded/more_horiz.svg?raw';
-	import { cn, type WithElementRef, type WithoutChildren } from '#lib/utils.js';
 	import type { HTMLAttributes } from 'svelte/elements';
+	import { Icon } from '#lib/components/ui/icon/index.js';
+	import { cn, type WithElementRef, type WithoutChildren } from '#lib/utils.js';
 
 	let {
 		ref = $bindable(null),
@@ -16,7 +16,7 @@
 	data-slot="breadcrumb-ellipsis"
 	role="presentation"
 	aria-hidden="true"
-	class={cn('flex size-5 items-center justify-center [&>svg]:size-4', className)}
+	class={cn('flex size-6 items-center justify-center [&>svg]:size-5', className)}
 	{...restProps}
 >
 	<Icon icon={moreHorizIcon} />

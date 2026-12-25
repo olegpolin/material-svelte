@@ -1,7 +1,9 @@
 <script lang="ts">
-	import { cn, type WithElementRef } from '#lib/utils.js';
 	import type { Snippet } from 'svelte';
+	import { createAttachmentKey } from 'svelte/attachments';
 	import type { HTMLAnchorAttributes } from 'svelte/elements';
+	import { ripple } from '#lib/registry/lib/ripple.js';
+	import { cn, type WithElementRef } from '#lib/utils.js';
 
 	let {
 		ref = $bindable(null),
@@ -14,10 +16,16 @@
 		child?: Snippet<[{ props: HTMLAnchorAttributes }]>;
 	} = $props();
 
+	const rippleKey = createAttachmentKey();
+
 	const attrs = $derived({
 		'data-slot': 'breadcrumb-link',
-		class: cn('hover:text-foreground transition-colors', className),
+		class: cn(
+			'inline-flex cursor-pointer items-center gap-1 rounded-sm px-2 py-1.5 state-layer focus-ring outline-none [&_svg]:size-5',
+			className
+		),
 		href,
+		[rippleKey]: ripple,
 		...restProps
 	});
 </script>

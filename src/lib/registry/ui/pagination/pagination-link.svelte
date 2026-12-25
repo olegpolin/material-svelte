@@ -1,7 +1,9 @@
 <script lang="ts">
 	import { Pagination as PaginationPrimitive } from 'bits-ui';
 	import { buttonVariants, type ButtonSize } from '#lib/components/ui/button/index.js';
+	import { ripple } from '#lib/registry/lib/ripple.js';
 	import { cn } from '#lib/utils.js';
+
 	let {
 		ref = $bindable(null),
 		class: className,
@@ -27,7 +29,16 @@
 	data-slot="pagination-link"
 	data-active={isActive}
 	data-size={size}
-	class={cn(buttonVariants({ size, variant: isActive ? 'outlined' : 'text' }), '', className)}
+	class={cn(
+		buttonVariants({
+			size,
+			variant: isActive ? 'tonal' : 'text',
+			shape: isActive ? 'square' : 'round'
+		}),
+		'type-label-lg tabular-nums spring-fast',
+		className
+	)}
+	{@attach ripple}
 	{...restProps}
 >
 	{#if children}
