@@ -1,5 +1,6 @@
 <script lang="ts" module>
 	export { default as pre } from './code-block.svelte';
+	export { default as table } from './docs-table.svelte';
 </script>
 
 <script lang="ts">
