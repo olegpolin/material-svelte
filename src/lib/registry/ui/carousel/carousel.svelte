@@ -66,18 +66,20 @@
 		carouselState.scrollSnaps = carouselState.api.scrollSnapList();
 	}
 
+	function getDirection() {
+		return getComputedStyle(carouselState.api!.rootNode()).direction as 'ltr' | 'rtl';
+	}
+
 	function handleKeyDown(e: KeyboardEvent) {
-		if (e.key === 'ArrowLeft') {
-			e.preventDefault();
-			scrollPrev();
-		} else if (e.key === 'ArrowRight') {
-			e.preventDefault();
-			scrollNext();
-		}
+		if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+		e.preventDefault();
+		if ((e.key === 'ArrowLeft') === (getDirection() === 'ltr')) scrollPrev();
+		else scrollNext();
 	}
 
 	function onInit(event: CustomEvent<CarouselAPI>) {
 		carouselState.api = event.detail;
+		if (getDirection() === 'rtl') carouselState.api.reInit({ direction: 'rtl' });
 		setApi(carouselState.api);
 		carouselState.api.on('select', onSelect).on('reInit', onSelect);
 		onSelect();

@@ -27,7 +27,7 @@
 		'absolute touch-manipulation',
 		emblaCtx.orientation === 'horizontal'
 			? 'inset-y-0 -start-12 my-auto'
-			: 'start-1/2 -top-12 -translate-x-1/2 rotate-90',
+			: 'start-1/2 -top-12 -translate-x-1/2',
 		className
 	)}
 	onclick={emblaCtx.scrollPrev}
@@ -35,6 +35,9 @@
 	{...restProps}
 	bind:ref
 >
-	<Icon icon={chevronLeftIcon} class="rtl:rotate-180" />
+	<Icon
+		icon={chevronLeftIcon}
+		class={emblaCtx.orientation === 'horizontal' ? 'rtl:rotate-180' : 'rotate-90'}
+	/>
 	<span class="sr-only">Previous slide</span>
 </Button>

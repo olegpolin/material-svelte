@@ -19,13 +19,13 @@
 
 <CalendarPrimitive.PrevButton
 	bind:ref
-	class={cn(buttonVariants({ variant, size: 'icon-sm' }), 'rtl:rotate-180', className)}
+	class={cn(buttonVariants({ variant, size: 'icon-sm' }), className)}
 	{@attach ripple}
 	{...restProps}
 >
 	{#if children}
 		{@render children()}
 	{:else}
-		<Icon icon={chevronLeftIcon} />
+		<Icon icon={chevronLeftIcon} class="rtl:rotate-180" />
 	{/if}
 </CalendarPrimitive.PrevButton>

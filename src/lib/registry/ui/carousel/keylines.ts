@@ -5,30 +5,44 @@ const ANCHOR = 10;
 const clamp = (value: number, min: number, max: number) => Math.min(max, Math.max(min, value));
 const lerp = (from: number, to: number, progress: number) => from + (to - from) * progress;
 
-/** Finds the widths that fill the carousel with a large item closest to the preferred size. */
+/** Finds the widths that fill the carousel with large items closest to the preferred size. */
 function arrange(
 	layout: CarouselLayout,
 	{ width, gap, count, itemWidth }: Record<'width' | 'gap' | 'count' | 'itemWidth', number>
 ) {
-	const preferred = itemWidth || (layout === 'multi-browse' ? 186 : width);
-	const target = clamp(Math.min(preferred, width) / 3, 40, 56);
+	const preferred = Math.min(itemWidth || (layout === 'multi-browse' ? 186 : width), width);
+	const targetSmall = clamp(preferred / 3, 40, 56);
+	const targetMedium = (preferred + targetSmall) / 2;
 	const smalls = layout === 'centered-hero' ? 2 : 1;
 	const maxLarge = layout === 'centered-hero' ? 1 : Math.ceil(width / preferred);
 
 	let sizes = [width];
-	let cost = Infinity;
-	for (let larges = 1; larges <= maxLarge; larges++) {
+	let lowestCost = Infinity;
+	let priority = 1;
+	for (let larges = maxLarge; larges > 0; larges--) {
 		for (const mediums of layout === 'multi-browse' ? [1, 0] : [0]) {
 			const slots = larges + mediums + smalls;
-			// A medium item is halfway between a large and a small one.
-			const space = width - gap * (slots - 1) - target * (smalls + mediums / 2);
-			const large = space / (larges + mediums / 2);
-			if (slots > count || large < target * 1.5 || Math.abs(large - preferred) >= cost) continue;
-			cost = Math.abs(large - preferred);
+			if (slots > count) continue;
+
+			// The small items take the difference first, then the medium one, then the large ones.
+			const space = width - gap * (slots - 1);
+			const rest = space - larges * preferred - mediums * targetMedium;
+			const small = clamp(rest / smalls, 40, 56);
+			let large = (space - small * (smalls + mediums / 2)) / (larges + mediums / 2);
+			let medium = (large + small) / 2;
+			if (mediums) {
+				const shift = clamp((preferred - large) * larges, -medium / 10, medium / 10);
+				medium -= shift;
+				large += shift / larges;
+			}
+
+			const cost = Math.abs(preferred - large) * priority++;
+			if (large <= medium || medium <= small || cost >= lowestCost) continue;
+			lowestCost = cost;
 			sizes = [
 				...Array<number>(larges).fill(large),
-				...Array<number>(mediums).fill((large + target) / 2),
-				...Array<number>(smalls).fill(target)
+				...Array<number>(mediums).fill(medium),
+				...Array<number>(smalls).fill(small)
 			];
 		}
 	}

@@ -177,7 +177,7 @@ Set `modal={false}` to let people use the rest of the page while the drawer is o
 
 ## Nested
 
-Use `Drawer.NestedRoot` to open a drawer from another drawer. The first one moves back.
+Use `Drawer.NestedRoot` to open a drawer from another drawer.
 
 ```svelte run
 <script lang="ts">
@@ -266,15 +266,17 @@ Combine a drawer and a [Dialog](/docs/components/dialog) to show the drawer only
 
 ## No handle
 
-Use `showHandle={false}` on `Drawer.Content` to hide the drag handle, for example together with `dismissible={false}` on `Drawer.Root`.
+Use `showHandle={false}` on `Drawer.Content` to hide the drag handle, for example together with `dismissible={false}` on `Drawer.Root`. Such a drawer only closes when you set `open` to `false`.
 
 ```svelte run
 <script lang="ts">
-	import { buttonVariants } from '#lib/components/ui/button/index.js';
+	import { Button, buttonVariants } from '#lib/components/ui/button/index.js';
 	import * as Drawer from '#lib/components/ui/drawer/index.js';
+
+	let open = $state(false);
 </script>
 
-<Drawer.Root dismissible={false}>
+<Drawer.Root bind:open dismissible={false}>
 	<Drawer.Trigger class={buttonVariants({ variant: 'tonal' })}>Open drawer</Drawer.Trigger>
 	<Drawer.Content showHandle={false}>
 		<Drawer.Header>
@@ -282,7 +284,7 @@ Use `showHandle={false}` on `Drawer.Content` to hide the drag handle, for exampl
 			<Drawer.Description>Read and accept the new terms to continue.</Drawer.Description>
 		</Drawer.Header>
 		<Drawer.Footer>
-			<Drawer.Close class={buttonVariants()}>Accept</Drawer.Close>
+			<Button onclick={() => (open = false)}>Accept</Button>
 		</Drawer.Footer>
 	</Drawer.Content>
 </Drawer.Root>

@@ -13,7 +13,7 @@
 	bind:ref
 	data-slot="accordion-item"
 	class={cn(
-		'overflow-hidden rounded-xs bg-surface-container transition-[border-radius] spring-fast first:rounded-t-lg last:rounded-b-lg data-open:rounded-lg',
+		'overflow-hidden rounded-xs bg-surface-container transition-[border-radius] spring-fast first:rounded-t-lg last:rounded-b-lg not-data-disabled:hover:rounded-md not-data-disabled:active:rounded-lg has-focus-visible:rounded-lg data-open:rounded-lg',
 		className
 	)}
 	{...restProps}

@@ -52,8 +52,8 @@ Change the shape and add a transition. All shapes have the same number of points
 	aria-pressed={liked}
 	style:clip-path={liked ? heart : cookie12Sided}
 	class={[
-		'size-32 cursor-pointer transition-[clip-path,background-color] spring-slow',
-		liked ? 'bg-tertiary' : 'bg-primary'
+		'state-layer size-32 cursor-pointer transition-[clip-path,background-color] spring-slow',
+		liked ? 'bg-tertiary text-on-tertiary' : 'bg-primary text-on-primary'
 	]}
 	onclick={() => (liked = !liked)}
 ></button>

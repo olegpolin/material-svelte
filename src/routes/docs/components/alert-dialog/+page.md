@@ -79,7 +79,7 @@ Use `AlertDialog.Media` to show an icon above the title.
 	<AlertDialog.Trigger class={buttonVariants({ variant: 'tonal' })}>
 		Reset settings
 	</AlertDialog.Trigger>
-	<AlertDialog.Content class="max-w-80">
+	<AlertDialog.Content class="sm:max-w-80">
 		<AlertDialog.Header>
 			<AlertDialog.Media><Icon icon={restartIcon} /></AlertDialog.Media>
 			<AlertDialog.Title>Reset settings?</AlertDialog.Title>
@@ -111,7 +111,7 @@ Use `AlertDialog.Media` to show an icon above the title.
 	<AlertDialog.Trigger class={buttonVariants({ variant: 'error' })}>
 		<Icon icon={deleteIcon} /> Delete album
 	</AlertDialog.Trigger>
-	<AlertDialog.Content class="max-w-90">
+	<AlertDialog.Content class="sm:max-w-90">
 		<AlertDialog.Header>
 			<AlertDialog.Title>Delete this album?</AlertDialog.Title>
 			<AlertDialog.Description>

@@ -62,7 +62,7 @@ api: https://www.embla-carousel.com/docs/v8/api
 </Carousel.Root>
 ```
 
-The buttons are placed outside of the carousel. Leave space for them, or change their position with a class.
+The buttons are placed outside of the carousel. Leave space for them, or change their position with a class. Always add them when the items are not links or buttons, because the keyboard cannot reach such items.
 
 ## Multi-browse
 

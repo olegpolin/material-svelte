@@ -149,7 +149,7 @@ A modal picker covers the screen until the choice is confirmed. It works best on
 	<Dialog.Content class="max-w-90 gap-0 p-0">
 		<Dialog.Header class="h-30 shrink-0 justify-between gap-0 border-b px-6 pt-4 pb-3">
 			<Dialog.Title class="type-label-lg! text-on-surface-variant">Select date</Dialog.Title>
-			<p class="type-headline-lg">{format(draft)}</p>
+			<p class="type-headline-lg text-on-surface-variant">{format(draft)}</p>
 		</Dialog.Header>
 		<Calendar
 			type="single"
@@ -213,7 +213,7 @@ Typing is faster for a date that people know. An icon button in the header switc
 			class="h-30 shrink-0 flex-row flex-wrap content-between items-center gap-0 border-b py-3 ps-6 pe-3"
 		>
 			<Dialog.Title class="w-full type-label-lg! text-on-surface-variant">Select date</Dialog.Title>
-			<p class="flex-1 type-headline-lg">
+			<p class="flex-1 type-headline-lg text-on-surface-variant">
 				{value ? formatter.format(value.toDate(getLocalTimeZone())) : 'Enter date'}
 			</p>
 			<Button
@@ -271,9 +271,9 @@ Use the [Range Calendar](/docs/components/range-calendar) to select a start and 
 		{format(value.start, '')} – {format(value.end, '')}
 	</Dialog.Trigger>
 	<Dialog.Content class="max-w-90 gap-0 p-0">
-		<Dialog.Header class="h-30 shrink-0 justify-between gap-0 border-b px-6 pt-4 pb-3">
+		<Dialog.Header class="h-32 shrink-0 justify-between gap-0 border-b px-6 pt-4 pb-3">
 			<Dialog.Title class="type-label-lg! text-on-surface-variant">Select dates</Dialog.Title>
-			<p class="type-title-lg">
+			<p class="type-title-lg text-on-surface-variant">
 				{format(draft?.start, 'Start date')} – {format(draft?.end, 'End date')}
 			</p>
 		</Dialog.Header>
@@ -332,7 +332,7 @@ There is room for two months next to each other on large screens.
 		{/snippet}
 	</Popover.Trigger>
 	<Popover.Content
-		class="max-h-(--bits-popover-content-available-height) w-auto overflow-y-auto rounded-lg bg-surface-container-high p-0 shadow-md"
+		class="max-h-(--bits-popover-content-available-height) w-auto max-w-(--bits-popover-content-available-width) overflow-y-auto rounded-lg bg-surface-container-high p-0 shadow-md"
 	>
 		<RangeCalendar bind:value numberOfMonths={2} disableDaysOutsideMonth />
 	</Popover.Content>

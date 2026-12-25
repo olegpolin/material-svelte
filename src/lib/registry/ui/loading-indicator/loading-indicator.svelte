@@ -51,6 +51,8 @@
 		'linear(0, 0.087, 0.283, 0.51, 0.719, 0.884, 0.998, 1.064, 1.092, 1.093, 1.079, 1.058, 1.037, 1.019, 1.005, 0.997, 0.992, 0.991, 0.992, 0.993, 1)';
 
 	const spin: Attachment = (node) => {
+		if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
 		const options = { iterations: Infinity };
 		const animations = [
 			node.animate({ clipPath: shapes, easing }, { ...options, duration: 7 * 650 }),
@@ -90,8 +92,12 @@
 	class={cn(loadingIndicatorVariants({ variant }), className)}
 	{...restProps}
 >
+	<!-- The sizes keep the widest shape of each animation at 38px while it turns. -->
 	<div
-		class="size-[66%] bg-current"
+		class={[
+			'bg-current',
+			value === undefined ? 'size-[66%] motion-reduce:animate-pulse' : 'size-[79%]'
+		]}
 		style:clip-path={softBurst}
 		{@attach value === undefined ? spin : progress}
 	></div>

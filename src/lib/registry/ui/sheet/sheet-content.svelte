@@ -2,7 +2,7 @@
 	import { type VariantProps, tv } from 'tailwind-variants';
 
 	export const sheetVariants = tv({
-		base: 'fixed z-50 flex flex-col bg-surface-container-low text-on-surface shadow-xs duration-500 ease-emphasized outline-none motion-reduce:animate-none! data-open:animate-in data-closed:animate-out data-closed:effects',
+		base: 'fixed z-50 flex flex-col bg-surface-container-low text-on-surface shadow-xs duration-500 ease-emphasized outline-none motion-reduce:animate-none! data-open:animate-in data-closed:animate-out data-closed:effects-fast',
 		variants: {
 			side: {
 				top: 'inset-x-0 top-0 mx-auto max-h-[calc(100dvh-4.5rem)] w-full max-w-160 rounded-b-2xl data-open:slide-in-from-top data-closed:slide-out-to-top',
@@ -60,7 +60,7 @@
 		{#if showCloseButton}
 			<SheetPrimitive.Close data-slot="sheet-close">
 				{#snippet child({ props })}
-					<Button variant="text" class="absolute top-4 right-4" size="icon-sm" {...props}>
+					<Button variant="text" class="absolute end-4 top-4" size="icon-sm" {...props}>
 						<Icon icon={closeIcon} />
 						<span class="sr-only">Close</span>
 					</Button>

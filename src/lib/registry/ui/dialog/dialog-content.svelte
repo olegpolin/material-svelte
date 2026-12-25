@@ -62,8 +62,8 @@
 						variant="text"
 						size="icon-sm"
 						class={cn(
-							'absolute top-5 right-4',
-							variant === 'full-screen' && 'max-sm:top-2 max-sm:right-auto max-sm:left-2'
+							'absolute end-4 top-5',
+							variant === 'full-screen' && 'max-sm:start-2 max-sm:end-auto max-sm:top-2'
 						)}
 						{...props}
 					>
