@@ -8,7 +8,7 @@
 				// The duration and easing lists repeat: shape, shadow and width spring, the colors do not.
 				standard:
 					'gap-2 *:transition-[border-radius,background-color,box-shadow,color,width] *:duration-[359ms,231ms] *:ease-[var(--ease-spring-fast),var(--ease-effects)] motion-reduce:*:duration-[0s,231ms] has-[>[data-size$=sm]]:gap-3 has-[>[data-size$=xs]]:gap-4.5',
-				connected: 'gap-0.5 *:[--corner-pressed:var(--corner-rest)]'
+				connected: 'gap-0.5 *:data-size:min-w-12 *:[--corner-pressed:var(--corner-rest)]'
 			},
 			orientation: {
 				horizontal: '',

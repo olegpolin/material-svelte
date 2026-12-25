@@ -39,7 +39,9 @@ export const menuItem = [
 export const menuItemIndicator =
 	'flex w-5 overflow-hidden transition-[width,margin,opacity] spring-fast group-aria-[checked=false]/menu-item:-me-2 group-aria-[checked=false]/menu-item:w-0 group-aria-[checked=false]/menu-item:opacity-0';
 
-export const menuShortcut = 'ms-auto ps-4 type-label-lg text-(--on-menu-variant)';
+// Plaintext keeps symbols such as ⌘ before the letter in right-to-left layouts.
+export const menuShortcut =
+	'ms-auto ps-4 type-label-lg [unicode-bidi:plaintext] text-(--on-menu-variant)';
 
 export const menuLabel =
 	'-my-0.5 flex min-h-8 items-center px-3 type-label-lg text-(--on-menu-variant) data-inset:ps-10';

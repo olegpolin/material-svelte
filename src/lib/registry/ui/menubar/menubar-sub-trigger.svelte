@@ -9,7 +9,7 @@
 	let {
 		ref = $bindable(null),
 		class: className,
-		inset = undefined,
+		inset,
 		children,
 		...restProps
 	}: WithoutChild<MenubarPrimitive.SubTriggerProps> & {

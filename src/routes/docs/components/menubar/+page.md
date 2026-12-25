@@ -137,6 +137,8 @@ The menus have the same parts, groups and variants as the [dropdown menu](/docs/
 
 ## Icons
 
+Place an [icon](/docs/components/icon) before the label of an item.
+
 ```svelte run
 <script lang="ts">
 	import folderIcon from '@material-symbols/svg-600/rounded/folder.svg?raw';

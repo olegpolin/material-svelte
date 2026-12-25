@@ -3,7 +3,7 @@
 
 	export const fabMenuTriggerVariants = tv({
 		// The size and the corners spring, while the colors in between fade.
-		base: 'grid min-w-0 place-items-center p-0 [&_svg]:transition-[width,height,opacity,rotate] [&_svg]:spring-fast transition-[width,background-color,height,color,border-radius,box-shadow] duration-[359ms,231ms] ease-[var(--ease-spring-fast),var(--ease-effects)] data-[state=open]:size-14 data-[state=open]:rounded-2xl data-[state=open]:[--icon-size:20px]',
+		base: 'grid min-w-0 place-items-center p-0 [&_svg]:transition-[width,height,opacity,rotate] [&_svg]:spring-fast transition-[width,background-color,height,color,border-radius,box-shadow] duration-[359ms,231ms] ease-[var(--ease-spring-fast),var(--ease-effects)] motion-reduce:duration-[0s,231ms] data-[state=open]:size-14 data-[state=open]:rounded-2xl data-[state=open]:[--icon-size:20px]',
 		variants: {
 			variant: {
 				primary: 'data-[state=open]:bg-primary data-[state=open]:text-on-primary',

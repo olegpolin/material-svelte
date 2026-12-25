@@ -14,7 +14,7 @@
 	bind:this={ref}
 	data-slot="command-shortcut"
 	class={cn(
-		'ms-auto type-label-lg text-on-surface-variant group-data-checked/command-item:text-current group-data-disabled/command-item:text-current',
+		'ms-auto type-label-lg text-on-surface-variant [unicode-bidi:plaintext] group-data-checked/command-item:text-current group-data-disabled/command-item:text-current',
 		className
 	)}
 	{...restProps}

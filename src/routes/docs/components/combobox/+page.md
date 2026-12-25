@@ -279,6 +279,8 @@ Use the `aria-invalid` attribute to mark the combobox as invalid.
 
 ## Disabled
 
+Use the `disabled` prop on the trigger to disable the combobox.
+
 ```svelte run
 <script lang="ts">
 	import arrowDropDownIcon from '@material-symbols/svg-600/rounded/arrow_drop_down.svg?raw';

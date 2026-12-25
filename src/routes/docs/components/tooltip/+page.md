@@ -91,6 +91,8 @@ Use the `side` prop to set the position of the tooltip.
 
 ## Keyboard shortcut
 
+Add a [Kbd](/docs/components/kbd) to show the shortcut of the button.
+
 ```svelte run
 <script lang="ts">
 	import saveIcon from '@material-symbols/svg-600/rounded/save.svg?raw';

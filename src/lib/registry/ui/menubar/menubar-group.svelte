@@ -7,9 +7,7 @@
 		ref = $bindable(null),
 		class: className,
 		...restProps
-	}: MenubarPrimitive.GroupProps & {
-		inset?: boolean;
-	} = $props();
+	}: MenubarPrimitive.GroupProps = $props();
 </script>
 
 <MenubarPrimitive.Group

@@ -7,7 +7,7 @@
 	let {
 		ref = $bindable(null),
 		class: className,
-		inset = undefined,
+		inset,
 		variant = 'standard',
 		...restProps
 	}: MenubarPrimitive.ItemProps & {

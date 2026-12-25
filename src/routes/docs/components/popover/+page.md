@@ -115,6 +115,8 @@ Use the `align` prop on `Popover.Content` to set the alignment with the trigger.
 
 ## Form
 
+The first field gets the focus when the popover opens.
+
 ```svelte run
 <script lang="ts">
 	import { Button } from '#lib/components/ui/button/index.js';

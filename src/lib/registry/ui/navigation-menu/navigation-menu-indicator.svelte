@@ -13,7 +13,7 @@
 	bind:ref
 	data-slot="navigation-menu-indicator"
 	class={cn(
-		'top-full z-1 flex h-2 items-end justify-center overflow-hidden transition-[width,translate,transform] spring data-[state=hidden]:animate-out data-[state=hidden]:fade-out data-[state=visible]:animate-in data-[state=visible]:fade-in',
+		'top-full z-1 flex h-2 items-end justify-center overflow-hidden transition-[width,translate,transform] spring data-[state=hidden]:animate-out data-[state=hidden]:fade-out data-[state=visible]:animate-in data-[state=visible]:fade-in motion-reduce:animate-none!',
 		className
 	)}
 	{...restProps}

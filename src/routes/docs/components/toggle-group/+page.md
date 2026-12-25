@@ -119,7 +119,7 @@ Use the `variant` prop to change the colors.
 
 ## Size
 
-There are five sizes. The default is `sm`.
+There are five sizes, from `xs` to `xl`. The default is `sm`.
 
 ```svelte run
 <script lang="ts">
