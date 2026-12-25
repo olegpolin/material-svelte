@@ -18,10 +18,7 @@
 	bind:this={ref}
 	data-slot="field-separator"
 	data-content={!!children}
-	class={cn(
-		'-my-2 flex h-5 items-center gap-2 type-body-md text-on-surface-variant group-data-[variant=outline]/field-group:-mb-2',
-		className
-	)}
+	class={cn('-my-2 flex h-5 items-center gap-2 type-body-md text-on-surface-variant', className)}
 	{...restProps}
 >
 	<Separator class="w-auto flex-1" />

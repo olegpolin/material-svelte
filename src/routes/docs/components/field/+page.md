@@ -145,7 +145,7 @@ A field has a label, a control, and optional supporting text:
 
 <Field.Field class="max-w-xs">
 	<Select.Root type="single" items={departments} bind:value>
-		<Select.Trigger label="Department">
+		<Select.Trigger label="Department" aria-describedby="department-help">
 			<Select.Value />
 		</Select.Trigger>
 		<Select.Content>
@@ -156,7 +156,7 @@ A field has a label, a control, and optional supporting text:
 			</Select.Group>
 		</Select.Content>
 	</Select.Root>
-	<Field.Description>Select your department.</Field.Description>
+	<Field.Description id="department-help">Select your department.</Field.Description>
 </Field.Field>
 ```
 
@@ -171,7 +171,7 @@ A field has a label, a control, and optional supporting text:
 </script>
 
 <Field.Field class="max-w-sm">
-	<Field.Title id="price-label">Price range</Field.Title>
+	<Field.Title>Price range</Field.Title>
 	<Field.Description>Set your budget (${value[0]} to ${value[1]}).</Field.Description>
 	<Slider
 		type="multiple"

@@ -33,6 +33,7 @@
 		ref = $bindable(null),
 		variant = 'floating',
 		color = 'standard',
+		orientation = 'horizontal',
 		class: className,
 		...restProps
 	}: Omit<ToolbarPrimitive.RootProps, 'color'> & {
@@ -43,6 +44,8 @@
 
 <ToolbarPrimitive.Root
 	bind:ref
+	{orientation}
+	aria-orientation={orientation}
 	data-slot="toolbar"
 	data-variant={variant}
 	data-color={color}

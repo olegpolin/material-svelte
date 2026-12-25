@@ -25,7 +25,7 @@
 	{...restProps}
 >
 	<span
-		class="flex min-w-6 items-center justify-center gap-2 group-data-active/tab:[anchor-name:--tab-label] group-data-[variant=primary]/tabs-list:has-[>svg:not([data-icon])]:flex-col group-data-[variant=primary]/tabs-list:has-[>svg:not([data-icon])]:gap-0.5"
+		class="flex min-w-7 items-center justify-center gap-2 group-data-active/tab:[anchor-name:--tab-label] group-data-[variant=primary]/tabs-list:has-[>svg:not([data-icon])]:flex-col group-data-[variant=primary]/tabs-list:has-[>svg:not([data-icon])]:gap-0.5"
 	>
 		{@render children?.()}
 	</span>

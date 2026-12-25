@@ -48,7 +48,7 @@
 		<span class="relative">
 			<Icon icon={isActive ? activeIcon : icon} />
 			{#if badge}
-				<Badge class={cn('absolute', badge === true ? '-top-0 left-4.5' : 'bottom-2.5 left-3')}>
+				<Badge class={cn('absolute', badge === true ? 'start-4.5 top-0' : 'start-3 bottom-2.5')}>
 					{badge === true ? '' : badge}
 				</Badge>
 			{/if}

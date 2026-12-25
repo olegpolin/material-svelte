@@ -21,7 +21,7 @@
 
 	const rippleKey = createAttachmentKey();
 
-	const mergedProps = $derived({
+	const mergedProps: Record<string, unknown> = $derived({
 		class: cn(
 			'flex h-10 min-w-0 cursor-pointer items-center gap-3 state-layer overflow-hidden rounded-full px-4 focus-ring whitespace-nowrap text-on-surface-variant outline-none group-data-[collapsible=icon]:hidden aria-disabled:pointer-events-none aria-disabled:text-on-surface/38 data-active:bg-secondary-container data-active:text-on-secondary-container data-[size=md]:type-label-lg data-[size=sm]:h-8 data-[size=sm]:type-label-md [&>span:last-child]:truncate [&>svg]:size-5 [&>svg]:shrink-0',
 			className
@@ -30,6 +30,7 @@
 		'data-sidebar': 'menu-sub-button',
 		'data-size': size,
 		'data-active': isActive,
+		'aria-current': isActive ? 'page' : undefined,
 		[rippleKey]: ripple,
 		...restProps
 	});

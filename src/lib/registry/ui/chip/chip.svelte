@@ -9,15 +9,15 @@
 			variant: {
 				assist:
 					'gap-2 rounded-sm px-[15px] text-on-surface not-disabled:*:data-[icon=inline-start]:text-primary',
-				filter: 'gap-1 rounded-md px-[15px] text-on-surface-variant active:rounded-sm',
+				filter: 'gap-1 rounded-md px-[15px] text-on-surface-variant not-disabled:active:rounded-sm',
 				input:
-					'gap-1 rounded-md px-[11px] text-on-surface-variant active:rounded-sm has-data-[slot=avatar]:rounded-lg has-data-[slot=avatar]:ps-[3px]',
+					'gap-1 rounded-md px-[11px] text-on-surface-variant not-disabled:active:rounded-sm has-data-[slot=avatar]:rounded-lg has-data-[slot=avatar]:ps-[3px]',
 				suggestion:
 					'gap-2 rounded-sm px-[15px] text-on-surface-variant not-disabled:*:data-[icon=inline-start]:text-primary'
 			},
 			elevated: {
 				true: 'border-transparent bg-surface-container-low shadow-xs hover:shadow-sm disabled:bg-on-surface/12',
-				false: 'border-outline-variant disabled:border-on-surface/12'
+				false: 'border-outline-variant disabled:border-on-surface/10'
 			},
 			// The round corners are half the height instead of `rounded-full`, so that they can morph.
 			selected: {

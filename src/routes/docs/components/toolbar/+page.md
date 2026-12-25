@@ -145,7 +145,7 @@ Use `orientation="vertical"` on larger screens.
 
 ## Collapse
 
-Wrap items in `Toolbar.Collapse` to hide them until they are needed.
+Wrap items in `Toolbar.Collapse` to hide them until they are needed. Set `tabindex={0}` on the button that shows them, so that the Tab key always reaches it.
 
 ```svelte run
 <script lang="ts">
@@ -168,6 +168,7 @@ Wrap items in `Toolbar.Collapse` to hide them until they are needed.
 	</Toolbar.Collapse>
 	<Toolbar.Button
 		variant="filled"
+		tabindex={0}
 		aria-label={open ? 'Done' : 'Edit'}
 		aria-expanded={open}
 		onclick={() => (open = !open)}

@@ -39,7 +39,7 @@
 		role="alert"
 		data-slot="field-error"
 		class={cn(
-			'type-body-sm text-error peer-[*]/text-field:-mt-1 peer-[*]/text-field:px-4',
+			'type-body-sm text-error peer-[*]/text-field:-mt-2 peer-[*]/text-field:px-4',
 			className
 		)}
 		{...restProps}

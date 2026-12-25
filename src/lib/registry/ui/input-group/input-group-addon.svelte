@@ -9,8 +9,10 @@
 					'order-first ps-4 has-[>button]:-me-2 has-[>button]:ps-2 has-[>[data-slot=input-group-text]:last-child]:-me-3.5',
 				'inline-end':
 					'order-last pe-4 group-has-[[data-slot=input-group-control][aria-invalid=true]]/input-group:[&>svg]:text-error has-[>button]:-ms-2 has-[>button]:pe-2 has-[>[data-slot=input-group-text]:first-child]:-ms-3.5',
-				'block-start': 'order-first w-full px-4 pt-4 has-[>button]:px-2 has-[>button]:pt-2',
-				'block-end': 'order-last w-full px-4 pb-4 has-[>button]:px-2 has-[>button]:pb-2'
+				'block-start':
+					'order-first w-full px-4 pt-4 has-[>button]:pt-2 has-[>button:first-child]:ps-2 has-[>button:last-child]:pe-2',
+				'block-end':
+					'order-last w-full px-4 pb-4 has-[>button]:pb-2 has-[>button:first-child]:ps-2 has-[>button:last-child]:pe-2'
 			}
 		},
 		defaultVariants: {

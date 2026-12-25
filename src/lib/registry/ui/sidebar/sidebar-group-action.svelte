@@ -19,7 +19,7 @@
 
 	const mergedProps = $derived({
 		class: cn(
-			'absolute end-6 top-4 flex size-8 cursor-pointer items-center justify-center state-layer rounded-full focus-ring text-on-surface-variant outline-none group-data-[collapsible=icon]:hidden [&>svg]:size-5 [&>svg]:shrink-0',
+			'absolute end-6 top-4 flex size-8 cursor-pointer items-center justify-center state-layer touch-target rounded-full focus-ring text-on-surface-variant outline-none group-data-[collapsible=icon]:hidden [&>svg]:size-5 [&>svg]:shrink-0',
 			className
 		),
 		'data-slot': 'sidebar-group-action',

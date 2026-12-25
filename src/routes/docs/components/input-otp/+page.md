@@ -155,14 +155,14 @@ Use the `pattern` prop to limit what can be entered.
 
 ## Invalid
 
-Set `aria-invalid` on the slots.
+Set `aria-invalid` on the root for screen readers, and on the slots for the color.
 
 ```svelte run
 <script lang="ts">
 	import * as InputOTP from '#lib/components/ui/input-otp/index.js';
 </script>
 
-<InputOTP.Root maxlength={6} value="000000" aria-label="Verification code">
+<InputOTP.Root maxlength={6} value="000000" aria-label="Verification code" aria-invalid>
 	{#snippet children({ cells })}
 		<InputOTP.Group>
 			{#each cells as cell (cell)}
@@ -233,7 +233,7 @@ Set `aria-invalid` on the slots.
 	</div>
 	<Field.Field>
 		<Field.Label for="otp-form">Verification code</Field.Label>
-		<InputOTP.Root maxlength={6} id="otp-form" required>
+		<InputOTP.Root maxlength={6} inputId="otp-form" required>
 			{#snippet children({ cells })}
 				<InputOTP.Group>
 					{#each cells as cell (cell)}

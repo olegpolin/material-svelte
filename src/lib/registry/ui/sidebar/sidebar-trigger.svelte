@@ -4,6 +4,7 @@
 	import type { ComponentProps } from 'svelte';
 	import { Button } from '#lib/components/ui/button/index.js';
 	import { Icon } from '#lib/components/ui/icon/index.js';
+	import { cn } from '#lib/utils.js';
 	import { useSidebar } from './context.svelte.js';
 
 	let {
@@ -32,9 +33,10 @@
 	}}
 	{...restProps}
 >
-	<Icon
-		icon={sidebar.open && !sidebar.isMobile ? menuOpenIcon : menuIcon}
-		class="rtl:-scale-x-100"
-	/>
+	<!-- CSS picks the icon, because the server does not know the size of the screen. -->
+	<Icon icon={menuIcon} class={cn('rtl:-scale-x-100', sidebar.open && 'md:hidden')} />
+	{#if sidebar.open}
+		<Icon icon={menuOpenIcon} class="max-md:hidden rtl:-scale-x-100" />
+	{/if}
 	<span class="sr-only">Toggle Sidebar</span>
 </Button>

@@ -275,7 +275,7 @@ Set `type="multiple"` to select more than one item.
 
 <Field.Field class="max-w-xs" data-invalid>
 	<Select.Root type="single" items={fruits} bind:value>
-		<Select.Trigger label="Fruit" aria-invalid>
+		<Select.Trigger label="Fruit" aria-invalid aria-describedby="fruit-error">
 			<Select.Value />
 		</Select.Trigger>
 		<Select.Content>
@@ -286,6 +286,6 @@ Set `type="multiple"` to select more than one item.
 			</Select.Group>
 		</Select.Content>
 	</Select.Root>
-	<Field.Error>Select a fruit.</Field.Error>
+	<Field.Error id="fruit-error">Select a fruit.</Field.Error>
 </Field.Field>
 ```

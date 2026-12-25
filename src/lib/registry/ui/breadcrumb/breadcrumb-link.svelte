@@ -21,7 +21,7 @@
 	const attrs = $derived({
 		'data-slot': 'breadcrumb-link',
 		class: cn(
-			'inline-flex cursor-pointer items-center gap-1 rounded-sm px-2 py-1.5 state-layer focus-ring outline-none [&_svg]:size-5',
+			'inline-flex cursor-pointer items-center gap-1 rounded-sm px-2 py-1.5 state-layer touch-target focus-ring outline-none [&_svg]:size-5',
 			className
 		),
 		href,

@@ -42,7 +42,7 @@
 >
 	<!-- The active indicator. It holds the label too, so that the whole item reacts to a press. -->
 	<span
-		class="state-layer isolate flex h-8 max-w-full min-w-0 items-center rounded-[28px] px-4 transition-[height] spring group-hover/item:[--state-opacity:8%] group-focus-visible/item:outline-3 group-focus-visible/item:outline-offset-2 group-focus-visible/item:outline-secondary group-focus-visible/item:[--state-opacity:10%] group-active/item:[--state-opacity:10%] group-disabled/item:[--state-opacity:0%] group-data-[expanded=true]/navigation-rail:h-14 after:absolute after:inset-0 after:-z-10 after:bg-secondary-container after:opacity-0 after:transition-[clip-path,opacity] after:spring after:[clip-path:inset(0_50%_round_28px)] group-data-active/item:after:opacity-100 group-data-active/item:after:[clip-path:inset(0_round_28px)]"
+		class="state-layer isolate flex h-8 max-w-full min-w-0 items-center rounded-[28px] px-4 transition-[height] spring group-hover/item:[--state-opacity:8%] group-focus-visible/item:outline-3 group-focus-visible/item:outline-offset-2 group-focus-visible/item:outline-secondary group-focus-visible/item:[--state-opacity:10%] group-active/item:[--state-opacity:10%] group-disabled/item:[--state-opacity:0%] group-data-[expanded=true]/navigation-rail:h-14 before:text-on-secondary-container after:absolute after:inset-0 after:-z-10 after:bg-secondary-container after:opacity-0 after:transition-[clip-path,opacity] after:spring after:[clip-path:inset(0_50%_round_28px)] group-data-active/item:after:opacity-100 group-data-active/item:after:[clip-path:inset(0_round_28px)]"
 		{@attach ripple}
 	>
 		<span class="relative">
@@ -51,7 +51,7 @@
 				<Badge
 					class={cn(
 						'absolute transition-opacity effects group-data-[expanded=true]/navigation-rail:opacity-0',
-						badge === true ? 'top-0 left-4.5' : 'bottom-2.5 left-3'
+						badge === true ? 'start-4.5 top-0' : 'start-3 bottom-2.5'
 					)}
 				>
 					{badge === true ? '' : badge}

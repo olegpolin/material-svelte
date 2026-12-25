@@ -210,7 +210,7 @@ get along, so we shut typescript up by casting `value` to `never`.
 									<span
 										data-slot="slider-value"
 										class={cn(
-											'pointer-events-none absolute flex h-11 min-w-12 scale-0 items-center justify-center rounded-full bg-inverse-surface px-4 type-label-lg text-inverse-on-surface tabular-nums opacity-0 transition-[scale,opacity] effects-fast group-data-keyboard/slider:group-focus-visible/thumb:scale-100 group-data-keyboard/slider:group-focus-visible/thumb:opacity-100 group-data-keyboard/slider:group-focus-visible/thumb:spring-fast group-data-active/thumb:scale-100 group-data-active/thumb:opacity-100 group-data-active/thumb:spring-fast',
+											'pointer-events-none absolute flex h-11 min-w-12 scale-0 items-center justify-center rounded-full bg-inverse-surface px-4 type-label-lg text-inverse-on-surface tabular-nums opacity-0 transition-[scale,opacity] effects-fast group-data-keyboard/slider:group-focus-visible/thumb:scale-100 group-data-keyboard/slider:group-focus-visible/thumb:opacity-100 group-data-keyboard/slider:group-focus-visible/thumb:spring-fast group-data-active/thumb:scale-100 group-data-active/thumb:opacity-100 group-data-active/thumb:spring-fast motion-reduce:transition-none',
 											vertical
 												? 'end-full top-1/2 me-3 origin-right -translate-y-1/2 rtl:origin-left'
 												: 'bottom-full left-1/2 mb-3 origin-bottom -translate-x-1/2'
