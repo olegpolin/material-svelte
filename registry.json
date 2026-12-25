@@ -1788,7 +1788,7 @@
 			"name": "label",
 			"type": "registry:ui",
 			"title": "Label",
-			"description": "Test.",
+			"description": "Renders an accessible label associated with controls.",
 			"registryDependencies": [],
 			"files": [
 				{
