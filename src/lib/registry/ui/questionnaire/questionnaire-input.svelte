@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { Questionnaire as QuestionnairePrimitive } from '@shadcn-svelte/primitives/questionnaire';
+	import { textFieldVariants } from '#lib/components/ui/input/index.js';
 	import { cn } from '#lib/utils.js';
 
 	let {
@@ -9,18 +10,13 @@
 	}: QuestionnairePrimitive.InputProps = $props();
 </script>
 
-<div
-	data-slot="questionnaire-input-wrapper"
-	class="group/questionnaire-input relative w-full min-w-0"
->
-	<QuestionnairePrimitive.Input
-		bind:ref
-		data-slot="questionnaire-input"
-		class={cn(
-			'h-8 min-h-11 w-full min-w-0 rounded-lg border border-input bg-transparent px-2.5 py-1 text-base transition-[color,box-shadow,background-color] outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 disabled:pointer-events-none disabled:cursor-not-allowed disabled:bg-input/50 disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 sm:min-h-0 md:text-sm dark:bg-input/30 dark:disabled:bg-input/80 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40',
-			'selection:bg-primary selection:text-primary-foreground placeholder:text-muted-foreground',
-			className
-		)}
-		{...restProps}
-	/>
-</div>
+<QuestionnairePrimitive.Input
+	bind:ref
+	data-slot="questionnaire-input"
+	class={cn(
+		textFieldVariants(),
+		'h-14 px-4 placeholder:text-on-surface-variant focus-visible:outline-3 focus-visible:-outline-offset-3 focus-visible:outline-secondary in-data-[slot=questionnaire-choices]:not-first:rounded-t-xs in-data-[slot=questionnaire-choices]:not-last:rounded-b-xs data-filled:bg-secondary-container data-filled:text-on-secondary-container [[data-slot=questionnaire-description]~&]:mt-4 [[data-slot=questionnaire-title]~&]:mt-4',
+		className
+	)}
+	{...restProps}
+/>

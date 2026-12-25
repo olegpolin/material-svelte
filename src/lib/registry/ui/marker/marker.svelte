@@ -2,13 +2,13 @@
 	import { tv, type VariantProps } from 'tailwind-variants';
 
 	export const markerVariants = tv({
-		base: "gap-2 text-sm text-muted-foreground [a]:hover:text-foreground [a]:underline-offset-3 [a]:underline [&_svg:not([class*='size-'])]:size-4 min-h-4 text-left group/marker relative flex w-full items-center",
+		base: "group/marker relative flex min-h-5 w-full items-center gap-2 text-start type-label-lg text-on-surface-variant [&_svg:not([class*='size-'])]:size-5 [button,a]:state-layer [button,a]:-mx-3 [button,a]:min-h-8 [button,a]:w-fit [button,a]:cursor-pointer [button,a]:rounded-full [button,a]:px-3 [button,a]:focus-ring [button,a]:outline-none",
 		variants: {
 			variant: {
 				default: '',
 				separator:
-					'before:h-px before:min-w-0 before:flex-1 before:bg-border after:h-px after:min-w-0 after:flex-1 after:bg-border before:mr-1 after:ml-1',
-				border: 'border-b border-border pb-2'
+					'before:me-2 before:h-px before:min-w-0 before:flex-1 before:bg-outline-variant after:ms-2 after:h-px after:min-w-0 after:flex-1 after:bg-outline-variant',
+				border: 'border-b pb-3'
 			}
 		},
 		defaultVariants: {
@@ -20,9 +20,11 @@
 </script>
 
 <script lang="ts">
-	import { cn, type WithElementRef } from '#lib/utils.js';
 	import type { Snippet } from 'svelte';
+	import { createAttachmentKey } from 'svelte/attachments';
 	import type { HTMLAttributes } from 'svelte/elements';
+	import { ripple } from '#lib/registry/lib/ripple.js';
+	import { cn, type WithElementRef } from '#lib/utils.js';
 
 	let {
 		ref = $bindable(null),
@@ -35,10 +37,13 @@
 		child?: Snippet<[{ props: Record<string, unknown> }]>;
 	} = $props();
 
+	const rippleKey = createAttachmentKey();
+
 	const mergedProps = $derived({
 		class: cn(markerVariants({ variant }), className),
 		'data-slot': 'marker',
 		'data-variant': variant,
+		...(child && { [rippleKey]: ripple }),
 		...restProps
 	});
 </script>

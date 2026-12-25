@@ -5,13 +5,14 @@
 		type ButtonSize,
 		type ButtonVariant
 	} from '#lib/components/ui/button/index.js';
+	import { ripple } from '#lib/registry/lib/ripple.js';
 	import { cn } from '#lib/utils.js';
 
 	let {
 		ref = $bindable(null),
 		class: className,
 		size = 'sm',
-		variant = 'outlined',
+		variant = 'text',
 		...restProps
 	}: QuestionnairePrimitive.SkipProps & {
 		size?: ButtonSize;
@@ -26,8 +27,9 @@
 	data-variant={variant}
 	class={cn(
 		buttonVariants({ size, variant }),
-		'col-start-2 row-start-1 min-h-11 justify-self-end sm:min-h-0',
+		'col-start-2 row-start-1 justify-self-end',
 		className
 	)}
+	{@attach ripple}
 	{...restProps}
 />

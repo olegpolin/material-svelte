@@ -12,9 +12,6 @@
 <QuestionnairePrimitive.Progress
 	bind:ref
 	data-slot="questionnaire-progress"
-	class={cn(
-		'min-h-[1lh] w-fit min-w-[14ch] text-xs font-medium text-muted-foreground tabular-nums',
-		className
-	)}
+	class={cn('w-fit min-w-[14ch] type-label-lg text-on-surface-variant tabular-nums', className)}
 	{...restProps}
 />

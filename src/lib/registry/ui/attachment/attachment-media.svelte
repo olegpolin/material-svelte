@@ -2,12 +2,12 @@
 	import { tv, type VariantProps } from 'tailwind-variants';
 
 	export const attachmentMediaVariants = tv({
-		base: "bg-muted text-foreground w-10 rounded-lg group-data-[size=sm]/attachment:w-8 group-data-[size=xs]/attachment:w-7 group-data-[size=xs]/attachment:rounded-md [&_svg:not([class*='size-'])]:size-4 group-data-[size=xs]/attachment:[&_svg:not([class*='size-'])]:size-3.5 group-data-[orientation=vertical]/attachment:w-full group-data-[orientation=vertical]/attachment:[&_svg:not([class*='size-'])]:size-6 group-data-[orientation=vertical]/attachment:*:data-[slot=spinner]:size-6! relative flex aspect-square shrink-0 items-center justify-center overflow-hidden group-data-[state=error]/attachment:bg-destructive/10 group-data-[state=error]/attachment:text-destructive [&_svg]:pointer-events-none",
+		base: "relative flex aspect-square w-10 shrink-0 items-center justify-center overflow-hidden rounded-md bg-secondary-container text-on-secondary-container group-data-[orientation=vertical]/attachment:w-full group-data-[size=sm]/attachment:w-8 group-data-[size=sm]/attachment:rounded-sm group-data-[size=xs]/attachment:w-6 group-data-[size=xs]/attachment:rounded-xs group-data-[state=error]/attachment:bg-error group-data-[state=error]/attachment:text-on-error [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-6 group-data-[size=sm]/attachment:[&_svg:not([class*='size-'])]:size-5 group-data-[size=xs]/attachment:[&_svg:not([class*='size-'])]:size-4",
 		variants: {
 			variant: {
 				icon: '',
 				image:
-					'opacity-60 group-data-[state=idle]/attachment:opacity-100 group-data-[state=done]/attachment:opacity-100 *:[img]:aspect-square *:[img]:w-full *:[img]:object-cover'
+					'transition-opacity effects *:[img]:size-full *:[img]:object-cover group-data-[state=error]/attachment:opacity-60 group-data-[state=processing]/attachment:opacity-60 group-data-[state=uploading]/attachment:opacity-60'
 			}
 		},
 		defaultVariants: {
@@ -19,8 +19,8 @@
 </script>
 
 <script lang="ts">
-	import { cn, type WithElementRef } from '#lib/utils.js';
 	import type { HTMLAttributes } from 'svelte/elements';
+	import { cn, type WithElementRef } from '#lib/utils.js';
 
 	let {
 		ref = $bindable(null),

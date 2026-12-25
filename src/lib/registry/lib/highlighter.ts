@@ -1,5 +1,7 @@
 import {
+	createCssVariablesTheme,
 	createHighlighterCore,
+	getTokenStyleObject,
 	type GrammarState,
 	type HighlighterCore,
 	type ThemedToken
@@ -36,11 +38,54 @@ const aliases: Record<string, keyof typeof languages> = {
 	zsh: 'bash'
 };
 
+// Other hues with the lightness of the primary color, so they fit light and
+// dark themes.
+const green = 'oklch(from var(--color-primary) l 0.11 150)';
+const yellow = 'oklch(from var(--color-primary) l 0.11 85)';
+const blue = 'oklch(from var(--color-primary) l 0.11 250)';
+const cyan = 'oklch(from var(--color-primary) l 0.09 200)';
+
+// The code colors. They use the color roles, so they follow your theme.
+const theme = createCssVariablesTheme({
+	name: 'material',
+	variableDefaults: {
+		foreground: 'currentColor',
+		'token-keyword': 'var(--color-primary)',
+		'token-string': green,
+		'token-string-expression': green,
+		'token-constant': 'var(--color-tertiary)',
+		'token-function': blue,
+		'token-parameter': 'currentColor',
+		'token-comment': 'var(--color-on-surface-variant)',
+		'token-punctuation': 'var(--color-on-surface-variant)',
+		'token-link': 'var(--color-primary)',
+		'token-inserted': green,
+		'token-deleted': 'var(--color-error)',
+		'token-changed': yellow,
+		'ansi-black': 'var(--color-on-surface-variant)',
+		'ansi-red': 'var(--color-error)',
+		'ansi-green': green,
+		'ansi-yellow': yellow,
+		'ansi-blue': blue,
+		'ansi-magenta': 'var(--color-tertiary)',
+		'ansi-cyan': cyan,
+		'ansi-white': 'var(--color-on-surface)',
+		'ansi-bright-black': 'var(--color-on-surface-variant)',
+		'ansi-bright-red': 'var(--color-error)',
+		'ansi-bright-green': green,
+		'ansi-bright-yellow': yellow,
+		'ansi-bright-blue': blue,
+		'ansi-bright-magenta': 'var(--color-tertiary)',
+		'ansi-bright-cyan': cyan,
+		'ansi-bright-white': 'var(--color-on-surface)'
+	}
+});
+
 let highlighter: Promise<HighlighterCore> | undefined;
 
 function getHighlighter() {
 	highlighter ??= createHighlighterCore({
-		themes: [import('shiki/themes/github-light.mjs'), import('shiki/themes/github-dark.mjs')],
+		themes: [theme],
 		langs: [],
 		engine: createJavaScriptRegexEngine({ forgiving: true })
 	});
@@ -62,11 +107,10 @@ function getLanguage(language: string) {
 	return aliases[name] ?? null;
 }
 
-// One highlighted token. Render it as a `<span>` with this style and class.
+// One highlighted token. Render it as a `<span>` with this style.
 export type HighlightedToken = {
 	content: string;
 	style?: string;
-	class?: string;
 };
 
 // A line of plain text, or the highlighted tokens of a line.
@@ -75,10 +119,9 @@ export type HighlightedLine = string | HighlightedToken[];
 function toHighlightedLine(tokens: ThemedToken[]): HighlightedToken[] {
 	return tokens.map((token) => ({
 		content: token.content,
-		style: Object.entries(token.htmlStyle ?? {})
+		style: Object.entries(getTokenStyleObject(token))
 			.map(([property, value]) => `${property}:${value}`)
-			.join(';'),
-		class: 'text-(--shiki-light) dark:text-(--shiki-dark)'
+			.join(';')
 	}));
 }
 
@@ -106,8 +149,7 @@ export async function loadHighlighter(language: string) {
 			const tokenize = (text: string) =>
 				shiki.codeToTokens(text, {
 					lang,
-					themes: { light: 'github-light', dark: 'github-dark' },
-					defaultColor: false,
+					theme: 'material',
 					grammarState: state
 				}).tokens;
 

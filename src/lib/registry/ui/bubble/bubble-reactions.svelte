@@ -2,15 +2,15 @@
 	import { tv, type VariantProps } from 'tailwind-variants';
 
 	export const bubbleReactionsVariants = tv({
-		base: 'rounded-full ring-3 ring-card bg-muted shrink-0 gap-1 px-1.5 py-0.5 has-[button]:p-0 text-sm absolute z-10 flex w-fit items-center justify-center',
+		base: 'absolute z-10 flex min-h-6 w-fit shrink-0 items-center justify-center gap-1 rounded-full bg-surface-container-highest px-2 type-label-lg text-on-surface-variant ring-2 ring-surface has-[button]:p-0',
 		variants: {
 			side: {
-				top: 'top-0 -translate-y-3/4',
-				bottom: 'bottom-0 translate-y-3/4'
+				top: 'top-0 -translate-y-2/3',
+				bottom: 'bottom-0 translate-y-2/3'
 			},
 			align: {
-				start: 'left-3',
-				end: 'right-3'
+				start: 'start-3',
+				end: 'end-3'
 			}
 		},
 		defaultVariants: {
@@ -24,8 +24,8 @@
 </script>
 
 <script lang="ts">
-	import { cn, type WithElementRef } from '#lib/utils.js';
 	import type { HTMLAttributes } from 'svelte/elements';
+	import { cn, type WithElementRef } from '#lib/utils.js';
 
 	let {
 		ref = $bindable(null),

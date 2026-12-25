@@ -1,6 +1,6 @@
 <script lang="ts">
-	import { cn, type WithElementRef } from '#lib/utils.js';
 	import type { HTMLAttributes } from 'svelte/elements';
+	import { cn, type WithElementRef } from '#lib/utils.js';
 
 	let {
 		ref = $bindable(null),
@@ -13,7 +13,10 @@
 <span
 	bind:this={ref}
 	data-slot="questionnaire-choice-description"
-	class={cn('text-muted-foreground', className)}
+	class={cn(
+		'type-body-md text-on-surface-variant group-data-checked/questionnaire-choice:text-inherit',
+		className
+	)}
 	{...restProps}
 >
 	{@render children?.()}

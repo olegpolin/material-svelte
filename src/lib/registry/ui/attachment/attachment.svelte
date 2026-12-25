@@ -2,18 +2,21 @@
 	import { tv, type VariantProps } from 'tailwind-variants';
 
 	export const attachmentVariants = tv({
-		base: 'rounded-xl w-fit focus-within:ring-1 focus-within:ring-ring/50 group/attachment relative flex max-w-full min-w-0 shrink-0 flex-wrap border bg-card text-card-foreground transition-colors has-[>a,>button]:hover:bg-muted/50 data-[state=error]:border-destructive/30 data-[state=idle]:border-dashed',
+		base: 'group/attachment relative flex w-fit max-w-full min-w-0 shrink-0 bg-surface-container-high text-on-surface transition-colors effects data-[state=error]:bg-error-container data-[state=error]:text-on-error-container data-[state=idle]:border data-[state=idle]:border-dashed data-[state=idle]:border-outline data-[state=idle]:bg-transparent',
 		variants: {
 			size: {
-				default:
-					'gap-2 has-data-[slot=attachment-content]:px-2.5 has-data-[slot=attachment-content]:py-2 has-data-[slot=attachment-media]:p-2 text-sm',
-				sm: 'gap-2.5 has-data-[slot=attachment-content]:px-2 has-data-[slot=attachment-content]:py-1.5 has-data-[slot=attachment-media]:p-1.5 text-xs',
-				xs: 'gap-1.5 has-data-[slot=attachment-content]:px-1.5 has-data-[slot=attachment-content]:py-1 has-data-[slot=attachment-media]:p-1 text-xs rounded-lg'
+				md: 'gap-3 rounded-xl p-2 data-[state=idle]:p-1.75',
+				sm: 'gap-2 rounded-lg p-1.5 data-[state=idle]:p-1.25',
+				xs: 'gap-2 rounded-sm p-1 data-[state=idle]:p-0.75'
 			},
 			orientation: {
 				horizontal: 'min-w-40 items-center',
-				vertical: 'w-24 has-data-[slot=attachment-content]:w-30 flex-col'
+				vertical: 'w-24 flex-col gap-2 has-data-[slot=attachment-content]:w-32'
 			}
+		},
+		defaultVariants: {
+			size: 'md',
+			orientation: 'horizontal'
 		}
 	});
 
@@ -23,14 +26,14 @@
 </script>
 
 <script lang="ts">
-	import { cn, type WithElementRef } from '#lib/utils.js';
 	import type { HTMLAttributes } from 'svelte/elements';
+	import { cn, type WithElementRef } from '#lib/utils.js';
 
 	let {
 		ref = $bindable(null),
 		class: className,
 		state = 'done',
-		size = 'default',
+		size = 'md',
 		orientation = 'horizontal',
 		children,
 		...restProps

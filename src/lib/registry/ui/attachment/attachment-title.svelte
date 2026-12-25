@@ -1,6 +1,6 @@
 <script lang="ts">
-	import { cn, type WithElementRef } from '#lib/utils.js';
 	import type { HTMLAttributes } from 'svelte/elements';
+	import { cn, type WithElementRef } from '#lib/utils.js';
 
 	let {
 		ref = $bindable(null),
@@ -14,7 +14,7 @@
 	bind:this={ref}
 	data-slot="attachment-title"
 	class={cn(
-		'block max-w-full min-w-0 truncate font-medium group-data-[state=processing]/attachment:shimmer group-data-[state=uploading]/attachment:shimmer',
+		'block max-w-full min-w-0 truncate type-title-sm group-data-[size=xs]/attachment:type-label-md group-data-[state=processing]/attachment:shimmer group-data-[state=uploading]/attachment:shimmer',
 		className
 	)}
 	{...restProps}

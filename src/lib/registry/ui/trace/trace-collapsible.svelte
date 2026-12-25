@@ -1,7 +1,7 @@
 <script lang="ts">
+	import type { Collapsible as CollapsiblePrimitive } from 'bits-ui';
 	import * as Collapsible from '#lib/components/ui/collapsible/index.js';
 	import { cn } from '#lib/utils.js';
-	import type { Collapsible as CollapsiblePrimitive } from 'bits-ui';
 
 	let {
 		ref = $bindable(null),

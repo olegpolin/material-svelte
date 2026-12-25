@@ -1,7 +1,9 @@
 <script lang="ts">
-	import { cn, type WithElementRef } from '#lib/utils.js';
 	import type { Snippet } from 'svelte';
+	import { createAttachmentKey } from 'svelte/attachments';
 	import type { HTMLButtonAttributes } from 'svelte/elements';
+	import { ripple } from '#lib/registry/lib/ripple.js';
+	import { cn, type WithElementRef } from '#lib/utils.js';
 
 	let {
 		ref = $bindable(null),
@@ -13,9 +15,15 @@
 		child?: Snippet<[{ props: Record<string, unknown> }]>;
 	} = $props();
 
+	const rippleKey = createAttachmentKey();
+
 	const mergedProps = $derived({
-		class: cn('absolute inset-0 z-10 outline-none', className),
+		class: cn(
+			'state-layer absolute! inset-0 z-10 cursor-pointer rounded-[inherit] focus-ring outline-none',
+			className
+		),
 		'data-slot': 'attachment-trigger',
+		[rippleKey]: ripple,
 		...restProps
 	});
 </script>

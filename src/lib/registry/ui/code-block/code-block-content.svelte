@@ -1,7 +1,7 @@
 <script lang="ts">
+	import type { HTMLAttributes } from 'svelte/elements';
 	import { cn, type WithElementRef } from '#lib/utils.js';
 	import CodeBlockLine from './code-block-line.svelte';
-	import type { HTMLAttributes } from 'svelte/elements';
 
 	let {
 		ref = $bindable(null),
@@ -30,7 +30,7 @@
 {#snippet content()}
 	<code
 		data-slot="code-block-code"
-		class=" grid min-h-lh min-w-max content-start in-data-numbered:grid-cols-[auto_1fr] in-data-wrap:min-w-0"
+		class="grid min-h-lh min-w-max content-start in-data-numbered:grid-cols-[auto_1fr] in-data-wrap:min-w-0"
 	>
 		{#if lines}
 			{#each lines as line, index (index)}
@@ -55,7 +55,7 @@
 	tabindex={0}
 	style="counter-reset: line {startLine - 1};{style ?? ''}"
 	class={cn(
-		'min-h-0 min-w-0 scroll-fade-x scrollbar-thin overflow-auto px-3 py-3 text-start font-mono leading-relaxed outline-none group-has-data-[slot=code-block-footer]/code-block:pb-2 group-has-data-[slot=code-block-header]/code-block:pt-2 group-data-[size=sm]/code-block:px-2.5 group-data-[size=sm]/code-block:py-2.5 group-data-[size=sm]/code-block:group-has-data-[slot=code-block-header]/code-block:pt-1.5 data-wrap:scroll-fade-y data-wrap:wrap-break-word data-wrap:whitespace-pre-wrap',
+		'min-h-0 min-w-0 scroll-fade-x scrollbar-thin scrollbar-thumb-outline-variant scrollbar-track-transparent overflow-auto px-4 py-3 text-start font-mono type-body-md leading-6 tracking-normal outline-none group-data-[size=sm]/code-block:px-3 group-data-[size=sm]/code-block:py-2 group-data-[size=sm]/code-block:type-body-sm group-data-[size=sm]/code-block:leading-5 group-data-[size=sm]/code-block:tracking-normal data-wrap:scroll-fade-y data-wrap:wrap-break-word data-wrap:whitespace-pre-wrap',
 		className
 	)}
 	{...restProps}>{@render content()}</pre>

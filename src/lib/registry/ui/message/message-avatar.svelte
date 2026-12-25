@@ -1,6 +1,6 @@
 <script lang="ts">
-	import { cn, type WithElementRef } from '#lib/utils.js';
 	import type { HTMLAttributes } from 'svelte/elements';
+	import { cn, type WithElementRef } from '#lib/utils.js';
 
 	let {
 		ref = $bindable(null),
@@ -14,7 +14,8 @@
 	bind:this={ref}
 	data-slot="message-avatar"
 	class={cn(
-		'flex w-fit min-w-8 shrink-0 items-center justify-center self-end overflow-hidden rounded-full bg-muted group-has-data-[slot=message-footer]/message:-translate-y-8',
+		// A footer is below the bubble, so the avatar moves up by its height.
+		'flex w-fit min-w-10 shrink-0 items-center justify-center self-end rounded-full group-has-data-[slot=message-footer]/message:-translate-y-5 group-has-[[data-slot=message-footer]_button]/message:-translate-y-11',
 		className
 	)}
 	{...restProps}

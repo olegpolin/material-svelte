@@ -1,6 +1,6 @@
 <script lang="ts">
-	import { cn, type WithElementRef } from '#lib/utils.js';
 	import type { HTMLAttributes } from 'svelte/elements';
+	import { cn, type WithElementRef } from '#lib/utils.js';
 
 	let {
 		ref = $bindable(null),
@@ -14,7 +14,7 @@
 	bind:this={ref}
 	data-slot="trace"
 	class={cn(
-		'flex w-full min-w-0 flex-col gap-2 *:has-[>[data-slot=trace-line]]:flex *:has-[>[data-slot=trace-line]]:w-fit *:has-[>[data-slot=trace-line]]:max-w-full *:has-[>[data-slot=trace-line]]:min-w-0 *:has-[>[data-slot=trace-line]]:rounded-md *:has-[>[data-slot=trace-line]]:text-left *:has-[>[data-slot=trace-line]]:outline-none *:has-[>[data-slot=trace-line]]:focus-visible:ring-3 *:has-[>[data-slot=trace-line]]:focus-visible:ring-ring/50',
+		'flex w-full min-w-0 flex-col [&>:is(a,button)]:state-layer [&>:is(a,button)]:-mx-3 [&>:is(a,button)]:w-fit [&>:is(a,button)]:max-w-[calc(100%+1.5rem)] [&>:is(a,button)]:min-w-0 [&>:is(a,button)]:cursor-pointer [&>:is(a,button)]:rounded-lg [&>:is(a,button)]:px-3 [&>:is(a,button)]:text-start [&>:is(a,button)]:focus-ring [&>:is(a,button)]:outline-none',
 		className
 	)}
 	{...restProps}

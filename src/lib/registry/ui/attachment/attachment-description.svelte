@@ -1,6 +1,6 @@
 <script lang="ts">
-	import { cn, type WithElementRef } from '#lib/utils.js';
 	import type { HTMLAttributes } from 'svelte/elements';
+	import { cn, type WithElementRef } from '#lib/utils.js';
 
 	let {
 		ref = $bindable(null),
@@ -14,8 +14,7 @@
 	bind:this={ref}
 	data-slot="attachment-description"
 	class={cn(
-		'mt-0.5 block min-w-0 truncate text-xs text-muted-foreground group-data-[state=error]/attachment:text-destructive/80',
-		'max-w-full',
+		'block max-w-full min-w-0 truncate type-body-sm text-on-surface-variant group-data-[state=error]/attachment:text-inherit',
 		className
 	)}
 	{...restProps}

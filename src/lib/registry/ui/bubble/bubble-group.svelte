@@ -1,6 +1,6 @@
 <script lang="ts">
-	import { cn, type WithElementRef } from '#lib/utils.js';
 	import type { HTMLAttributes } from 'svelte/elements';
+	import { cn, type WithElementRef } from '#lib/utils.js';
 
 	let {
 		ref = $bindable(null),
@@ -13,7 +13,10 @@
 <div
 	bind:this={ref}
 	data-slot="bubble-group"
-	class={cn('flex min-w-0 flex-col gap-2', className)}
+	class={cn(
+		'flex min-w-0 flex-col gap-0.5 *:not-first:[--bubble-top:4px] *:not-last:[--bubble-bottom:4px]',
+		className
+	)}
 	{...restProps}
 >
 	{@render children?.()}

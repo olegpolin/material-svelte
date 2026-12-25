@@ -1,9 +1,9 @@
 <script lang="ts">
-	import { onDestroy } from 'svelte';
-	import { Icon } from '#lib/components/ui/icon/index.js';
 	import checkIcon from '@material-symbols/svg-600/rounded/check.svg?raw';
 	import contentCopyIcon from '@material-symbols/svg-600/rounded/content_copy.svg?raw';
+	import { onDestroy } from 'svelte';
 	import { Button, type ButtonProps } from '#lib/components/ui/button/index.js';
+	import { Icon } from '#lib/components/ui/icon/index.js';
 	import { cn } from '#lib/utils.js';
 
 	let {

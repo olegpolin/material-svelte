@@ -12,6 +12,6 @@
 <QuestionnairePrimitive.Description
 	bind:ref
 	data-slot="questionnaire-description"
-	class={cn('text-sm text-pretty text-muted-foreground text-muted-foreground', className)}
+	class={cn('mt-1 type-body-md text-pretty text-on-surface-variant', className)}
 	{...restProps}
 />

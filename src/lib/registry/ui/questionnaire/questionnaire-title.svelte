@@ -12,9 +12,6 @@
 <QuestionnairePrimitive.Title
 	bind:ref
 	data-slot="questionnaire-title"
-	class={cn(
-		'text-base leading-snug font-medium text-pretty [&:not(:has(~[data-slot=questionnaire-description]))]:mb-4',
-		className
-	)}
+	class={cn('type-title-lg text-pretty text-on-surface', className)}
 	{...restProps}
 />

@@ -3,8 +3,8 @@
 </script>
 
 <script lang="ts">
-	import { cn, type WithElementRef } from '#lib/utils.js';
 	import type { HTMLAttributes } from 'svelte/elements';
+	import { cn, type WithElementRef } from '#lib/utils.js';
 
 	let {
 		ref = $bindable(null),
@@ -22,7 +22,7 @@
 	data-slot="trace-line"
 	data-status={status}
 	class={cn(
-		'flex w-fit max-w-full min-w-0 items-center gap-2 text-sm text-muted-foreground transition-colors in-[a,button]:cursor-pointer in-[a:hover,button:hover]:text-foreground data-[status=error]:text-destructive data-[status=error]:in-[a:hover,button:hover]:text-destructive data-[status=pending]:opacity-60 data-[status=running]:*:data-[slot=trace-title]:shimmer',
+		'flex min-h-8 w-fit max-w-full min-w-0 items-center gap-2 type-label-lg text-on-surface-variant data-[status=error]:text-error data-[status=pending]:opacity-60 data-[status=running]:*:data-[slot=trace-title]:shimmer',
 		className
 	)}
 	{...restProps}

@@ -1,6 +1,6 @@
 <script lang="ts">
-	import { cn, type WithElementRef } from '#lib/utils.js';
 	import type { HTMLAttributes } from 'svelte/elements';
+	import { cn, type WithElementRef } from '#lib/utils.js';
 
 	let {
 		ref = $bindable(null),
@@ -14,7 +14,7 @@
 	bind:this={ref}
 	data-slot="code-block-title"
 	class={cn(
-		"min-w-0 truncate font-sans text-sm font-medium text-foreground group-data-[size=sm]/code-block:text-xs group-data-[variant=destructive]/code-block:text-destructive [&_svg]:pointer-events-none [&_svg]:inline-block [&_svg]:align-middle [&_svg:not([class*='size-'])]:size-3.5 *:[svg]:me-1.5",
+		"min-w-0 truncate type-title-sm text-on-surface group-data-[size=sm]/code-block:type-label-md group-data-[variant=error]/code-block:text-inherit [&_svg]:pointer-events-none [&_svg]:inline-block [&_svg]:align-[-0.25em] [&_svg:not([class*='size-'])]:size-5 *:[svg]:me-2",
 		className
 	)}
 	{...restProps}

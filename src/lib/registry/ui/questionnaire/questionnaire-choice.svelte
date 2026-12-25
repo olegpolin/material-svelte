@@ -1,7 +1,6 @@
 <script lang="ts">
 	import { Questionnaire as QuestionnairePrimitive } from '@shadcn-svelte/primitives/questionnaire';
-	import { Icon } from '#lib/components/ui/icon/index.js';
-	import checkIcon from '@material-symbols/svg-600/rounded/check.svg?raw';
+	import { ripple } from '#lib/registry/lib/ripple.js';
 	import { cn } from '#lib/utils.js';
 
 	let {
@@ -12,14 +11,15 @@
 	}: QuestionnairePrimitive.ChoiceProps = $props();
 </script>
 
+<!-- Shaped like a segmented list item. `--corner` is the shape of a state and wins over the resting shape. -->
 <QuestionnairePrimitive.Choice
 	bind:ref
 	data-slot="questionnaire-choice"
 	class={cn(
-		'group/questionnaire-choice relative flex min-h-11 cursor-pointer items-start gap-2.5 rounded-lg border border-input bg-transparent px-3 py-2.5 text-start text-sm transition-colors outline-none select-none hover:bg-muted/50 has-[>input:focus-visible]:border-ring has-[>input:focus-visible]:ring-3 has-[>input:focus-visible]:ring-ring/50 data-invalid:border-destructive dark:bg-input/20 data-checked:border-primary/40 data-checked:bg-muted dark:data-checked:bg-muted',
-		'data-disabled:pointer-events-none data-disabled:cursor-not-allowed data-disabled:opacity-50',
+		'group/questionnaire-choice state-layer flex min-h-14 cursor-pointer items-center gap-4 rounded-t-[var(--corner,var(--top,16px))] rounded-b-[var(--corner,var(--bottom,16px))] bg-surface-container px-4 py-3 text-start text-on-surface transition-[border-radius,background-color,color] spring-fast select-none not-first:[--top:4px] not-last:[--bottom:4px] hover:[--corner:12px] active:[--corner:16px] has-[input:focus-visible]:z-10 has-[input:focus-visible]:outline-3 has-[input:focus-visible]:outline-offset-2 has-[input:focus-visible]:outline-secondary data-checked:bg-secondary-container data-checked:text-on-secondary-container data-checked:[--corner:16px] data-disabled:pointer-events-none data-disabled:text-on-surface/38',
 		className
 	)}
+	{@attach ripple}
 	{...restProps}
 >
 	<QuestionnairePrimitive.ChoiceInput
@@ -29,26 +29,32 @@
 	<span
 		aria-hidden="true"
 		data-slot="questionnaire-choice-indicator"
-		class="pointer-events-none relative flex size-4 shrink-0 translate-y-[--spacing(0.45)] items-center justify-center rounded-[4px] border border-input group-has-data-[slot=questionnaire-choice-description]/questionnaire-choice:translate-y-0.5 group-data-[type=radio]/questionnaire-choice:rounded-full group-data-checked/questionnaire-choice:border-primary group-data-checked/questionnaire-choice:bg-primary group-data-checked/questionnaire-choice:text-primary-foreground dark:bg-input/30 dark:group-data-checked/questionnaire-choice:bg-primary"
+		class="pointer-events-none relative m-px size-4.5 shrink-0 rounded-[2px] border-2 border-on-surface-variant transition-colors effects group-data-invalid/questionnaire-choice:border-error group-data-[type=radio]/questionnaire-choice:m-0 group-data-[type=radio]/questionnaire-choice:size-5 group-data-[type=radio]/questionnaire-choice:rounded-full group-data-checked/questionnaire-choice:border-primary group-data-[type=checkbox]/questionnaire-choice:group-data-checked/questionnaire-choice:bg-primary group-data-disabled/questionnaire-choice:border-on-surface/38"
 	>
 		<span
-			data-slot="questionnaire-choice-indicator-dot"
-			class="hidden size-2 rounded-full bg-primary-foreground group-data-[type=checkbox]/questionnaire-choice:hidden group-data-checked/questionnaire-choice:block"
+			class="absolute inset-0.75 scale-0 rounded-full bg-primary transition-[scale] spring-fast group-data-[type=checkbox]/questionnaire-choice:hidden group-data-checked/questionnaire-choice:scale-100"
 		></span>
-		<Icon
-			icon={checkIcon}
-			data-slot="questionnaire-choice-indicator-check"
-			class="hidden size-3.5 group-data-[type=radio]/questionnaire-choice:hidden group-data-checked/questionnaire-choice:block"
-		/>
+		<svg
+			viewBox="0 0 18 18"
+			fill="none"
+			class="invisible absolute -inset-0.5 stroke-on-primary stroke-2 transition-[stroke-dashoffset] spring [stroke-dashoffset:1.2] group-data-[type=radio]/questionnaire-choice:hidden group-data-checked/questionnaire-choice:visible group-data-checked/questionnaire-choice:[stroke-dashoffset:0]"
+		>
+			<path
+				d="M4.5 9L7.2 11.7L13.5 5.4"
+				pathLength="1"
+				stroke-linecap="square"
+				stroke-dasharray="1 2"
+			/>
+		</svg>
 	</span>
 	<QuestionnairePrimitive.ChoiceLabel
 		data-slot="questionnaire-choice-label"
-		class="flex min-w-0 flex-1 flex-col gap-0.5 leading-snug"
+		class="flex min-w-0 flex-1 flex-col type-body-lg"
 	>
 		{@render children?.()}
 	</QuestionnairePrimitive.ChoiceLabel>
 	<QuestionnairePrimitive.ChoiceShortcut
 		data-slot="questionnaire-choice-shortcut"
-		class="pointer-events-none ms-auto hidden size-5 shrink-0 translate-y-[--spacing(0.45)] items-center justify-center rounded-md border border-input bg-background font-mono text-[0.625rem] leading-none font-medium text-muted-foreground group-has-data-[slot=questionnaire-choice-description]/questionnaire-choice:translate-y-0.5 group-data-[shortcut]/questionnaire-choice:inline-flex"
+		class="pointer-events-none hidden h-6 min-w-6 shrink-0 items-center justify-center rounded-sm bg-current/8 px-1 type-label-md uppercase group-data-[shortcut]/questionnaire-choice:inline-flex"
 	/>
 </QuestionnairePrimitive.Choice>

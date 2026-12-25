@@ -12,6 +12,6 @@
 <QuestionnairePrimitive.Error
 	bind:ref
 	data-slot="questionnaire-error"
-	class={cn('mt-2 text-sm text-destructive', className)}
+	class={cn('mt-2 px-4 type-body-sm text-error', className)}
 	{...restProps}
 />

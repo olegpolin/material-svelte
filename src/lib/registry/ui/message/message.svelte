@@ -1,6 +1,6 @@
 <script lang="ts">
-	import { cn, type WithElementRef } from '#lib/utils.js';
 	import type { HTMLAttributes } from 'svelte/elements';
+	import { cn, type WithElementRef } from '#lib/utils.js';
 
 	let {
 		ref = $bindable(null),
@@ -18,7 +18,7 @@
 	data-slot="message"
 	data-align={align}
 	class={cn(
-		'group/message relative flex w-full min-w-0 gap-2 text-sm data-[align=end]:flex-row-reverse',
+		'group/message relative flex w-full min-w-0 gap-2 type-body-lg text-on-surface data-[align=end]:flex-row-reverse',
 		className
 	)}
 	{...restProps}
