@@ -4,13 +4,13 @@
   // For an input, select or button, or for an element around one. Read-only and file inputs have no
   // caret, so they show a focus ring instead.
   export const textFieldVariants = tv({
-    base: 'peer/text-field w-full min-w-0 rounded-lg bg-(--field) type-body-lg text-on-surface caret-primary transition-[background-color,border-color,color] effects-fast outline-none hover:bg-[color-mix(in_srgb,var(--field),var(--on-surface)_8%)] [--label-color:var(--on-surface-variant)] has-[:placeholder-shown:not(:focus,:autofill)]:[--label-scale:1] has-[:placeholder-shown:not(:focus,:autofill)]:[--label-y:16px] [&:is([aria-invalid=true],:has([aria-invalid=true]))]:caret-error [&:is([aria-invalid=true],:has([aria-invalid=true]))]:[--label-color:var(--error)] [&:is(:disabled,:has(:is(input,textarea,select):disabled))]:text-on-surface/38 [&:is(:disabled,:has(:is(input,textarea,select):disabled))]:[--label-color:currentColor] [&:is(:is(input,textarea):read-only:focus-visible,:has(:is(input,textarea):read-only:focus-visible))]:[outline:3px_solid_var(--secondary)] [&:is(:is(input,textarea):read-only:focus-visible,:has(:is(input,textarea):read-only:focus-visible))]:outline-offset-2',
+    base: 'peer/text-field w-full min-w-0 rounded-lg bg-(--field) type-body-lg text-on-surface caret-primary transition-[background-color,border-color,color] effects-fast outline-none [--label-color:var(--on-surface-variant)] hover:bg-[color-mix(in_srgb,var(--field),var(--on-surface)_8%)] has-[:placeholder-shown:not(:focus,:autofill)]:[--label-scale:1] has-[:placeholder-shown:not(:focus,:autofill)]:[--label-y:16px] [&:is(:disabled,:has(:is(input,textarea,select):disabled))]:text-on-surface/38 [&:is(:disabled,:has(:is(input,textarea,select):disabled))]:[--label-color:currentColor] [&:is(:is(input,textarea):read-only:focus-visible,:has(:is(input,textarea):read-only:focus-visible))]:[outline:3px_solid_var(--secondary)] [&:is(:is(input,textarea):read-only:focus-visible,:has(:is(input,textarea):read-only:focus-visible))]:outline-offset-2 [&:is([aria-invalid=true],:has([aria-invalid=true]))]:caret-error [&:is([aria-invalid=true],:has([aria-invalid=true]))]:[--label-color:var(--error)]',
     variants: {
       variant: {
         filled:
-          '[--field:var(--surface-container)] [&:is([aria-invalid=true],:has([aria-invalid=true]))]:[--field:var(--error-container)] [&:is(:disabled,:has(:is(input,textarea,select):disabled))]:bg-on-surface/10',
+          '[--field:var(--surface-container)] [&:is(:disabled,:has(:is(input,textarea,select):disabled))]:bg-on-surface/10 [&:is([aria-invalid=true],:has([aria-invalid=true]))]:[--field:var(--error-container)]',
         outlined:
-          'border border-outline-variant [--field:transparent] [&:is([aria-invalid=true],:has([aria-invalid=true]))]:border-error [&:is(:disabled,:has(:is(input,textarea,select):disabled))]:border-on-surface/12 [&:is(:disabled,:has(:is(input,textarea,select):disabled))]:bg-transparent',
+          'border border-outline-variant [--field:transparent] [&:is(:disabled,:has(:is(input,textarea,select):disabled))]:border-on-surface/12 [&:is(:disabled,:has(:is(input,textarea,select):disabled))]:bg-transparent [&:is([aria-invalid=true],:has([aria-invalid=true]))]:border-error',
       },
     },
     defaultVariants: {
@@ -56,7 +56,7 @@
 
   const inputClass = $derived(
     cn(
-      'w-full min-w-0 bg-transparent outline-none placeholder:text-on-surface-variant autofill:[-webkit-text-fill-color:var(--on-surface)] autofill:[transition:background-color_99999s] file:border-0 file:bg-transparent file:p-0 file:text-primary disabled:file:text-on-surface/38 disabled:placeholder:text-on-surface/38',
+      'w-full min-w-0 bg-transparent outline-none file:border-0 file:bg-transparent file:p-0 file:text-primary placeholder:text-on-surface-variant autofill:[-webkit-text-fill-color:var(--on-surface)] autofill:[transition:background-color_99999s] disabled:file:text-on-surface/38 disabled:placeholder:text-on-surface/38',
       label
         ? 'h-full px-4 pt-6 pb-2 placeholder:transition-opacity placeholder:effects-fast not-focus:placeholder:opacity-0'
         : [variant && textFieldVariants({ variant }), 'h-14 px-4', className],

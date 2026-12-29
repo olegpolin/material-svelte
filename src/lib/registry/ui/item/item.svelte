@@ -6,7 +6,7 @@
 
   export const itemVariants = tv({
     // `--item-corner` is the shape of a state. It wins over the resting shape.
-    base: 'group/item flex w-full flex-wrap items-center rounded-t-[var(--item-corner,var(--item-top))] rounded-b-[var(--item-corner,var(--item-bottom))] text-start text-on-surface transition-[border-radius,background-color,color] spring-fast outline-none data-disabled:text-on-surface/38 data-selected:bg-secondary-container data-selected:text-on-secondary-container data-selected:[--item-corner:16px]',
+    base: 'group/item flex w-full flex-wrap items-center rounded-t-[var(--item-corner,var(--item-top))] rounded-b-[var(--item-corner,var(--item-bottom))] text-start text-on-surface transition-[border-radius,background-color,color] spring-fast outline-none data-selected:bg-secondary-container data-selected:text-on-secondary-container data-selected:[--item-corner:16px] data-disabled:text-on-surface/38',
     variants: {
       variant: {
         standard: '[--item-bottom:4px] [--item-top:4px]',
@@ -20,7 +20,7 @@
         xs: 'min-h-10 gap-3 px-3 py-1.5 in-data-[slot=dropdown-menu-content]:min-h-0 in-data-[slot=dropdown-menu-content]:p-0',
       },
       interactive: {
-        true: 'state-layer focus-ring cursor-pointer not-data-disabled:hover:[--item-corner:12px] focus-visible:z-10 focus-visible:[--item-corner:16px] not-data-disabled:active:[--item-corner:16px] data-disabled:cursor-default',
+        true: 'state-layer cursor-pointer focus-ring not-data-disabled:hover:[--item-corner:12px] focus-visible:z-10 focus-visible:[--item-corner:16px] not-data-disabled:active:[--item-corner:16px] data-disabled:cursor-default',
       },
     },
     defaultVariants: {

@@ -4,7 +4,7 @@
   import { cn, type WithElementRef } from '#lib/utils.js';
 
   export const itemMediaVariants = tv({
-    base: 'flex shrink-0 items-center justify-center gap-2 text-on-surface-variant group-data-disabled/item:text-inherit group-data-selected/item:text-inherit [&_svg]:pointer-events-none',
+    base: 'flex shrink-0 items-center justify-center gap-2 text-on-surface-variant group-data-selected/item:text-inherit group-data-disabled/item:text-inherit [&_svg]:pointer-events-none',
     variants: {
       variant: {
         default: '',

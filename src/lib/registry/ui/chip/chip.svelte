@@ -4,7 +4,7 @@
   import { cn, type WithElementRef } from '#lib/utils.js';
 
   export const chipVariants = tv({
-    base: "group/chip state-layer focus-ring touch-target inline-flex h-8 shrink-0 cursor-pointer items-center justify-center border type-label-lg whitespace-nowrap transition-[border-radius,padding,box-shadow,background-color,border-color,color] spring-fast outline-none select-none disabled:cursor-default disabled:text-on-surface/38 disabled:shadow-none has-data-[icon=inline-end]:pe-[7px] has-data-[icon=inline-start]:ps-[7px] *:data-[slot=avatar]:size-6 disabled:*:data-[slot=avatar]:opacity-38 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4.5",
+    base: "group/chip state-layer touch-target inline-flex h-8 shrink-0 cursor-pointer items-center justify-center border type-label-lg whitespace-nowrap focus-ring transition-[border-radius,padding,box-shadow,background-color,border-color,color] spring-fast outline-none select-none disabled:cursor-default disabled:text-on-surface/38 disabled:shadow-none has-data-[icon=inline-end]:pe-[7px] has-data-[icon=inline-start]:ps-[7px] *:data-[slot=avatar]:size-6 disabled:*:data-[slot=avatar]:opacity-38 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4.5",
     variants: {
       variant: {
         assist:

@@ -12,7 +12,7 @@
         outlined: 'border border-outline-variant bg-surface',
       },
       interactive: {
-        true: 'state-layer focus-ring cursor-pointer transition-shadow effects outline-none disabled:cursor-default disabled:text-on-surface/38',
+        true: 'state-layer cursor-pointer focus-ring transition-shadow effects outline-none disabled:cursor-default disabled:text-on-surface/38',
       },
     },
     compoundVariants: [

@@ -2,14 +2,14 @@
   import { type VariantProps, tv } from 'tailwind-variants';
 
   export const sliderVariants = tv({
-    base: 'group/slider relative block h-(--handle) w-full cursor-pointer touch-none select-none after:absolute after:-inset-y-0.5 after:inset-x-0 data-disabled:cursor-default data-vertical:h-full data-vertical:min-h-40 data-vertical:w-(--handle)',
+    base: 'group/slider relative block h-(--handle) w-full cursor-pointer touch-none select-none after:absolute after:inset-x-0 after:-inset-y-0.5 data-disabled:cursor-default data-vertical:h-full data-vertical:min-h-40 data-vertical:w-(--handle)',
     variants: {
       size: {
         xs: '[--corner:8px] [--handle:44px] [--track:16px]',
         sm: '[--corner:8px] [--handle:44px] [--track:24px]',
-        md: '[--corner:12px] [--handle:52px] [--track:40px] [--icon-size:24px]',
-        lg: '[--corner:16px] [--handle:68px] [--track:56px] [--icon-size:24px]',
-        xl: '[--corner:28px] [--handle:108px] [--track:96px] [--icon-size:32px]',
+        md: '[--corner:12px] [--handle:52px] [--icon-size:24px] [--track:40px]',
+        lg: '[--corner:16px] [--handle:68px] [--icon-size:24px] [--track:56px]',
+        xl: '[--corner:28px] [--handle:108px] [--icon-size:32px] [--track:96px]',
       },
     },
     defaultVariants: {

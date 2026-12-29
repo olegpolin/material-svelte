@@ -2,7 +2,7 @@
   import { tv } from 'tailwind-variants';
 
   export const fabMenuItemVariants = tv({
-    base: "state-layer focus-ring flex h-14 shrink-0 cursor-pointer overflow-hidden rounded-2xl type-title-md whitespace-nowrap outline-none select-none data-disabled:pointer-events-none data-disabled:bg-on-surface/10 data-disabled:text-on-surface/38 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-6",
+    base: "state-layer flex h-14 shrink-0 cursor-pointer overflow-hidden rounded-2xl type-title-md whitespace-nowrap focus-ring outline-none select-none data-disabled:pointer-events-none data-disabled:bg-on-surface/10 data-disabled:text-on-surface/38 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-6",
     variants: {
       variant: {
         primary: 'bg-primary-container text-on-primary-container',

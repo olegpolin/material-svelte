@@ -2,7 +2,7 @@
   import { type VariantProps, tv } from 'tailwind-variants';
 
   export const alertVariants = tv({
-    base: 'group/alert grid w-full gap-x-4 rounded-md p-4 text-start type-body-md has-data-[slot=alert-action]:sm:grid-cols-[1fr_auto] has-[>svg]:grid-cols-[auto_1fr] has-[>svg]:has-data-[slot=alert-action]:sm:grid-cols-[auto_1fr_auto] *:[svg]:row-span-2 *:[svg]:shrink-0',
+    base: 'group/alert grid w-full gap-x-4 rounded-md p-4 text-start type-body-md has-[>svg]:grid-cols-[auto_1fr] has-data-[slot=alert-action]:sm:grid-cols-[1fr_auto] has-[>svg]:has-data-[slot=alert-action]:sm:grid-cols-[auto_1fr_auto] *:[svg]:row-span-2 *:[svg]:shrink-0',
     variants: {
       variant: {
         filled: 'bg-surface-container-highest text-on-surface *:[svg]:text-primary',

@@ -7,7 +7,7 @@
       variant: {
         icon: '',
         image:
-          'transition-opacity effects *:[img]:size-full *:[img]:object-cover group-data-[state=error]/attachment:opacity-60 group-data-[state=processing]/attachment:opacity-60 group-data-[state=uploading]/attachment:opacity-60',
+          'transition-opacity effects group-data-[state=error]/attachment:opacity-60 group-data-[state=processing]/attachment:opacity-60 group-data-[state=uploading]/attachment:opacity-60 *:[img]:size-full *:[img]:object-cover',
       },
     },
     defaultVariants: {

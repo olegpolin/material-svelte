@@ -7,7 +7,7 @@
       variant: {
         basic: 'data-open:zoom-in-90 data-closed:zoom-out-95',
         'full-screen':
-          'max-sm:inset-0 max-sm:h-dvh max-sm:max-h-none max-sm:w-full max-sm:max-w-none max-sm:translate-none max-sm:rounded-none max-sm:bg-surface max-sm:shadow-none max-sm:data-open:slide-in-from-bottom-12 max-sm:data-closed:slide-out-to-bottom-12 sm:data-open:zoom-in-90 sm:data-closed:zoom-out-95 max-sm:**:data-[slot=dialog-header]:-mx-6 max-sm:**:data-[slot=dialog-header]:-mt-6 max-sm:**:data-[slot=dialog-header]:gap-1 max-sm:**:data-[slot=dialog-header]:px-14 max-sm:**:data-[slot=dialog-header]:py-3.5 max-sm:**:data-[slot=dialog-title]:type-title-lg',
+          'max-sm:inset-0 max-sm:h-dvh max-sm:max-h-none max-sm:w-full max-sm:max-w-none max-sm:translate-none max-sm:rounded-none max-sm:bg-surface max-sm:shadow-none max-sm:**:data-[slot=dialog-header]:-mx-6 max-sm:**:data-[slot=dialog-header]:-mt-6 max-sm:**:data-[slot=dialog-header]:gap-1 max-sm:**:data-[slot=dialog-header]:px-14 max-sm:**:data-[slot=dialog-header]:py-3.5 max-sm:**:data-[slot=dialog-title]:type-title-lg max-sm:data-open:slide-in-from-bottom-12 sm:data-open:zoom-in-90 max-sm:data-closed:slide-out-to-bottom-12 sm:data-closed:zoom-out-95',
       },
     },
     defaultVariants: {

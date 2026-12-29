@@ -2,7 +2,7 @@
   import { type VariantProps, tv } from 'tailwind-variants';
 
   export const fabVariants = tv({
-    base: "group/fab state-layer focus-ring inline-flex shrink-0 cursor-pointer items-center justify-center whitespace-nowrap shadow-md transition-[box-shadow] effects outline-none select-none hover:not-active:shadow-lg [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-(--icon-size)",
+    base: "group/fab state-layer inline-flex shrink-0 cursor-pointer items-center justify-center whitespace-nowrap shadow-md focus-ring transition-[box-shadow] effects outline-none select-none hover:not-active:shadow-lg [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-(--icon-size)",
     variants: {
       variant: {
         'primary-container': 'bg-primary-container text-on-primary-container',

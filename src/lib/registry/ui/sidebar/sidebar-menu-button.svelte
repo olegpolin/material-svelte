@@ -2,7 +2,7 @@
   import { tv, type VariantProps } from 'tailwind-variants';
 
   export const sidebarMenuButtonVariants = tv({
-    base: 'peer/menu-button group/menu-button flex w-full cursor-pointer items-center state-layer overflow-hidden rounded-full focus-ring text-start type-label-lg whitespace-nowrap text-on-surface-variant transition-[gap,background-color,color] spring outline-none group-has-data-[sidebar=menu-action]/menu-item:pe-12 disabled:pointer-events-none disabled:text-on-surface/38 aria-disabled:pointer-events-none aria-disabled:text-on-surface/38 data-active:bg-secondary-container data-active:text-on-secondary-container [&_svg]:shrink-0 [&>span:last-child]:truncate',
+    base: 'peer/menu-button group/menu-button state-layer flex w-full cursor-pointer items-center overflow-hidden rounded-full text-start type-label-lg whitespace-nowrap text-on-surface-variant focus-ring transition-[gap,background-color,color] spring outline-none group-has-data-[sidebar=menu-action]/menu-item:pe-12 disabled:pointer-events-none disabled:text-on-surface/38 aria-disabled:pointer-events-none aria-disabled:text-on-surface/38 data-active:bg-secondary-container data-active:text-on-secondary-container [&_svg]:shrink-0 [&>span:last-child]:truncate',
     variants: {
       variant: {
         text: '',

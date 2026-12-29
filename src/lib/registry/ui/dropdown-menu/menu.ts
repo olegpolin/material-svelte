@@ -8,7 +8,7 @@ export const menuVariants = tv({
     'not-focus-within:has-aria-expanded:rounded-sm',
     // Groups that directly follow each other are separated by a gap.
     'has-[>[role=group]+[role=group]]:gap-0.5 has-[>[role=group]+[role=group]]:bg-transparent has-[>[role=group]+[role=group]]:p-0 has-[>[role=group]+[role=group]]:*:rounded-sm has-[>[role=group]+[role=group]]:*:bg-(--menu) has-[>[role=group]+[role=group]]:*:p-1 has-[>[role=group]+[role=group]]:*:shadow-sm',
-    'transition-[border-radius] spring-fast data-open:animate-in data-open:fade-in-0 data-open:zoom-in-80 data-closed:animate-out data-closed:effects-fast data-closed:fade-out-0 data-closed:zoom-out-80 motion-reduce:animate-none!',
+    'transition-[border-radius] spring-fast motion-reduce:animate-none! data-open:animate-in data-open:fade-in-0 data-open:zoom-in-80 data-closed:animate-out data-closed:effects-fast data-closed:fade-out-0 data-closed:zoom-out-80',
   ],
   variants: {
     variant: {

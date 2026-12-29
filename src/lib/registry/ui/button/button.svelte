@@ -4,13 +4,13 @@
   import { cn, type WithElementRef } from '#lib/utils.js';
 
   export const buttonVariants = tv({
-    base: "group/button state-layer focus-ring touch-target inline-flex shrink-0 cursor-pointer items-center justify-center rounded-(--corner) [--corner:var(--corner-rest)] whitespace-nowrap transition-[border-radius,box-shadow,background-color,color] effects outline-none select-none not-disabled:active:[--corner:var(--corner-pressed)] disabled:cursor-default disabled:text-on-surface/38 disabled:shadow-none aria-disabled:pointer-events-none aria-disabled:text-on-surface/38 aria-disabled:shadow-none [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-(--icon-size)",
+    base: "group/button state-layer touch-target inline-flex shrink-0 cursor-pointer items-center justify-center rounded-(--corner) whitespace-nowrap focus-ring transition-[border-radius,box-shadow,background-color,color] effects outline-none select-none [--corner:var(--corner-rest)] not-disabled:active:[--corner:var(--corner-pressed)] disabled:cursor-default disabled:text-on-surface/38 disabled:shadow-none aria-disabled:pointer-events-none aria-disabled:text-on-surface/38 aria-disabled:shadow-none [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-(--icon-size)",
     variants: {
       variant: {
         filled: 'bg-primary text-on-primary',
         tonal: 'bg-secondary-container text-on-secondary-container',
         elevated: 'bg-surface-container-low text-primary shadow-xs',
-        outlined: 'inset-ring inset-ring-outline-variant text-on-surface-variant',
+        outlined: 'text-on-surface-variant inset-ring inset-ring-outline-variant',
         text: 'text-primary',
         error: 'bg-error text-on-error',
       },
