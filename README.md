@@ -24,7 +24,7 @@ npm run dev
 ```
 
 - **Theme:** the `theme` item in `registry.json`. The site uses it too, in `src/routes/layout.css`, so change both.
-- **Components:** `src/lib/registry/ui/<name>`. List every file in `registry.json`.
+- **Components:** `src/lib/registry/ui/<name>`. Each one needs a docs page, which also gives it its title and description.
 - **Docs:** `src/routes/docs/components/<name>/+page.md`. A code block marked `svelte run` is shown as a live preview.
 
 Import components from `#lib/components/ui`, the path they have in the projects that install them.
@@ -37,7 +37,7 @@ npm run check
 npm run build
 ```
 
-The build also generates the registry in `static/r`. To try it locally, run `npm run dev` and add `http://localhost:5173/r/button.json`.
+The build also updates the files and dependencies in `registry.json`, and generates the registry in `static/r`. A new chart, block, hook or lib file first needs an item in `registry.json` with its `name`, `title` and `description`. To try it locally, run `npm run dev` and add `http://localhost:5173/r/button.json`.
 
 ## License
 

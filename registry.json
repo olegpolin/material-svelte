@@ -3104,19 +3104,6 @@
       ]
     },
     {
-      "name": "chart-area-stacked-expand",
-      "type": "registry:block",
-      "title": "Area Chart - Stacked Expanded",
-      "description": "Showing total visitors for the last 6 months",
-      "registryDependencies": ["local:card", "local:chart", "local:icon"],
-      "files": [
-        {
-          "path": "src/lib/registry/charts/chart-area-stacked-expand.svelte",
-          "type": "registry:component"
-        }
-      ]
-    },
-    {
       "name": "chart-area-stacked",
       "type": "registry:block",
       "title": "Area Chart - Stacked",
@@ -3125,6 +3112,19 @@
       "files": [
         {
           "path": "src/lib/registry/charts/chart-area-stacked.svelte",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "chart-area-stacked-expand",
+      "type": "registry:block",
+      "title": "Area Chart - Stacked Expanded",
+      "description": "Showing total visitors for the last 6 months",
+      "registryDependencies": ["local:card", "local:chart", "local:icon"],
+      "files": [
+        {
+          "path": "src/lib/registry/charts/chart-area-stacked-expand.svelte",
           "type": "registry:component"
         }
       ]
@@ -3195,19 +3195,6 @@
       ]
     },
     {
-      "name": "chart-bar-label-custom",
-      "type": "registry:block",
-      "title": "Bar Chart - Custom Label",
-      "description": "January – June 2024",
-      "registryDependencies": ["local:card", "local:chart", "local:icon"],
-      "files": [
-        {
-          "path": "src/lib/registry/charts/chart-bar-label-custom.svelte",
-          "type": "registry:component"
-        }
-      ]
-    },
-    {
       "name": "chart-bar-label",
       "type": "registry:block",
       "title": "Bar Chart - Label",
@@ -3216,6 +3203,19 @@
       "files": [
         {
           "path": "src/lib/registry/charts/chart-bar-label.svelte",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "chart-bar-label-custom",
+      "type": "registry:block",
+      "title": "Bar Chart - Custom Label",
+      "description": "January – June 2024",
+      "registryDependencies": ["local:card", "local:chart", "local:icon"],
+      "files": [
+        {
+          "path": "src/lib/registry/charts/chart-bar-label-custom.svelte",
           "type": "registry:component"
         }
       ]
@@ -3286,6 +3286,19 @@
       ]
     },
     {
+      "name": "chart-line-dots",
+      "type": "registry:block",
+      "title": "Line Chart - Dots",
+      "description": "Showing total visitors for the last 6 months",
+      "registryDependencies": ["local:card", "local:chart", "local:icon"],
+      "files": [
+        {
+          "path": "src/lib/registry/charts/chart-line-dots.svelte",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "chart-line-dots-colors",
       "type": "registry:block",
       "title": "Line Chart - Dots Colors",
@@ -3312,19 +3325,6 @@
       ]
     },
     {
-      "name": "chart-line-dots",
-      "type": "registry:block",
-      "title": "Line Chart - Dots",
-      "description": "Showing total visitors for the last 6 months",
-      "registryDependencies": ["local:card", "local:chart", "local:icon"],
-      "files": [
-        {
-          "path": "src/lib/registry/charts/chart-line-dots.svelte",
-          "type": "registry:component"
-        }
-      ]
-    },
-    {
       "name": "chart-line-interactive",
       "type": "registry:block",
       "title": "Line Chart - Interactive",
@@ -3338,19 +3338,6 @@
       ]
     },
     {
-      "name": "chart-line-label-custom",
-      "type": "registry:block",
-      "title": "Line Chart - Custom Label",
-      "description": "Showing total visitors for the last 6 months",
-      "registryDependencies": ["local:card", "local:chart", "local:icon"],
-      "files": [
-        {
-          "path": "src/lib/registry/charts/chart-line-label-custom.svelte",
-          "type": "registry:component"
-        }
-      ]
-    },
-    {
       "name": "chart-line-label",
       "type": "registry:block",
       "title": "Line Chart - Label",
@@ -3359,6 +3346,19 @@
       "files": [
         {
           "path": "src/lib/registry/charts/chart-line-label.svelte",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "chart-line-label-custom",
+      "type": "registry:block",
+      "title": "Line Chart - Custom Label",
+      "description": "Showing total visitors for the last 6 months",
+      "registryDependencies": ["local:card", "local:chart", "local:icon"],
+      "files": [
+        {
+          "path": "src/lib/registry/charts/chart-line-label-custom.svelte",
           "type": "registry:component"
         }
       ]
@@ -3403,6 +3403,19 @@
       ]
     },
     {
+      "name": "chart-pie-donut",
+      "type": "registry:block",
+      "title": "Pie Chart - Donut",
+      "description": "January – June 2024",
+      "registryDependencies": ["local:card", "local:chart", "local:icon"],
+      "files": [
+        {
+          "path": "src/lib/registry/charts/chart-pie-donut.svelte",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "chart-pie-donut-active",
       "type": "registry:block",
       "title": "Pie Chart - Donut Active",
@@ -3429,19 +3442,6 @@
       ]
     },
     {
-      "name": "chart-pie-donut",
-      "type": "registry:block",
-      "title": "Pie Chart - Donut",
-      "description": "January – June 2024",
-      "registryDependencies": ["local:card", "local:chart", "local:icon"],
-      "files": [
-        {
-          "path": "src/lib/registry/charts/chart-pie-donut.svelte",
-          "type": "registry:component"
-        }
-      ]
-    },
-    {
       "name": "chart-pie-interactive",
       "type": "registry:block",
       "title": "Pie Chart - Interactive",
@@ -3450,6 +3450,19 @@
       "files": [
         {
           "path": "src/lib/registry/charts/chart-pie-interactive.svelte",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "chart-pie-label",
+      "type": "registry:block",
+      "title": "Pie Chart - Label",
+      "description": "January – June 2024",
+      "registryDependencies": ["local:card", "local:chart", "local:icon"],
+      "files": [
+        {
+          "path": "src/lib/registry/charts/chart-pie-label.svelte",
           "type": "registry:component"
         }
       ]
@@ -3476,19 +3489,6 @@
       "files": [
         {
           "path": "src/lib/registry/charts/chart-pie-label-list.svelte",
-          "type": "registry:component"
-        }
-      ]
-    },
-    {
-      "name": "chart-pie-label",
-      "type": "registry:block",
-      "title": "Pie Chart - Label",
-      "description": "January – June 2024",
-      "registryDependencies": ["local:card", "local:chart", "local:icon"],
-      "files": [
-        {
-          "path": "src/lib/registry/charts/chart-pie-label.svelte",
           "type": "registry:component"
         }
       ]
@@ -3572,6 +3572,19 @@
       ]
     },
     {
+      "name": "chart-radar-grid-circle",
+      "type": "registry:block",
+      "title": "Radar Chart - Grid Circle",
+      "description": "Showing total visitors for the last 6 months",
+      "registryDependencies": ["local:card", "local:chart", "local:icon"],
+      "files": [
+        {
+          "path": "src/lib/registry/charts/chart-radar-grid-circle.svelte",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "chart-radar-grid-circle-fill",
       "type": "registry:block",
       "title": "Radar Chart - Grid Circle Filled",
@@ -3593,19 +3606,6 @@
       "files": [
         {
           "path": "src/lib/registry/charts/chart-radar-grid-circle-no-lines.svelte",
-          "type": "registry:component"
-        }
-      ]
-    },
-    {
-      "name": "chart-radar-grid-circle",
-      "type": "registry:block",
-      "title": "Radar Chart - Grid Circle",
-      "description": "Showing total visitors for the last 6 months",
-      "registryDependencies": ["local:card", "local:chart", "local:icon"],
-      "files": [
-        {
-          "path": "src/lib/registry/charts/chart-radar-grid-circle.svelte",
           "type": "registry:component"
         }
       ]

@@ -17,7 +17,7 @@
     "check:watch": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json --watch",
     "format": "oxfmt",
     "format:check": "oxfmt --check",
-    "registry:build": "shadcn-svelte registry build"
+    "registry:build": "node scripts/registry.js && oxfmt registry.json && shadcn-svelte registry build"
   },
   "devDependencies": {
     "@fontsource-variable/google-sans-code": "^5.3.3",
