@@ -11,18 +11,19 @@ material: https://m3.material.io/components/snackbar/overview
 
 ```svelte run
 <script lang="ts">
-	import { toast } from 'svelte-sonner';
-	import { Button } from '#lib/components/ui/button/index.js';
+  import { toast } from 'svelte-sonner';
+  import { Button } from '#lib/components/ui/button/index.js';
 </script>
 
 <Button
-	variant="tonal"
-	onclick={() =>
-		toast('Conversation archived', {
-			action: { label: 'Undo', onClick: () => toast('Conversation restored') }
-		})}
+  variant="tonal"
+  onclick={() =>
+    toast('Conversation archived', {
+      action: { label: 'Undo', onClick: () => toast('Conversation restored') },
+    })
+  }
 >
-	Archive
+  Archive
 </Button>
 ```
 
@@ -36,9 +37,9 @@ Add the `Toaster` component once, in your root layout.
 
 ```svelte
 <script lang="ts">
-	import { Toaster } from '#lib/components/ui/sonner/index.js';
+  import { Toaster } from '#lib/components/ui/sonner/index.js';
 
-	let { children } = $props();
+  let { children } = $props();
 </script>
 
 <Toaster />
@@ -49,8 +50,8 @@ Add the `Toaster` component once, in your root layout.
 
 ```svelte
 <script lang="ts">
-	import { toast } from 'svelte-sonner';
-	import { Button } from '#lib/components/ui/button/index.js';
+  import { toast } from 'svelte-sonner';
+  import { Button } from '#lib/components/ui/button/index.js';
 </script>
 
 <Button onclick={() => toast('Email sent')}>Send</Button>
@@ -60,31 +61,32 @@ Add the `Toaster` component once, in your root layout.
 
 ```svelte run
 <script lang="ts">
-	import { toast } from 'svelte-sonner';
-	import { Button } from '#lib/components/ui/button/index.js';
+  import { toast } from 'svelte-sonner';
+  import { Button } from '#lib/components/ui/button/index.js';
 
-	const upload = () => new Promise((resolve) => setTimeout(resolve, 2000));
+  const upload = () => new Promise((resolve) => setTimeout(resolve, 2000));
 </script>
 
 <div class="flex flex-wrap justify-center gap-2">
-	<Button variant="outlined" onclick={() => toast('Link copied')}>Default</Button>
-	<Button variant="outlined" onclick={() => toast.success('Event created')}>Success</Button>
-	<Button variant="outlined" onclick={() => toast.info('A new version is available')}>Info</Button>
-	<Button variant="outlined" onclick={() => toast.warning('Storage is almost full')}>
-		Warning
-	</Button>
-	<Button variant="outlined" onclick={() => toast.error("Couldn't send the message")}>Error</Button>
-	<Button
-		variant="outlined"
-		onclick={() =>
-			toast.promise(upload, {
-				loading: 'Uploading photo',
-				success: 'Photo uploaded',
-				error: "Couldn't upload the photo"
-			})}
-	>
-		Promise
-	</Button>
+  <Button variant="outlined" onclick={() => toast('Link copied')}>Default</Button>
+  <Button variant="outlined" onclick={() => toast.success('Event created')}>Success</Button>
+  <Button variant="outlined" onclick={() => toast.info('A new version is available')}>Info</Button>
+  <Button variant="outlined" onclick={() => toast.warning('Storage is almost full')}>
+    Warning
+  </Button>
+  <Button variant="outlined" onclick={() => toast.error("Couldn't send the message")}>Error</Button>
+  <Button
+    variant="outlined"
+    onclick={() =>
+      toast.promise(upload, {
+        loading: 'Uploading photo',
+        success: 'Photo uploaded',
+        error: "Couldn't upload the photo",
+      })
+    }
+  >
+    Promise
+  </Button>
 </div>
 ```
 
@@ -92,15 +94,15 @@ Add the `Toaster` component once, in your root layout.
 
 ```svelte run
 <script lang="ts">
-	import { toast } from 'svelte-sonner';
-	import { Button } from '#lib/components/ui/button/index.js';
+  import { toast } from 'svelte-sonner';
+  import { Button } from '#lib/components/ui/button/index.js';
 </script>
 
 <Button
-	variant="tonal"
-	onclick={() => toast('Event created', { description: 'Sunday, December 3 at 9:00' })}
+  variant="tonal"
+  onclick={() => toast('Event created', { description: 'Sunday, December 3 at 9:00' })}
 >
-	Create event
+  Create event
 </Button>
 ```
 
@@ -110,20 +112,21 @@ Set `closeButton` on a toast, or on the `Toaster` for all of them. Use it for to
 
 ```svelte run
 <script lang="ts">
-	import { toast } from 'svelte-sonner';
-	import { Button } from '#lib/components/ui/button/index.js';
+  import { toast } from 'svelte-sonner';
+  import { Button } from '#lib/components/ui/button/index.js';
 </script>
 
 <Button
-	variant="tonal"
-	onclick={() =>
-		toast("You're offline", {
-			duration: Infinity,
-			closeButton: true,
-			action: { label: 'Retry', onClick: () => toast('Back online') }
-		})}
+  variant="tonal"
+  onclick={() =>
+    toast("You're offline", {
+      duration: Infinity,
+      closeButton: true,
+      action: { label: 'Retry', onClick: () => toast('Back online') },
+    })
+  }
 >
-	Go offline
+  Go offline
 </Button>
 ```
 
@@ -133,29 +136,29 @@ Use the `position` prop on the `Toaster` or on a toast. The default is `bottom-c
 
 ```svelte run
 <script lang="ts">
-	import { toast } from 'svelte-sonner';
-	import { Button } from '#lib/components/ui/button/index.js';
+  import { toast } from 'svelte-sonner';
+  import { Button } from '#lib/components/ui/button/index.js';
 
-	const positions = [
-		'top-left',
-		'top-center',
-		'top-right',
-		'bottom-left',
-		'bottom-center',
-		'bottom-right'
-	] as const;
+  const positions = [
+    'top-left',
+    'top-center',
+    'top-right',
+    'bottom-left',
+    'bottom-center',
+    'bottom-right',
+  ] as const;
 </script>
 
 <div class="grid grid-cols-2 gap-2 sm:grid-cols-3">
-	{#each positions as position (position)}
-		<Button
-			variant="outlined"
-			class="capitalize"
-			onclick={() => toast('Settings saved', { position })}
-		>
-			{position.replace('-', ' ')}
-		</Button>
-	{/each}
+  {#each positions as position (position)}
+    <Button
+      variant="outlined"
+      class="capitalize"
+      onclick={() => toast('Settings saved', { position })}
+    >
+      {position.replace('-', ' ')}
+    </Button>
+  {/each}
 </div>
 ```
 

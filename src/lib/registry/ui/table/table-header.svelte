@@ -1,20 +1,20 @@
 <script lang="ts">
-	import type { HTMLAttributes } from 'svelte/elements';
-	import { cn, type WithElementRef } from '#lib/utils.js';
+  import type { HTMLAttributes } from 'svelte/elements';
+  import { cn, type WithElementRef } from '#lib/utils.js';
 
-	let {
-		ref = $bindable(null),
-		class: className,
-		children,
-		...restProps
-	}: WithElementRef<HTMLAttributes<HTMLTableSectionElement>> = $props();
+  let {
+    ref = $bindable(null),
+    class: className,
+    children,
+    ...restProps
+  }: WithElementRef<HTMLAttributes<HTMLTableSectionElement>> = $props();
 </script>
 
 <thead
-	bind:this={ref}
-	data-slot="table-header"
-	class={cn('[&_tr]:hover:bg-transparent', className)}
-	{...restProps}
+  bind:this={ref}
+  data-slot="table-header"
+  class={cn('[&_tr]:hover:bg-transparent', className)}
+  {...restProps}
 >
-	{@render children?.()}
+  {@render children?.()}
 </thead>

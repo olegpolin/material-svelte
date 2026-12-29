@@ -12,12 +12,12 @@ material: https://m3.material.io/components/date-pickers/overview
 
 ```svelte run
 <script lang="ts">
-	import { getLocalTimeZone, today } from '@internationalized/date';
-	import { RangeCalendar } from '#lib/components/ui/range-calendar/index.js';
+  import { getLocalTimeZone, today } from '@internationalized/date';
+  import { RangeCalendar } from '#lib/components/ui/range-calendar/index.js';
 
-	const start = today(getLocalTimeZone()).set({ day: 9 });
+  const start = today(getLocalTimeZone()).set({ day: 9 });
 
-	let value = $state({ start, end: start.add({ days: 9 }) });
+  let value = $state({ start, end: start.add({ days: 9 }) });
 </script>
 
 <RangeCalendar bind:value />
@@ -31,10 +31,10 @@ material: https://m3.material.io/components/date-pickers/overview
 
 ```svelte
 <script lang="ts">
-	import type { DateRange } from 'bits-ui';
-	import { RangeCalendar } from '#lib/components/ui/range-calendar/index.js';
+  import type { DateRange } from 'bits-ui';
+  import { RangeCalendar } from '#lib/components/ui/range-calendar/index.js';
 
-	let value = $state<DateRange>();
+  let value = $state<DateRange>();
 </script>
 
 <RangeCalendar bind:value />
@@ -48,20 +48,20 @@ Use `numberOfMonths` to show more than one month. The months are next to each ot
 
 ```svelte run
 <script lang="ts">
-	import { getLocalTimeZone, today } from '@internationalized/date';
-	import { RangeCalendar } from '#lib/components/ui/range-calendar/index.js';
+  import { getLocalTimeZone, today } from '@internationalized/date';
+  import { RangeCalendar } from '#lib/components/ui/range-calendar/index.js';
 
-	const start = today(getLocalTimeZone()).set({ day: 24 });
+  const start = today(getLocalTimeZone()).set({ day: 24 });
 
-	let value = $state({ start, end: start.add({ days: 14 }) });
+  let value = $state({ start, end: start.add({ days: 14 }) });
 </script>
 
 <RangeCalendar
-	bind:value
-	placeholder={start}
-	numberOfMonths={2}
-	disableDaysOutsideMonth
-	class="w-90"
+  bind:value
+  placeholder={start}
+  numberOfMonths={2}
+  disableDaysOutsideMonth
+  class="w-90"
 />
 ```
 
@@ -71,13 +71,13 @@ Use `minDays` and `maxDays` to limit how long the range can be.
 
 ```svelte run
 <script lang="ts">
-	import type { DateRange } from 'bits-ui';
-	import { getLocalTimeZone, today } from '@internationalized/date';
-	import { RangeCalendar } from '#lib/components/ui/range-calendar/index.js';
+  import type { DateRange } from 'bits-ui';
+  import { getLocalTimeZone, today } from '@internationalized/date';
+  import { RangeCalendar } from '#lib/components/ui/range-calendar/index.js';
 
-	const start = today(getLocalTimeZone());
+  const start = today(getLocalTimeZone());
 
-	let value = $state<DateRange>({ start, end: start.add({ days: 2 }) });
+  let value = $state<DateRange>({ start, end: start.add({ days: 2 }) });
 </script>
 
 <RangeCalendar bind:value minDays={2} maxDays={7} minValue={start} />
@@ -89,22 +89,22 @@ Use the `day` snippet to add something to the days, and the `--cell-size` variab
 
 ```svelte run
 <script lang="ts">
-	import { getLocalTimeZone, isWeekend, today } from '@internationalized/date';
-	import { Day, RangeCalendar } from '#lib/components/ui/range-calendar/index.js';
+  import { getLocalTimeZone, isWeekend, today } from '@internationalized/date';
+  import { Day, RangeCalendar } from '#lib/components/ui/range-calendar/index.js';
 
-	const start = today(getLocalTimeZone()).set({ day: 8 });
+  const start = today(getLocalTimeZone()).set({ day: 8 });
 
-	let value = $state({ start, end: start.add({ days: 4 }) });
+  let value = $state({ start, end: start.add({ days: 4 }) });
 </script>
 
 <RangeCalendar bind:value captionLayout="dropdown" monthFormat="long" class="[--cell-size:56px]">
-	{#snippet day({ day, outsideMonth })}
-		<Day>
-			{day.day}
-			{#if !outsideMonth}
-				<span class="-mt-1">{isWeekend(day, 'en-US') ? '$120' : '$100'}</span>
-			{/if}
-		</Day>
-	{/snippet}
+  {#snippet day({ day, outsideMonth })}
+    <Day>
+      {day.day}
+      {#if !outsideMonth}
+        <span class="-mt-1">{isWeekend(day, 'en-US') ? '$120' : '$100'}</span>
+      {/if}
+    </Day>
+  {/snippet}
 </RangeCalendar>
 ```

@@ -1,22 +1,22 @@
 export type Project = { name: string; team: string; owner: string; progress: number };
 
 export const projects: Project[] = [
-	{ name: 'New checkout', team: 'Payments', owner: 'Mira Okafor', progress: 72 },
-	{ name: 'Search in the app', team: 'Mobile', owner: 'Leo Brandt', progress: 100 },
-	{ name: 'Dark theme', team: 'Design', owner: 'Yuki Tanabe', progress: 100 },
-	{ name: 'Faster start', team: 'Mobile', owner: 'Tom Ferreira', progress: 45 },
-	{ name: 'Refund flow', team: 'Payments', owner: 'Sana Iqbal', progress: 18 },
-	{ name: 'Icon refresh', team: 'Design', owner: 'Yuki Tanabe', progress: 64 },
-	{ name: 'Offline mode', team: 'Mobile', owner: 'Leo Brandt', progress: 30 },
-	{ name: 'Help center', team: 'Support', owner: 'Ida Lindqvist', progress: 100 },
-	{ name: 'Invoice export', team: 'Payments', owner: 'Omar Haddad', progress: 88 },
-	{ name: 'Onboarding', team: 'Design', owner: 'Mira Okafor', progress: 52 },
-	{ name: 'Status page', team: 'Support', owner: 'Ida Lindqvist', progress: 9 },
-	{ name: 'Team accounts', team: 'Platform', owner: 'Nora Weiss', progress: 37 },
-	{ name: 'Audit log', team: 'Platform', owner: 'Nora Weiss', progress: 100 },
-	{ name: 'Webhooks', team: 'Platform', owner: 'Omar Haddad', progress: 81 },
-	{ name: 'Chat widget', team: 'Support', owner: 'Tom Ferreira', progress: 26 },
-	{ name: 'Currency display', team: 'Payments', owner: 'Sana Iqbal', progress: 95 }
+  { name: 'New checkout', team: 'Payments', owner: 'Mira Okafor', progress: 72 },
+  { name: 'Search in the app', team: 'Mobile', owner: 'Leo Brandt', progress: 100 },
+  { name: 'Dark theme', team: 'Design', owner: 'Yuki Tanabe', progress: 100 },
+  { name: 'Faster start', team: 'Mobile', owner: 'Tom Ferreira', progress: 45 },
+  { name: 'Refund flow', team: 'Payments', owner: 'Sana Iqbal', progress: 18 },
+  { name: 'Icon refresh', team: 'Design', owner: 'Yuki Tanabe', progress: 64 },
+  { name: 'Offline mode', team: 'Mobile', owner: 'Leo Brandt', progress: 30 },
+  { name: 'Help center', team: 'Support', owner: 'Ida Lindqvist', progress: 100 },
+  { name: 'Invoice export', team: 'Payments', owner: 'Omar Haddad', progress: 88 },
+  { name: 'Onboarding', team: 'Design', owner: 'Mira Okafor', progress: 52 },
+  { name: 'Status page', team: 'Support', owner: 'Ida Lindqvist', progress: 9 },
+  { name: 'Team accounts', team: 'Platform', owner: 'Nora Weiss', progress: 37 },
+  { name: 'Audit log', team: 'Platform', owner: 'Nora Weiss', progress: 100 },
+  { name: 'Webhooks', team: 'Platform', owner: 'Omar Haddad', progress: 81 },
+  { name: 'Chat widget', team: 'Support', owner: 'Tom Ferreira', progress: 26 },
+  { name: 'Currency display', team: 'Payments', owner: 'Sana Iqbal', progress: 95 },
 ];
 
 /** Visitors on desktop and mobile, one pair for each day since April 1. */
@@ -35,7 +35,7 @@ const days = [
 ];
 
 export const visitors = days.map(([desktop, mobile], index) => ({
-	date: new Date(Date.UTC(2026, 3, 1 + index)),
-	desktop,
-	mobile
+  date: new Date(Date.UTC(2026, 3, 1 + index)),
+  desktop,
+  mobile,
 }));

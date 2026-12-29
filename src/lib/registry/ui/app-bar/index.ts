@@ -8,20 +8,20 @@ import Root from './app-bar.svelte';
 import type { AppBarSize } from './context.js';
 
 export {
-	Root,
-	Actions,
-	Content,
-	Leading,
-	Search,
-	Subtitle,
-	Title,
-	type AppBarSize,
-	//
-	Root as AppBar,
-	Actions as AppBarActions,
-	Content as AppBarContent,
-	Leading as AppBarLeading,
-	Search as AppBarSearch,
-	Subtitle as AppBarSubtitle,
-	Title as AppBarTitle
+  Root,
+  Actions,
+  Content,
+  Leading,
+  Search,
+  Subtitle,
+  Title,
+  type AppBarSize,
+  //
+  Root as AppBar,
+  Actions as AppBarActions,
+  Content as AppBarContent,
+  Leading as AppBarLeading,
+  Search as AppBarSearch,
+  Subtitle as AppBarSubtitle,
+  Title as AppBarTitle,
 };

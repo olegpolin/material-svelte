@@ -10,14 +10,14 @@ material: https://m3.material.io/components/text-fields/overview
 
 ```svelte run
 <script lang="ts">
-	import * as NativeSelect from '#lib/components/ui/native-select/index.js';
+  import * as NativeSelect from '#lib/components/ui/native-select/index.js';
 </script>
 
 <NativeSelect.Root label="Status" class="w-full max-w-xs">
-	<NativeSelect.Option value=""></NativeSelect.Option>
-	<NativeSelect.Option value="todo">To do</NativeSelect.Option>
-	<NativeSelect.Option value="in-progress">In progress</NativeSelect.Option>
-	<NativeSelect.Option value="done">Done</NativeSelect.Option>
+  <NativeSelect.Option value=""></NativeSelect.Option>
+  <NativeSelect.Option value="todo">To do</NativeSelect.Option>
+  <NativeSelect.Option value="in-progress">In progress</NativeSelect.Option>
+  <NativeSelect.Option value="done">Done</NativeSelect.Option>
 </NativeSelect.Root>
 ```
 
@@ -29,13 +29,13 @@ material: https://m3.material.io/components/text-fields/overview
 
 ```svelte
 <script lang="ts">
-	import * as NativeSelect from '#lib/components/ui/native-select/index.js';
+  import * as NativeSelect from '#lib/components/ui/native-select/index.js';
 </script>
 
 <NativeSelect.Root label="Fruit">
-	<NativeSelect.Option value=""></NativeSelect.Option>
-	<NativeSelect.Option value="apple">Apple</NativeSelect.Option>
-	<NativeSelect.Option value="banana">Banana</NativeSelect.Option>
+  <NativeSelect.Option value=""></NativeSelect.Option>
+  <NativeSelect.Option value="apple">Apple</NativeSelect.Option>
+  <NativeSelect.Option value="banana">Banana</NativeSelect.Option>
 </NativeSelect.Root>
 ```
 
@@ -45,16 +45,16 @@ The `label` rests in the field while the value of the selected option is empty. 
 
 ```svelte run
 <script lang="ts">
-	import * as Field from '#lib/components/ui/field/index.js';
-	import * as NativeSelect from '#lib/components/ui/native-select/index.js';
+  import * as Field from '#lib/components/ui/field/index.js';
+  import * as NativeSelect from '#lib/components/ui/native-select/index.js';
 </script>
 
 <Field.Field class="max-w-xs">
-	<Field.Label for="priority">Priority</Field.Label>
-	<NativeSelect.Root id="priority">
-		<NativeSelect.Option value="low">Low</NativeSelect.Option>
-		<NativeSelect.Option value="high">High</NativeSelect.Option>
-	</NativeSelect.Root>
+  <Field.Label for="priority">Priority</Field.Label>
+  <NativeSelect.Root id="priority">
+    <NativeSelect.Option value="low">Low</NativeSelect.Option>
+    <NativeSelect.Option value="high">High</NativeSelect.Option>
+  </NativeSelect.Root>
 </Field.Field>
 ```
 
@@ -62,14 +62,14 @@ The `label` rests in the field while the value of the selected option is empty. 
 
 ```svelte run
 <script lang="ts">
-	import * as NativeSelect from '#lib/components/ui/native-select/index.js';
+  import * as NativeSelect from '#lib/components/ui/native-select/index.js';
 </script>
 
 <NativeSelect.Root variant="outlined" label="Status" value="todo" class="w-full max-w-xs">
-	<NativeSelect.Option value=""></NativeSelect.Option>
-	<NativeSelect.Option value="todo">To do</NativeSelect.Option>
-	<NativeSelect.Option value="in-progress">In progress</NativeSelect.Option>
-	<NativeSelect.Option value="done">Done</NativeSelect.Option>
+  <NativeSelect.Option value=""></NativeSelect.Option>
+  <NativeSelect.Option value="todo">To do</NativeSelect.Option>
+  <NativeSelect.Option value="in-progress">In progress</NativeSelect.Option>
+  <NativeSelect.Option value="done">Done</NativeSelect.Option>
 </NativeSelect.Root>
 ```
 
@@ -79,19 +79,19 @@ Use `NativeSelect.OptGroup` to group options.
 
 ```svelte run
 <script lang="ts">
-	import * as NativeSelect from '#lib/components/ui/native-select/index.js';
+  import * as NativeSelect from '#lib/components/ui/native-select/index.js';
 </script>
 
 <NativeSelect.Root label="Department" class="w-full max-w-xs">
-	<NativeSelect.Option value=""></NativeSelect.Option>
-	<NativeSelect.OptGroup label="Engineering">
-		<NativeSelect.Option value="frontend">Frontend</NativeSelect.Option>
-		<NativeSelect.Option value="backend">Backend</NativeSelect.Option>
-	</NativeSelect.OptGroup>
-	<NativeSelect.OptGroup label="Sales">
-		<NativeSelect.Option value="accounts">Accounts</NativeSelect.Option>
-		<NativeSelect.Option value="support">Support</NativeSelect.Option>
-	</NativeSelect.OptGroup>
+  <NativeSelect.Option value=""></NativeSelect.Option>
+  <NativeSelect.OptGroup label="Engineering">
+    <NativeSelect.Option value="frontend">Frontend</NativeSelect.Option>
+    <NativeSelect.Option value="backend">Backend</NativeSelect.Option>
+  </NativeSelect.OptGroup>
+  <NativeSelect.OptGroup label="Sales">
+    <NativeSelect.Option value="accounts">Accounts</NativeSelect.Option>
+    <NativeSelect.Option value="support">Support</NativeSelect.Option>
+  </NativeSelect.OptGroup>
 </NativeSelect.Root>
 ```
 
@@ -99,14 +99,14 @@ Use `NativeSelect.OptGroup` to group options.
 
 ```svelte run
 <script lang="ts">
-	import * as NativeSelect from '#lib/components/ui/native-select/index.js';
+  import * as NativeSelect from '#lib/components/ui/native-select/index.js';
 </script>
 
 <NativeSelect.Root label="Status" value="todo" class="w-full max-w-xs" disabled>
-	<NativeSelect.Option value=""></NativeSelect.Option>
-	<NativeSelect.Option value="todo">To do</NativeSelect.Option>
-	<NativeSelect.Option value="in-progress">In progress</NativeSelect.Option>
-	<NativeSelect.Option value="done">Done</NativeSelect.Option>
+  <NativeSelect.Option value=""></NativeSelect.Option>
+  <NativeSelect.Option value="todo">To do</NativeSelect.Option>
+  <NativeSelect.Option value="in-progress">In progress</NativeSelect.Option>
+  <NativeSelect.Option value="done">Done</NativeSelect.Option>
 </NativeSelect.Root>
 ```
 
@@ -114,18 +114,18 @@ Use `NativeSelect.OptGroup` to group options.
 
 ```svelte run
 <script lang="ts">
-	import * as Field from '#lib/components/ui/field/index.js';
-	import * as NativeSelect from '#lib/components/ui/native-select/index.js';
+  import * as Field from '#lib/components/ui/field/index.js';
+  import * as NativeSelect from '#lib/components/ui/native-select/index.js';
 </script>
 
 <Field.Field class="max-w-xs" data-invalid>
-	<NativeSelect.Root label="Status" aria-invalid aria-describedby="status-error">
-		<NativeSelect.Option value=""></NativeSelect.Option>
-		<NativeSelect.Option value="todo">To do</NativeSelect.Option>
-		<NativeSelect.Option value="in-progress">In progress</NativeSelect.Option>
-		<NativeSelect.Option value="done">Done</NativeSelect.Option>
-	</NativeSelect.Root>
-	<Field.Error id="status-error">Select a status.</Field.Error>
+  <NativeSelect.Root label="Status" aria-invalid aria-describedby="status-error">
+    <NativeSelect.Option value=""></NativeSelect.Option>
+    <NativeSelect.Option value="todo">To do</NativeSelect.Option>
+    <NativeSelect.Option value="in-progress">In progress</NativeSelect.Option>
+    <NativeSelect.Option value="done">Done</NativeSelect.Option>
+  </NativeSelect.Root>
+  <Field.Error id="status-error">Select a status.</Field.Error>
 </Field.Field>
 ```
 

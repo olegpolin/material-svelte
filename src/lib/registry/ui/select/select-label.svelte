@@ -1,16 +1,16 @@
 <script lang="ts">
-	import { menuLabel } from '#lib/components/ui/dropdown-menu/menu.js';
-	import { cn, type WithElementRef } from '#lib/utils.js';
-	import type { HTMLAttributes } from 'svelte/elements';
+  import { menuLabel } from '#lib/components/ui/dropdown-menu/menu.js';
+  import { cn, type WithElementRef } from '#lib/utils.js';
+  import type { HTMLAttributes } from 'svelte/elements';
 
-	let {
-		ref = $bindable(null),
-		class: className,
-		children,
-		...restProps
-	}: WithElementRef<HTMLAttributes<HTMLDivElement>> & {} = $props();
+  let {
+    ref = $bindable(null),
+    class: className,
+    children,
+    ...restProps
+  }: WithElementRef<HTMLAttributes<HTMLDivElement>> & {} = $props();
 </script>
 
 <div bind:this={ref} data-slot="select-label" class={cn(menuLabel, className)} {...restProps}>
-	{@render children?.()}
+  {@render children?.()}
 </div>

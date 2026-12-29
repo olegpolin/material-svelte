@@ -17,13 +17,13 @@ Make a color scheme from your own color on the [Styles](/styles) page, then past
 
 ```css title="src/routes/layout.css"
 :root {
-	--primary: #6750a4;
-	--on-primary: #ffffff;
+  --primary: #6750a4;
+  --on-primary: #ffffff;
 }
 
 .dark {
-	--primary: #d0bcff;
-	--on-primary: #381e72;
+  --primary: #d0bcff;
+  --on-primary: #381e72;
 }
 ```
 

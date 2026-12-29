@@ -41,20 +41,20 @@ Use it on the content of a [Marker](/docs/components/marker) to show a live stat
 
 ```svelte run
 <script lang="ts">
-	import * as Marker from '#lib/components/ui/marker/index.js';
-	import { Spinner } from '#lib/components/ui/spinner/index.js';
+  import * as Marker from '#lib/components/ui/marker/index.js';
+  import { Spinner } from '#lib/components/ui/spinner/index.js';
 </script>
 
 <div class="flex w-full max-w-sm flex-col gap-4">
-	<Marker.Root role="status">
-		<Marker.Icon>
-			<Spinner />
-		</Marker.Icon>
-		<Marker.Content class="shimmer">Thinking...</Marker.Content>
-	</Marker.Root>
-	<Marker.Root variant="separator" role="status">
-		<Marker.Content class="shimmer">Reading 4 files</Marker.Content>
-	</Marker.Root>
+  <Marker.Root role="status">
+    <Marker.Icon>
+      <Spinner />
+    </Marker.Icon>
+    <Marker.Content class="shimmer">Thinking...</Marker.Content>
+  </Marker.Root>
+  <Marker.Root variant="separator" role="status">
+    <Marker.Content class="shimmer">Reading 4 files</Marker.Content>
+  </Marker.Root>
 </div>
 ```
 
@@ -62,8 +62,8 @@ Use it on the content of a [Marker](/docs/components/marker) to show a live stat
 
 ```svelte run
 <div class="flex flex-col items-center gap-2 type-body-md text-on-surface-variant">
-	<p class="shimmer shimmer-color-primary">Generating response&hellip;</p>
-	<p class="shimmer shimmer-color-error">Generating response&hellip;</p>
+  <p class="shimmer shimmer-color-primary">Generating response&hellip;</p>
+  <p class="shimmer shimmer-color-error">Generating response&hellip;</p>
 </div>
 ```
 
@@ -73,16 +73,16 @@ The default is `2000`.
 
 ```svelte run
 <div
-	class="grid w-full max-w-lg gap-6 text-center type-body-md text-on-surface-variant sm:grid-cols-2"
+  class="grid w-full max-w-lg gap-6 text-center type-body-md text-on-surface-variant sm:grid-cols-2"
 >
-	<div class="flex flex-col gap-3">
-		<p class="shimmer">Generating response&hellip;</p>
-		<p class="font-mono type-body-sm">shimmer</p>
-	</div>
-	<div class="flex flex-col gap-3">
-		<p class="shimmer shimmer-duration-1000">Generating response&hellip;</p>
-		<p class="font-mono type-body-sm">shimmer-duration-1000</p>
-	</div>
+  <div class="flex flex-col gap-3">
+    <p class="shimmer">Generating response&hellip;</p>
+    <p class="font-mono type-body-sm">shimmer</p>
+  </div>
+  <div class="flex flex-col gap-3">
+    <p class="shimmer shimmer-duration-1000">Generating response&hellip;</p>
+    <p class="font-mono type-body-sm">shimmer-duration-1000</p>
+  </div>
 </div>
 ```
 
@@ -90,16 +90,16 @@ The default is `2000`.
 
 ```svelte run
 <div
-	class="grid w-full max-w-lg gap-6 text-center type-body-md text-on-surface-variant sm:grid-cols-2"
+  class="grid w-full max-w-lg gap-6 text-center type-body-md text-on-surface-variant sm:grid-cols-2"
 >
-	<div class="flex flex-col gap-3">
-		<p class="shimmer shimmer-spread-4">Generating response&hellip;</p>
-		<p class="font-mono type-body-sm">shimmer-spread-4</p>
-	</div>
-	<div class="flex flex-col gap-3">
-		<p class="shimmer shimmer-spread-24">Generating response&hellip;</p>
-		<p class="font-mono type-body-sm">shimmer-spread-24</p>
-	</div>
+  <div class="flex flex-col gap-3">
+    <p class="shimmer shimmer-spread-4">Generating response&hellip;</p>
+    <p class="font-mono type-body-sm">shimmer-spread-4</p>
+  </div>
+  <div class="flex flex-col gap-3">
+    <p class="shimmer shimmer-spread-24">Generating response&hellip;</p>
+    <p class="font-mono type-body-sm">shimmer-spread-24</p>
+  </div>
 </div>
 ```
 
@@ -109,16 +109,16 @@ The default is `20`.
 
 ```svelte run
 <div
-	class="grid w-full max-w-lg gap-6 text-center type-body-md text-on-surface-variant sm:grid-cols-2"
+  class="grid w-full max-w-lg gap-6 text-center type-body-md text-on-surface-variant sm:grid-cols-2"
 >
-	<div class="flex flex-col gap-3">
-		<p class="shimmer">Generating response&hellip;</p>
-		<p class="font-mono type-body-sm">shimmer</p>
-	</div>
-	<div class="flex flex-col gap-3">
-		<p class="shimmer shimmer-angle-45">Generating response&hellip;</p>
-		<p class="font-mono type-body-sm">shimmer-angle-45</p>
-	</div>
+  <div class="flex flex-col gap-3">
+    <p class="shimmer">Generating response&hellip;</p>
+    <p class="font-mono type-body-sm">shimmer</p>
+  </div>
+  <div class="flex flex-col gap-3">
+    <p class="shimmer shimmer-angle-45">Generating response&hellip;</p>
+    <p class="font-mono type-body-sm">shimmer-angle-45</p>
+  </div>
 </div>
 ```
 
@@ -126,18 +126,18 @@ The default is `20`.
 
 ```svelte run
 <script lang="ts">
-	import { Button } from '#lib/components/ui/button/index.js';
+  import { Button } from '#lib/components/ui/button/index.js';
 
-	let replay = $state(0);
+  let replay = $state(0);
 </script>
 
 <div class="flex flex-col items-center gap-4">
-	{#key replay}
-		<p class="shimmer type-body-md text-on-surface-variant shimmer-duration-1100 shimmer-once">
-			Generating response&hellip;
-		</p>
-	{/key}
-	<Button variant="outlined" size="sm" onclick={() => (replay += 1)}>Replay</Button>
+  {#key replay}
+    <p class="shimmer type-body-md text-on-surface-variant shimmer-duration-1100 shimmer-once">
+      Generating response&hellip;
+    </p>
+  {/key}
+  <Button variant="outlined" size="sm" onclick={() => (replay += 1)}>Replay</Button>
 </div>
 ```
 
@@ -147,8 +147,8 @@ Use `shimmer-none` to remove the shimmer, for example on large screens.
 
 ```svelte run
 <div class="flex flex-col items-center gap-3 type-body-md text-on-surface-variant">
-	<p class="shimmer md:shimmer-none">Generating response&hellip;</p>
-	<p class="font-mono type-body-sm">shimmer md:shimmer-none</p>
+  <p class="shimmer md:shimmer-none">Generating response&hellip;</p>
+  <p class="font-mono type-body-sm">shimmer md:shimmer-none</p>
 </div>
 ```
 
@@ -162,15 +162,15 @@ The highlight follows the reading direction. Use `shimmer-reverse` to flip it.
 
 ```svelte run
 <div
-	class="grid w-full max-w-lg gap-6 text-center type-body-md text-on-surface-variant sm:grid-cols-2"
+  class="grid w-full max-w-lg gap-6 text-center type-body-md text-on-surface-variant sm:grid-cols-2"
 >
-	<div class="flex flex-col gap-3">
-		<p dir="ltr" class="shimmer">Generating response&hellip;</p>
-		<p class="font-mono type-body-sm">dir="ltr"</p>
-	</div>
-	<div class="flex flex-col gap-3">
-		<p dir="rtl" class="shimmer">جارٍ إنشاء الرد&hellip;</p>
-		<p class="font-mono type-body-sm">dir="rtl"</p>
-	</div>
+  <div class="flex flex-col gap-3">
+    <p dir="ltr" class="shimmer">Generating response&hellip;</p>
+    <p class="font-mono type-body-sm">dir="ltr"</p>
+  </div>
+  <div class="flex flex-col gap-3">
+    <p dir="rtl" class="shimmer">جارٍ إنشاء الرد&hellip;</p>
+    <p class="font-mono type-body-sm">dir="rtl"</p>
+  </div>
 </div>
 ```

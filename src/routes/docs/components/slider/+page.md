@@ -12,7 +12,7 @@ material: https://m3.material.io/components/sliders/overview
 
 ```svelte run
 <script lang="ts">
-	import { Slider } from '#lib/components/ui/slider/index.js';
+  import { Slider } from '#lib/components/ui/slider/index.js';
 </script>
 
 <Slider type="single" value={40} class="max-w-sm" aria-label="Volume" />
@@ -26,7 +26,7 @@ material: https://m3.material.io/components/sliders/overview
 
 ```svelte
 <script lang="ts">
-	import { Slider } from '#lib/components/ui/slider/index.js';
+  import { Slider } from '#lib/components/ui/slider/index.js';
 </script>
 
 <Slider type="single" value={33} max={100} step={1} aria-label="Volume" />
@@ -38,15 +38,15 @@ There are five sizes. The default is `xs`.
 
 ```svelte run
 <script lang="ts">
-	import { Slider } from '#lib/components/ui/slider/index.js';
+  import { Slider } from '#lib/components/ui/slider/index.js';
 </script>
 
 <div class="flex w-full max-w-sm flex-col gap-4">
-	<Slider type="single" size="xs" value={50} aria-label="Extra small" />
-	<Slider type="single" size="sm" value={50} aria-label="Small" />
-	<Slider type="single" size="md" value={50} aria-label="Medium" />
-	<Slider type="single" size="lg" value={50} aria-label="Large" />
-	<Slider type="single" size="xl" value={50} aria-label="Extra large" />
+  <Slider type="single" size="xs" value={50} aria-label="Extra small" />
+  <Slider type="single" size="sm" value={50} aria-label="Small" />
+  <Slider type="single" size="md" value={50} aria-label="Medium" />
+  <Slider type="single" size="lg" value={50} aria-label="Large" />
+  <Slider type="single" size="xl" value={50} aria-label="Extra large" />
 </div>
 ```
 
@@ -56,15 +56,15 @@ Add an icon to the track of a slider of size `md` or larger.
 
 ```svelte run
 <script lang="ts">
-	import volumeUpIcon from '@material-symbols/svg-600/rounded/volume_up.svg?raw';
-	import { Icon } from '#lib/components/ui/icon/index.js';
-	import { Slider } from '#lib/components/ui/slider/index.js';
+  import volumeUpIcon from '@material-symbols/svg-600/rounded/volume_up.svg?raw';
+  import { Icon } from '#lib/components/ui/icon/index.js';
+  import { Slider } from '#lib/components/ui/slider/index.js';
 </script>
 
 <Slider type="single" size="md" value={60} class="max-w-sm" aria-label="Volume">
-	{#snippet icon()}
-		<Icon icon={volumeUpIcon} />
-	{/snippet}
+  {#snippet icon()}
+    <Icon icon={volumeUpIcon} />
+  {/snippet}
 </Slider>
 ```
 
@@ -74,17 +74,17 @@ Set `valueIndicator` to show the value while the thumb moves. Pass a function to
 
 ```svelte run
 <script lang="ts">
-	import { Slider } from '#lib/components/ui/slider/index.js';
+  import { Slider } from '#lib/components/ui/slider/index.js';
 </script>
 
 <Slider
-	type="single"
-	value={21}
-	min={10}
-	max={30}
-	valueIndicator={(value) => `${value}°`}
-	class="max-w-sm"
-	aria-label="Temperature"
+  type="single"
+  value={21}
+  min={10}
+  max={30}
+  valueIndicator={(value) => `${value}°`}
+  class="max-w-sm"
+  aria-label="Temperature"
 />
 ```
 
@@ -94,17 +94,17 @@ Set `stops` to show a dot at every step.
 
 ```svelte run
 <script lang="ts">
-	import { Slider } from '#lib/components/ui/slider/index.js';
+  import { Slider } from '#lib/components/ui/slider/index.js';
 </script>
 
 <Slider
-	type="single"
-	value={40}
-	step={20}
-	stops
-	valueIndicator
-	class="max-w-sm"
-	aria-label="Brightness"
+  type="single"
+  value={40}
+  step={20}
+  stops
+  valueIndicator
+  class="max-w-sm"
+  aria-label="Brightness"
 />
 ```
 
@@ -114,18 +114,18 @@ Set `centered` to fill the track from the middle.
 
 ```svelte run
 <script lang="ts">
-	import { Slider } from '#lib/components/ui/slider/index.js';
+  import { Slider } from '#lib/components/ui/slider/index.js';
 </script>
 
 <Slider
-	type="single"
-	value={25}
-	min={-50}
-	max={50}
-	centered
-	valueIndicator
-	class="max-w-sm"
-	aria-label="Balance"
+  type="single"
+  value={25}
+  min={-50}
+  max={50}
+  centered
+  valueIndicator
+  class="max-w-sm"
+  aria-label="Balance"
 />
 ```
 
@@ -135,14 +135,14 @@ Use `type="multiple"` with two values. Name the thumbs with `thumbLabels`.
 
 ```svelte run
 <script lang="ts">
-	import { Slider } from '#lib/components/ui/slider/index.js';
+  import { Slider } from '#lib/components/ui/slider/index.js';
 </script>
 
 <Slider
-	type="multiple"
-	value={[25, 60]}
-	thumbLabels={['Lowest price', 'Highest price']}
-	class="max-w-sm"
+  type="multiple"
+  value={[25, 60]}
+  thumbLabels={['Lowest price', 'Highest price']}
+  class="max-w-sm"
 />
 ```
 
@@ -150,12 +150,12 @@ Use `type="multiple"` with two values. Name the thumbs with `thumbLabels`.
 
 ```svelte run
 <script lang="ts">
-	import { Slider } from '#lib/components/ui/slider/index.js';
+  import { Slider } from '#lib/components/ui/slider/index.js';
 </script>
 
 <div class="flex h-48 gap-6">
-	<Slider type="single" orientation="vertical" value={50} aria-label="Bass" />
-	<Slider type="single" orientation="vertical" size="md" value={25} aria-label="Treble" />
+  <Slider type="single" orientation="vertical" value={50} aria-label="Bass" />
+  <Slider type="single" orientation="vertical" size="md" value={25} aria-label="Treble" />
 </div>
 ```
 
@@ -163,17 +163,17 @@ Use `type="multiple"` with two values. Name the thumbs with `thumbLabels`.
 
 ```svelte run
 <script lang="ts">
-	import { Slider } from '#lib/components/ui/slider/index.js';
+  import { Slider } from '#lib/components/ui/slider/index.js';
 
-	let value = $state(30);
+  let value = $state(30);
 </script>
 
 <div class="flex w-full max-w-sm flex-col gap-2">
-	<div class="flex items-center justify-between type-body-lg">
-		<span id="brightness">Brightness</span>
-		<span class="text-on-surface-variant">{value}%</span>
-	</div>
-	<Slider type="single" bind:value aria-labelledby="brightness" />
+  <div class="flex items-center justify-between type-body-lg">
+    <span id="brightness">Brightness</span>
+    <span class="text-on-surface-variant">{value}%</span>
+  </div>
+  <Slider type="single" bind:value aria-labelledby="brightness" />
 </div>
 ```
 
@@ -181,7 +181,7 @@ Use `type="multiple"` with two values. Name the thumbs with `thumbLabels`.
 
 ```svelte run
 <script lang="ts">
-	import { Slider } from '#lib/components/ui/slider/index.js';
+  import { Slider } from '#lib/components/ui/slider/index.js';
 </script>
 
 <Slider type="single" value={50} disabled class="max-w-sm" aria-label="Volume" />

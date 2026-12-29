@@ -6,17 +6,17 @@ import Trigger from './navigation-rail-trigger.svelte';
 import Root from './navigation-rail.svelte';
 
 export {
-	Root,
-	Content,
-	Header,
-	Item,
-	Label,
-	Trigger,
-	//
-	Root as NavigationRail,
-	Content as NavigationRailContent,
-	Header as NavigationRailHeader,
-	Item as NavigationRailItem,
-	Label as NavigationRailLabel,
-	Trigger as NavigationRailTrigger
+  Root,
+  Content,
+  Header,
+  Item,
+  Label,
+  Trigger,
+  //
+  Root as NavigationRail,
+  Content as NavigationRailContent,
+  Header as NavigationRailHeader,
+  Item as NavigationRailItem,
+  Label as NavigationRailLabel,
+  Trigger as NavigationRailTrigger,
 };

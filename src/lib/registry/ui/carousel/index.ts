@@ -6,15 +6,15 @@ import Root from './carousel.svelte';
 
 export type { CarouselAPI, CarouselLayout } from './context.js';
 export {
-	Root,
-	Content,
-	Item,
-	Previous,
-	Next,
-	//
-	Root as Carousel,
-	Content as CarouselContent,
-	Item as CarouselItem,
-	Previous as CarouselPrevious,
-	Next as CarouselNext
+  Root,
+  Content,
+  Item,
+  Previous,
+  Next,
+  //
+  Root as Carousel,
+  Content as CarouselContent,
+  Item as CarouselItem,
+  Previous as CarouselPrevious,
+  Next as CarouselNext,
 };

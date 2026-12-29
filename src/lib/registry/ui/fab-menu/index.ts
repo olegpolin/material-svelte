@@ -4,15 +4,15 @@ import Trigger from './fab-menu-trigger.svelte';
 import Root, { type FabMenuAlign, type FabMenuVariant } from './fab-menu.svelte';
 
 export {
-	Root,
-	Trigger,
-	Content,
-	Item,
-	type FabMenuAlign,
-	type FabMenuVariant,
-	//
-	Root as FabMenu,
-	Trigger as FabMenuTrigger,
-	Content as FabMenuContent,
-	Item as FabMenuItem
+  Root,
+  Trigger,
+  Content,
+  Item,
+  type FabMenuAlign,
+  type FabMenuVariant,
+  //
+  Root as FabMenu,
+  Trigger as FabMenuTrigger,
+  Content as FabMenuContent,
+  Item as FabMenuItem,
 };

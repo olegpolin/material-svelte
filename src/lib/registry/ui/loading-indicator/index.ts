@@ -1,12 +1,12 @@
 import Root, {
-	loadingIndicatorVariants,
-	type LoadingIndicatorVariant
+  loadingIndicatorVariants,
+  type LoadingIndicatorVariant,
 } from './loading-indicator.svelte';
 
 export {
-	Root,
-	//
-	Root as LoadingIndicator,
-	loadingIndicatorVariants,
-	type LoadingIndicatorVariant
+  Root,
+  //
+  Root as LoadingIndicator,
+  loadingIndicatorVariants,
+  type LoadingIndicatorVariant,
 };

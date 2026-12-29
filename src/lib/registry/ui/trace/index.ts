@@ -8,22 +8,22 @@ import Root from './trace.svelte';
 import Line, { type TraceLineStatus } from './trace-line.svelte';
 
 export {
-	Root,
-	Line,
-	Icon,
-	Title,
-	Description,
-	Collapsible,
-	CollapsibleTrigger,
-	CollapsibleContent,
-	type TraceLineStatus,
-	//
-	Root as Trace,
-	Line as TraceLine,
-	Icon as TraceIcon,
-	Title as TraceTitle,
-	Description as TraceDescription,
-	Collapsible as TraceCollapsible,
-	CollapsibleTrigger as TraceCollapsibleTrigger,
-	CollapsibleContent as TraceCollapsibleContent
+  Root,
+  Line,
+  Icon,
+  Title,
+  Description,
+  Collapsible,
+  CollapsibleTrigger,
+  CollapsibleContent,
+  type TraceLineStatus,
+  //
+  Root as Trace,
+  Line as TraceLine,
+  Icon as TraceIcon,
+  Title as TraceTitle,
+  Description as TraceDescription,
+  Collapsible as TraceCollapsible,
+  CollapsibleTrigger as TraceCollapsibleTrigger,
+  CollapsibleContent as TraceCollapsibleContent,
 };

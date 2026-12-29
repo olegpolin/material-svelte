@@ -5,19 +5,17 @@ description: Fades the edges of a scroll container that has more to show.
 
 ```svelte run
 <script lang="ts">
-	const items = Array.from({ length: 12 }, (_, index) => index + 1);
+  const items = Array.from({ length: 12 }, (_, index) => index + 1);
 </script>
 
 <div class="w-full max-w-xs overflow-hidden rounded-xl bg-surface-container-low">
-	<div class="no-scrollbar h-72 scroll-fade overflow-y-auto">
-		<div class="flex flex-col gap-1.5 p-1.5">
-			{#each items as item (item)}
-				<div class="rounded-md bg-surface-container-high px-3 py-2.5 type-body-md">
-					Item {item}
-				</div>
-			{/each}
-		</div>
-	</div>
+  <div class="no-scrollbar h-72 scroll-fade overflow-y-auto">
+    <div class="flex flex-col gap-1.5 p-1.5">
+      {#each items as item (item)}
+        <div class="rounded-md bg-surface-container-high px-3 py-2.5 type-body-md">Item {item}</div>
+      {/each}
+    </div>
+  </div>
 </div>
 ```
 
@@ -36,7 +34,7 @@ Add `scroll-fade` to the element that scrolls. Put the background on a wrapper, 
 
 ```svelte
 <div class="overflow-hidden rounded-xl bg-surface-container-low">
-	<div class="h-72 scroll-fade overflow-y-auto">...</div>
+  <div class="h-72 scroll-fade overflow-y-auto">...</div>
 </div>
 ```
 
@@ -59,19 +57,17 @@ The fade only appears when the content overflows.
 
 ```svelte run
 <script lang="ts">
-	const items = Array.from({ length: 3 }, (_, index) => index + 1);
+  const items = Array.from({ length: 3 }, (_, index) => index + 1);
 </script>
 
 <div class="w-full max-w-xs overflow-hidden rounded-xl bg-surface-container-low">
-	<div class="no-scrollbar scroll-fade overflow-y-auto">
-		<div class="flex flex-col gap-1.5 p-1.5">
-			{#each items as item (item)}
-				<div class="rounded-md bg-surface-container-high px-3 py-2.5 type-body-md">
-					Item {item}
-				</div>
-			{/each}
-		</div>
-	</div>
+  <div class="no-scrollbar scroll-fade overflow-y-auto">
+    <div class="flex flex-col gap-1.5 p-1.5">
+      {#each items as item (item)}
+        <div class="rounded-md bg-surface-container-high px-3 py-2.5 type-body-md">Item {item}</div>
+      {/each}
+    </div>
+  </div>
 </div>
 ```
 
@@ -81,32 +77,32 @@ Use `scroll-fade-x` on an element that scrolls sideways.
 
 ```svelte run
 <script lang="ts">
-	const tags = [
-		'Design',
-		'Engineering',
-		'Marketing',
-		'Product',
-		'Research',
-		'Sales',
-		'Support',
-		'Operations',
-		'Finance',
-		'Legal',
-		'People',
-		'Security'
-	];
+  const tags = [
+    'Design',
+    'Engineering',
+    'Marketing',
+    'Product',
+    'Research',
+    'Sales',
+    'Support',
+    'Operations',
+    'Finance',
+    'Legal',
+    'People',
+    'Security',
+  ];
 </script>
 
 <div class="w-full max-w-xs overflow-hidden rounded-xl bg-surface-container-low">
-	<div class="no-scrollbar scroll-fade-x overflow-x-auto">
-		<div class="flex w-max gap-1.5 p-1.5">
-			{#each tags as tag (tag)}
-				<div class="shrink-0 rounded-md bg-surface-container-high px-3 py-2.5 type-body-md">
-					{tag}
-				</div>
-			{/each}
-		</div>
-	</div>
+  <div class="no-scrollbar scroll-fade-x overflow-x-auto">
+    <div class="flex w-max gap-1.5 p-1.5">
+      {#each tags as tag (tag)}
+        <div class="shrink-0 rounded-md bg-surface-container-high px-3 py-2.5 type-body-md">
+          {tag}
+        </div>
+      {/each}
+    </div>
+  </div>
 </div>
 ```
 
@@ -114,80 +110,80 @@ Use `scroll-fade-x` on an element that scrolls sideways.
 
 ```svelte run
 <script lang="ts">
-	const items = [
-		'Inbox triage',
-		'Design review',
-		'API contract',
-		'QA pass',
-		'Launch notes',
-		'Metrics follow-up'
-	];
+  const items = [
+    'Inbox triage',
+    'Design review',
+    'API contract',
+    'QA pass',
+    'Launch notes',
+    'Metrics follow-up',
+  ];
 
-	const tags = [
-		'Design',
-		'Engineering',
-		'Marketing',
-		'Product',
-		'Research',
-		'Sales',
-		'Support',
-		'Operations'
-	];
+  const tags = [
+    'Design',
+    'Engineering',
+    'Marketing',
+    'Product',
+    'Research',
+    'Sales',
+    'Support',
+    'Operations',
+  ];
 </script>
 
 {#snippet edgeItems()}
-	<div class="flex flex-col gap-1.5 p-1.5">
-		{#each items as item (item)}
-			<div class="rounded-md bg-surface-container-high px-3 py-2.5 type-body-md">
-				{item}
-			</div>
-		{/each}
-	</div>
+  <div class="flex flex-col gap-1.5 p-1.5">
+    {#each items as item (item)}
+      <div class="rounded-md bg-surface-container-high px-3 py-2.5 type-body-md">
+        {item}
+      </div>
+    {/each}
+  </div>
 {/snippet}
 
 {#snippet edgeTags()}
-	<div class="flex w-max gap-1.5 p-1.5">
-		{#each tags as tag (tag)}
-			<div class="shrink-0 rounded-md bg-surface-container-high px-3 py-2.5 type-body-md">
-				{tag}
-			</div>
-		{/each}
-	</div>
+  <div class="flex w-max gap-1.5 p-1.5">
+    {#each tags as tag (tag)}
+      <div class="shrink-0 rounded-md bg-surface-container-high px-3 py-2.5 type-body-md">
+        {tag}
+      </div>
+    {/each}
+  </div>
 {/snippet}
 
 <div class="flex max-w-xs min-w-0 flex-col gap-6">
-	<div class="flex flex-col gap-3">
-		<div class="overflow-hidden rounded-xl bg-surface-container-low">
-			<div class="no-scrollbar h-36 scroll-fade-t overflow-y-auto">
-				{@render edgeItems()}
-			</div>
-		</div>
-		<p class="text-center font-mono type-body-sm text-on-surface-variant">scroll-fade-t</p>
-	</div>
-	<div class="flex flex-col gap-3">
-		<div class="overflow-hidden rounded-xl bg-surface-container-low">
-			<div class="no-scrollbar h-36 scroll-fade-b overflow-y-auto">
-				{@render edgeItems()}
-			</div>
-		</div>
-		<p class="text-center font-mono type-body-sm text-on-surface-variant">scroll-fade-b</p>
-	</div>
-	<div class="flex flex-col gap-3">
-		<div class="overflow-hidden rounded-xl bg-surface-container-low">
-			<div class="no-scrollbar scroll-fade-s overflow-x-auto">
-				{@render edgeTags()}
-			</div>
-		</div>
-		<p class="text-center font-mono type-body-sm text-on-surface-variant">scroll-fade-s</p>
-	</div>
-	<div class="flex flex-col gap-3">
-		<div class="overflow-hidden rounded-xl bg-surface-container-low">
-			<div class="no-scrollbar scroll-fade-e overflow-x-auto">
-				{@render edgeTags()}
-			</div>
-		</div>
-		<p class="text-center font-mono type-body-sm text-on-surface-variant">scroll-fade-e</p>
-	</div>
+  <div class="flex flex-col gap-3">
+    <div class="overflow-hidden rounded-xl bg-surface-container-low">
+      <div class="no-scrollbar h-36 scroll-fade-t overflow-y-auto">
+        {@render edgeItems()}
+      </div>
+    </div>
+    <p class="text-center font-mono type-body-sm text-on-surface-variant">scroll-fade-t</p>
+  </div>
+  <div class="flex flex-col gap-3">
+    <div class="overflow-hidden rounded-xl bg-surface-container-low">
+      <div class="no-scrollbar h-36 scroll-fade-b overflow-y-auto">
+        {@render edgeItems()}
+      </div>
+    </div>
+    <p class="text-center font-mono type-body-sm text-on-surface-variant">scroll-fade-b</p>
+  </div>
+  <div class="flex flex-col gap-3">
+    <div class="overflow-hidden rounded-xl bg-surface-container-low">
+      <div class="no-scrollbar scroll-fade-s overflow-x-auto">
+        {@render edgeTags()}
+      </div>
+    </div>
+    <p class="text-center font-mono type-body-sm text-on-surface-variant">scroll-fade-s</p>
+  </div>
+  <div class="flex flex-col gap-3">
+    <div class="overflow-hidden rounded-xl bg-surface-container-low">
+      <div class="no-scrollbar scroll-fade-e overflow-x-auto">
+        {@render edgeTags()}
+      </div>
+    </div>
+    <p class="text-center font-mono type-body-sm text-on-surface-variant">scroll-fade-e</p>
+  </div>
 </div>
 ```
 
@@ -197,36 +193,34 @@ The fade is 12% of the container and at most 40px. Use `scroll-fade-<number>` to
 
 ```svelte run
 <script lang="ts">
-	const items = Array.from({ length: 8 }, (_, index) => index + 1);
+  const items = Array.from({ length: 8 }, (_, index) => index + 1);
 </script>
 
 {#snippet sizeItems()}
-	<div class="flex flex-col gap-1.5 p-1.5">
-		{#each items as item (item)}
-			<div class="rounded-md bg-surface-container-high px-3 py-2.5 type-body-md">
-				Item {item}
-			</div>
-		{/each}
-	</div>
+  <div class="flex flex-col gap-1.5 p-1.5">
+    {#each items as item (item)}
+      <div class="rounded-md bg-surface-container-high px-3 py-2.5 type-body-md">Item {item}</div>
+    {/each}
+  </div>
 {/snippet}
 
 <div class="flex w-full max-w-xs flex-col gap-6">
-	<div class="flex flex-col gap-3">
-		<div class="overflow-hidden rounded-xl bg-surface-container-low">
-			<div class="no-scrollbar h-48 scroll-fade overflow-y-auto scroll-fade-4">
-				{@render sizeItems()}
-			</div>
-		</div>
-		<p class="text-center font-mono type-body-sm text-on-surface-variant">scroll-fade-4</p>
-	</div>
-	<div class="flex flex-col gap-3">
-		<div class="overflow-hidden rounded-xl bg-surface-container-low">
-			<div class="no-scrollbar h-48 scroll-fade overflow-y-auto scroll-fade-24">
-				{@render sizeItems()}
-			</div>
-		</div>
-		<p class="text-center font-mono type-body-sm text-on-surface-variant">scroll-fade-24</p>
-	</div>
+  <div class="flex flex-col gap-3">
+    <div class="overflow-hidden rounded-xl bg-surface-container-low">
+      <div class="no-scrollbar h-48 scroll-fade overflow-y-auto scroll-fade-4">
+        {@render sizeItems()}
+      </div>
+    </div>
+    <p class="text-center font-mono type-body-sm text-on-surface-variant">scroll-fade-4</p>
+  </div>
+  <div class="flex flex-col gap-3">
+    <div class="overflow-hidden rounded-xl bg-surface-container-low">
+      <div class="no-scrollbar h-48 scroll-fade overflow-y-auto scroll-fade-24">
+        {@render sizeItems()}
+      </div>
+    </div>
+    <p class="text-center font-mono type-body-sm text-on-surface-variant">scroll-fade-24</p>
+  </div>
 </div>
 ```
 
@@ -238,38 +232,36 @@ Use `scroll-fade-none` to remove the fade, for example on large screens with `md
 
 ```svelte run
 <script lang="ts">
-	const items = Array.from({ length: 8 }, (_, index) => index + 1);
+  const items = Array.from({ length: 8 }, (_, index) => index + 1);
 </script>
 
 {#snippet noneItems()}
-	<div class="flex flex-col gap-1.5 p-1.5">
-		{#each items as item (item)}
-			<div class="rounded-md bg-surface-container-high px-3 py-2.5 type-body-md">
-				Item {item}
-			</div>
-		{/each}
-	</div>
+  <div class="flex flex-col gap-1.5 p-1.5">
+    {#each items as item (item)}
+      <div class="rounded-md bg-surface-container-high px-3 py-2.5 type-body-md">Item {item}</div>
+    {/each}
+  </div>
 {/snippet}
 
 <div class="flex max-w-xs min-w-0 flex-col gap-6">
-	<div class="flex flex-col gap-3">
-		<div class="overflow-hidden rounded-xl bg-surface-container-low">
-			<div class="no-scrollbar h-48 scroll-fade overflow-y-auto">
-				{@render noneItems()}
-			</div>
-		</div>
-		<p class="text-center font-mono type-body-sm text-on-surface-variant">scroll-fade</p>
-	</div>
-	<div class="flex flex-col gap-3">
-		<div class="overflow-hidden rounded-xl bg-surface-container-low">
-			<div class="no-scrollbar h-48 scroll-fade overflow-y-auto scroll-fade-none">
-				{@render noneItems()}
-			</div>
-		</div>
-		<p class="text-center font-mono type-body-sm text-on-surface-variant">
-			scroll-fade scroll-fade-none
-		</p>
-	</div>
+  <div class="flex flex-col gap-3">
+    <div class="overflow-hidden rounded-xl bg-surface-container-low">
+      <div class="no-scrollbar h-48 scroll-fade overflow-y-auto">
+        {@render noneItems()}
+      </div>
+    </div>
+    <p class="text-center font-mono type-body-sm text-on-surface-variant">scroll-fade</p>
+  </div>
+  <div class="flex flex-col gap-3">
+    <div class="overflow-hidden rounded-xl bg-surface-container-low">
+      <div class="no-scrollbar h-48 scroll-fade overflow-y-auto scroll-fade-none">
+        {@render noneItems()}
+      </div>
+    </div>
+    <p class="text-center font-mono type-body-sm text-on-surface-variant">
+      scroll-fade scroll-fade-none
+    </p>
+  </div>
 </div>
 ```
 
@@ -281,29 +273,29 @@ Browsers without [scroll-driven animations](https://developer.mozilla.org/en-US/
 
 ```svelte run
 <script lang="ts">
-	const tags = [
-		'تصميم',
-		'هندسة',
-		'تسويق',
-		'منتج',
-		'أبحاث',
-		'مبيعات',
-		'دعم',
-		'عمليات',
-		'مالية',
-		'قانوني'
-	];
+  const tags = [
+    'تصميم',
+    'هندسة',
+    'تسويق',
+    'منتج',
+    'أبحاث',
+    'مبيعات',
+    'دعم',
+    'عمليات',
+    'مالية',
+    'قانوني',
+  ];
 </script>
 
 <div class="w-full max-w-xs overflow-hidden rounded-xl bg-surface-container-low" dir="rtl">
-	<div class="no-scrollbar scroll-fade-x overflow-x-auto">
-		<div class="flex w-max gap-1.5 p-1.5">
-			{#each tags as tag (tag)}
-				<div class="shrink-0 rounded-md bg-surface-container-high px-3 py-2.5 type-body-md">
-					{tag}
-				</div>
-			{/each}
-		</div>
-	</div>
+  <div class="no-scrollbar scroll-fade-x overflow-x-auto">
+    <div class="flex w-max gap-1.5 p-1.5">
+      {#each tags as tag (tag)}
+        <div class="shrink-0 rounded-md bg-surface-container-high px-3 py-2.5 type-body-md">
+          {tag}
+        </div>
+      {/each}
+    </div>
+  </div>
 </div>
 ```

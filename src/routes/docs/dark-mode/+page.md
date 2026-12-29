@@ -17,10 +17,10 @@ Add it to your root layout. It follows the system setting until the user picks a
 
 ```svelte title="src/routes/+layout.svelte"
 <script lang="ts">
-	import './layout.css';
-	import { ModeWatcher } from 'mode-watcher';
+  import './layout.css';
+  import { ModeWatcher } from 'mode-watcher';
 
-	let { children } = $props();
+  let { children } = $props();
 </script>
 
 <ModeWatcher />
@@ -31,14 +31,14 @@ Add it to your root layout. It follows the system setting until the user picks a
 
 ```svelte run
 <script lang="ts">
-	import darkModeIcon from '@material-symbols/svg-600/rounded/dark_mode.svg?raw';
-	import lightModeIcon from '@material-symbols/svg-600/rounded/light_mode.svg?raw';
-	import { mode, toggleMode } from 'mode-watcher';
-	import { Button } from '#lib/components/ui/button/index.js';
-	import { Icon } from '#lib/components/ui/icon/index.js';
+  import darkModeIcon from '@material-symbols/svg-600/rounded/dark_mode.svg?raw';
+  import lightModeIcon from '@material-symbols/svg-600/rounded/light_mode.svg?raw';
+  import { mode, toggleMode } from 'mode-watcher';
+  import { Button } from '#lib/components/ui/button/index.js';
+  import { Icon } from '#lib/components/ui/icon/index.js';
 </script>
 
 <Button onclick={toggleMode} variant="tonal" size="icon-sm" aria-label="Toggle dark mode">
-	<Icon icon={mode.current === 'dark' ? lightModeIcon : darkModeIcon} />
+  <Icon icon={mode.current === 'dark' ? lightModeIcon : darkModeIcon} />
 </Button>
 ```

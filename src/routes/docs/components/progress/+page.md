@@ -12,15 +12,15 @@ material: https://m3.material.io/components/progress-indicators/overview
 
 ```svelte run
 <script lang="ts">
-	import { onMount } from 'svelte';
-	import { Progress } from '#lib/components/ui/progress/index.js';
+  import { onMount } from 'svelte';
+  import { Progress } from '#lib/components/ui/progress/index.js';
 
-	let value = $state(20);
+  let value = $state(20);
 
-	onMount(() => {
-		const timer = setTimeout(() => (value = 66), 500);
-		return () => clearTimeout(timer);
-	});
+  onMount(() => {
+    const timer = setTimeout(() => (value = 66), 500);
+    return () => clearTimeout(timer);
+  });
 </script>
 
 <Progress {value} wavy class="max-w-sm" aria-label="Download" />
@@ -36,7 +36,7 @@ For waits of less than 5 seconds, use a [Loading Indicator](/docs/components/loa
 
 ```svelte
 <script lang="ts">
-	import { Progress } from '#lib/components/ui/progress/index.js';
+  import { Progress } from '#lib/components/ui/progress/index.js';
 </script>
 
 <Progress value={33} aria-label="Download" />
@@ -48,14 +48,14 @@ Lines are flat by default. Use `wavy` for a moving wave, and `thick` for 8px lin
 
 ```svelte run
 <script lang="ts">
-	import { Progress } from '#lib/components/ui/progress/index.js';
+  import { Progress } from '#lib/components/ui/progress/index.js';
 </script>
 
 <div class="flex w-full max-w-sm flex-col gap-8">
-	<Progress value={60} aria-label="Flat" />
-	<Progress value={60} wavy aria-label="Wavy" />
-	<Progress value={60} thick aria-label="Thick" />
-	<Progress value={60} wavy thick aria-label="Wavy and thick" />
+  <Progress value={60} aria-label="Flat" />
+  <Progress value={60} wavy aria-label="Wavy" />
+  <Progress value={60} thick aria-label="Thick" />
+  <Progress value={60} wavy thick aria-label="Wavy and thick" />
 </div>
 ```
 
@@ -63,14 +63,14 @@ Lines are flat by default. Use `wavy` for a moving wave, and `thick` for 8px lin
 
 ```svelte run
 <script lang="ts">
-	import { Progress } from '#lib/components/ui/progress/index.js';
+  import { Progress } from '#lib/components/ui/progress/index.js';
 </script>
 
 <div class="flex flex-wrap items-center justify-center gap-8">
-	<Progress variant="circular" value={60} aria-label="Flat" />
-	<Progress variant="circular" value={60} wavy aria-label="Wavy" />
-	<Progress variant="circular" value={60} thick aria-label="Thick" />
-	<Progress variant="circular" value={60} wavy thick aria-label="Wavy and thick" />
+  <Progress variant="circular" value={60} aria-label="Flat" />
+  <Progress variant="circular" value={60} wavy aria-label="Wavy" />
+  <Progress variant="circular" value={60} thick aria-label="Thick" />
+  <Progress variant="circular" value={60} wavy thick aria-label="Wavy and thick" />
 </div>
 ```
 
@@ -80,16 +80,16 @@ Leave out `value` when the progress is unknown.
 
 ```svelte run
 <script lang="ts">
-	import { Progress } from '#lib/components/ui/progress/index.js';
+  import { Progress } from '#lib/components/ui/progress/index.js';
 </script>
 
 <div class="flex w-full max-w-sm flex-col items-center gap-8">
-	<Progress aria-label="Loading" />
-	<Progress wavy aria-label="Loading" />
-	<div class="flex items-center gap-8">
-		<Progress variant="circular" aria-label="Loading" />
-		<Progress variant="circular" wavy aria-label="Loading" />
-	</div>
+  <Progress aria-label="Loading" />
+  <Progress wavy aria-label="Loading" />
+  <div class="flex items-center gap-8">
+    <Progress variant="circular" aria-label="Loading" />
+    <Progress variant="circular" wavy aria-label="Loading" />
+  </div>
 </div>
 ```
 
@@ -99,16 +99,16 @@ Use a [Field](/docs/components/field) to add a label.
 
 ```svelte run
 <script lang="ts">
-	import * as Field from '#lib/components/ui/field/index.js';
-	import { Progress } from '#lib/components/ui/progress/index.js';
+  import * as Field from '#lib/components/ui/field/index.js';
+  import { Progress } from '#lib/components/ui/progress/index.js';
 </script>
 
 <Field.Field class="w-full max-w-sm">
-	<Field.Label id="upload-label" class="justify-between">
-		Uploading 12 photos
-		<span class="text-on-surface-variant">66%</span>
-	</Field.Label>
-	<Progress value={66} aria-labelledby="upload-label" />
+  <Field.Label id="upload-label" class="justify-between">
+    Uploading 12 photos
+    <span class="text-on-surface-variant">66%</span>
+  </Field.Label>
+  <Progress value={66} aria-labelledby="upload-label" />
 </Field.Field>
 ```
 
@@ -118,15 +118,15 @@ Drag the slider to see the wave appear and flatten near both ends.
 
 ```svelte run
 <script lang="ts">
-	import { Progress } from '#lib/components/ui/progress/index.js';
-	import { Slider } from '#lib/components/ui/slider/index.js';
+  import { Progress } from '#lib/components/ui/progress/index.js';
+  import { Slider } from '#lib/components/ui/slider/index.js';
 
-	let value = $state(50);
+  let value = $state(50);
 </script>
 
 <div class="flex w-full max-w-sm flex-col items-center gap-8">
-	<Progress variant="circular" {value} wavy aria-label="Circular" />
-	<Progress {value} wavy aria-label="Linear" />
-	<Slider type="single" bind:value max={100} step={1} aria-label="Progress" />
+  <Progress variant="circular" {value} wavy aria-label="Circular" />
+  <Progress {value} wavy aria-label="Linear" />
+  <Slider type="single" bind:value max={100} step={1} aria-label="Progress" />
 </div>
 ```

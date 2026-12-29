@@ -12,24 +12,24 @@ material: https://m3.material.io/components/dialogs/overview
 
 ```svelte run
 <script lang="ts">
-	import * as AlertDialog from '#lib/components/ui/alert-dialog/index.js';
-	import { buttonVariants } from '#lib/components/ui/button/index.js';
+  import * as AlertDialog from '#lib/components/ui/alert-dialog/index.js';
+  import { buttonVariants } from '#lib/components/ui/button/index.js';
 </script>
 
 <AlertDialog.Root>
-	<AlertDialog.Trigger class={buttonVariants({ variant: 'tonal' })}>
-		Discard draft
-	</AlertDialog.Trigger>
-	<AlertDialog.Content>
-		<AlertDialog.Header>
-			<AlertDialog.Title>Discard draft?</AlertDialog.Title>
-			<AlertDialog.Description>You will lose the changes you made today.</AlertDialog.Description>
-		</AlertDialog.Header>
-		<AlertDialog.Footer>
-			<AlertDialog.Cancel>Cancel</AlertDialog.Cancel>
-			<AlertDialog.Action>Discard</AlertDialog.Action>
-		</AlertDialog.Footer>
-	</AlertDialog.Content>
+  <AlertDialog.Trigger class={buttonVariants({ variant: 'tonal' })}>
+    Discard draft
+  </AlertDialog.Trigger>
+  <AlertDialog.Content>
+    <AlertDialog.Header>
+      <AlertDialog.Title>Discard draft?</AlertDialog.Title>
+      <AlertDialog.Description>You will lose the changes you made today.</AlertDialog.Description>
+    </AlertDialog.Header>
+    <AlertDialog.Footer>
+      <AlertDialog.Cancel>Cancel</AlertDialog.Cancel>
+      <AlertDialog.Action>Discard</AlertDialog.Action>
+    </AlertDialog.Footer>
+  </AlertDialog.Content>
 </AlertDialog.Root>
 ```
 
@@ -43,21 +43,21 @@ Unlike a [Dialog](/docs/components/dialog), it doesn't close when people click o
 
 ```svelte
 <script lang="ts">
-	import * as AlertDialog from '#lib/components/ui/alert-dialog/index.js';
+  import * as AlertDialog from '#lib/components/ui/alert-dialog/index.js';
 </script>
 
 <AlertDialog.Root>
-	<AlertDialog.Trigger>Open</AlertDialog.Trigger>
-	<AlertDialog.Content>
-		<AlertDialog.Header>
-			<AlertDialog.Title>Are you sure?</AlertDialog.Title>
-			<AlertDialog.Description>You can't undo this action.</AlertDialog.Description>
-		</AlertDialog.Header>
-		<AlertDialog.Footer>
-			<AlertDialog.Cancel>Cancel</AlertDialog.Cancel>
-			<AlertDialog.Action>Continue</AlertDialog.Action>
-		</AlertDialog.Footer>
-	</AlertDialog.Content>
+  <AlertDialog.Trigger>Open</AlertDialog.Trigger>
+  <AlertDialog.Content>
+    <AlertDialog.Header>
+      <AlertDialog.Title>Are you sure?</AlertDialog.Title>
+      <AlertDialog.Description>You can't undo this action.</AlertDialog.Description>
+    </AlertDialog.Header>
+    <AlertDialog.Footer>
+      <AlertDialog.Cancel>Cancel</AlertDialog.Cancel>
+      <AlertDialog.Action>Continue</AlertDialog.Action>
+    </AlertDialog.Footer>
+  </AlertDialog.Content>
 </AlertDialog.Root>
 ```
 
@@ -69,29 +69,29 @@ Use `AlertDialog.Media` to show an icon above the title.
 
 ```svelte run
 <script lang="ts">
-	import restartIcon from '@material-symbols/svg-600/rounded/restart_alt.svg?raw';
-	import * as AlertDialog from '#lib/components/ui/alert-dialog/index.js';
-	import { buttonVariants } from '#lib/components/ui/button/index.js';
-	import { Icon } from '#lib/components/ui/icon/index.js';
+  import restartIcon from '@material-symbols/svg-600/rounded/restart_alt.svg?raw';
+  import * as AlertDialog from '#lib/components/ui/alert-dialog/index.js';
+  import { buttonVariants } from '#lib/components/ui/button/index.js';
+  import { Icon } from '#lib/components/ui/icon/index.js';
 </script>
 
 <AlertDialog.Root>
-	<AlertDialog.Trigger class={buttonVariants({ variant: 'tonal' })}>
-		Reset settings
-	</AlertDialog.Trigger>
-	<AlertDialog.Content class="sm:max-w-80">
-		<AlertDialog.Header>
-			<AlertDialog.Media><Icon icon={restartIcon} /></AlertDialog.Media>
-			<AlertDialog.Title>Reset settings?</AlertDialog.Title>
-			<AlertDialog.Description>
-				This will reset your app preferences to their default values. Your files stay as they are.
-			</AlertDialog.Description>
-		</AlertDialog.Header>
-		<AlertDialog.Footer>
-			<AlertDialog.Cancel>Cancel</AlertDialog.Cancel>
-			<AlertDialog.Action>Reset</AlertDialog.Action>
-		</AlertDialog.Footer>
-	</AlertDialog.Content>
+  <AlertDialog.Trigger class={buttonVariants({ variant: 'tonal' })}>
+    Reset settings
+  </AlertDialog.Trigger>
+  <AlertDialog.Content class="sm:max-w-80">
+    <AlertDialog.Header>
+      <AlertDialog.Media><Icon icon={restartIcon} /></AlertDialog.Media>
+      <AlertDialog.Title>Reset settings?</AlertDialog.Title>
+      <AlertDialog.Description>
+        This will reset your app preferences to their default values. Your files stay as they are.
+      </AlertDialog.Description>
+    </AlertDialog.Header>
+    <AlertDialog.Footer>
+      <AlertDialog.Cancel>Cancel</AlertDialog.Cancel>
+      <AlertDialog.Action>Reset</AlertDialog.Action>
+    </AlertDialog.Footer>
+  </AlertDialog.Content>
 </AlertDialog.Root>
 ```
 
@@ -101,27 +101,27 @@ Use `AlertDialog.Media` to show an icon above the title.
 
 ```svelte run
 <script lang="ts">
-	import deleteIcon from '@material-symbols/svg-600/rounded/delete.svg?raw';
-	import * as AlertDialog from '#lib/components/ui/alert-dialog/index.js';
-	import { buttonVariants } from '#lib/components/ui/button/index.js';
-	import { Icon } from '#lib/components/ui/icon/index.js';
+  import deleteIcon from '@material-symbols/svg-600/rounded/delete.svg?raw';
+  import * as AlertDialog from '#lib/components/ui/alert-dialog/index.js';
+  import { buttonVariants } from '#lib/components/ui/button/index.js';
+  import { Icon } from '#lib/components/ui/icon/index.js';
 </script>
 
 <AlertDialog.Root>
-	<AlertDialog.Trigger class={buttonVariants({ variant: 'error' })}>
-		<Icon icon={deleteIcon} /> Delete album
-	</AlertDialog.Trigger>
-	<AlertDialog.Content class="sm:max-w-90">
-		<AlertDialog.Header>
-			<AlertDialog.Title>Delete this album?</AlertDialog.Title>
-			<AlertDialog.Description>
-				The 214 photos in it stay in your library. You can't undo this.
-			</AlertDialog.Description>
-		</AlertDialog.Header>
-		<AlertDialog.Footer>
-			<AlertDialog.Cancel>Cancel</AlertDialog.Cancel>
-			<AlertDialog.Action variant="error">Delete</AlertDialog.Action>
-		</AlertDialog.Footer>
-	</AlertDialog.Content>
+  <AlertDialog.Trigger class={buttonVariants({ variant: 'error' })}>
+    <Icon icon={deleteIcon} /> Delete album
+  </AlertDialog.Trigger>
+  <AlertDialog.Content class="sm:max-w-90">
+    <AlertDialog.Header>
+      <AlertDialog.Title>Delete this album?</AlertDialog.Title>
+      <AlertDialog.Description>
+        The 214 photos in it stay in your library. You can't undo this.
+      </AlertDialog.Description>
+    </AlertDialog.Header>
+    <AlertDialog.Footer>
+      <AlertDialog.Cancel>Cancel</AlertDialog.Cancel>
+      <AlertDialog.Action variant="error">Delete</AlertDialog.Action>
+    </AlertDialog.Footer>
+  </AlertDialog.Content>
 </AlertDialog.Root>
 ```

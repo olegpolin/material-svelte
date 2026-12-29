@@ -17,14 +17,14 @@ Menus, sliders and other components based on Bits UI do not read the direction o
 
 ```svelte title="src/routes/+layout.svelte"
 <script lang="ts">
-	import './layout.css';
-	import { BitsConfig } from 'bits-ui';
+  import './layout.css';
+  import { BitsConfig } from 'bits-ui';
 
-	let { children } = $props();
+  let { children } = $props();
 </script>
 
 <BitsConfig dir="rtl">
-	{@render children()}
+  {@render children()}
 </BitsConfig>
 ```
 
