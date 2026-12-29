@@ -3,6 +3,6 @@
 		"svelte.svelte-vscode",
 		"bradlc.vscode-tailwindcss",
 		"mdsvex.vscode-pfm",
-		"esbenp.prettier-vscode"
+		"oxc.oxc-vscode"
 	]
 }

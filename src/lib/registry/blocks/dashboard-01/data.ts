@@ -20,7 +20,7 @@ export const projects: Project[] = [
 ];
 
 /** Visitors on desktop and mobile, one pair for each day since April 1. */
-// prettier-ignore
+// oxfmt-ignore
 const days = [
 	[222, 150], [97, 180], [167, 120], [242, 260], [373, 290], [301, 340], [245, 180], [409, 320], [59, 110], [261, 190],
 	[327, 350], [292, 210], [342, 380], [137, 220], [120, 170], [138, 190], [446, 360], [364, 410], [243, 180], [89, 150],
