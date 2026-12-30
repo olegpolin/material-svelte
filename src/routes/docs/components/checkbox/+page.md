@@ -36,7 +36,7 @@ material: https://m3.material.io/components/checkbox/overview
 <Checkbox />
 ```
 
-## Checked State
+## Checked state
 
 Use `checked` and `indeterminate` to control the checkbox. Both can be bound.
 
@@ -87,10 +87,12 @@ Use `Field.Content` and `Field.Description` to add supporting text.
 </script>
 
 <Field.Field orientation="horizontal" class="max-w-sm">
-  <Checkbox id="share" checked />
+  <Checkbox id="share" aria-describedby="share-description" checked />
   <Field.Content>
     <Field.Label for="share">Share usage data</Field.Label>
-    <Field.Description>Help improve the app by sending anonymous statistics.</Field.Description>
+    <Field.Description id="share-description">
+      Help improve the app by sending anonymous statistics.
+    </Field.Description>
   </Field.Content>
 </Field.Field>
 ```

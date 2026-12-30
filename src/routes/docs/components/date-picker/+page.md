@@ -36,13 +36,16 @@ material: https://m3.material.io/components/date-pickers/overview
 
   function parse() {
     const [month, day, year] = text.split('/').map(Number);
-    if (year > 999 && month && day) placeholder = value = new CalendarDate(year, month, day);
+    const date = year > 999 && month && day ? new CalendarDate(year, month, day) : undefined;
+    // Dates that do not exist are moved to the nearest one that does.
+    if (date?.month === month && date.day === day) placeholder = value = date;
+    else if (!text) value = undefined;
   }
 </script>
 
 <Field.Field bind:ref={field} class="w-90 max-w-full">
   <InputGroup.Root>
-    <InputGroup.Input label="Date" placeholder="MM/DD/YYYY" bind:value={text} oninput={parse} />
+    <InputGroup.Input label="Date" placeholder="MM/DD/YYYY" bind:value={text} onchange={parse} />
     <InputGroup.Addon align="inline-end">
       <Popover.Root bind:open>
         <Popover.Trigger>
@@ -366,7 +369,7 @@ Put a time field next to the date.
           label="Date"
           readonly
           value={value ? formatter.format(value.toDate(getLocalTimeZone())) : ''}
-          class="flex-3 cursor-pointer *:cursor-pointer"
+          class="flex-1 cursor-pointer *:cursor-pointer"
         />
       {/snippet}
     </Popover.Trigger>
@@ -377,6 +380,6 @@ Put a time field next to the date.
       <Calendar type="single" bind:value onValueChange={() => (open = false)} />
     </Popover.Content>
   </Popover.Root>
-  <Input type="time" label="Time" value="10:30" class="flex-2" />
+  <Input type="time" label="Time" value="10:30" class="flex-1" />
 </div>
 ```

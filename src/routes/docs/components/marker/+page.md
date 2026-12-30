@@ -60,7 +60,7 @@ description: Displays an inline status, system note, bordered row, or labeled se
 </Marker.Root>
 ```
 
-## Variants
+## Variant
 
 Set `variant` to `default`, `separator` or `border`.
 

@@ -32,6 +32,12 @@ material: https://m3.material.io/styles/icons/overview
 
 <InstallCommand name="icon" />
 
+Also add the icons:
+
+```
+npm install -D @material-symbols/svg-600
+```
+
 ## Usage
 
 ```svelte

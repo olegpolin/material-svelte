@@ -67,7 +67,7 @@ A bubble is only the message surface. Put avatars, names, times and actions in [
 </Bubble.Root>
 ```
 
-## Variants
+## Variant
 
 Set `variant` to `filled` (default), `tonal`, `surface`, `outlined`, `text` or `error`. A bubble is as wide as its content, up to 80% of the row. A `text` bubble can use the whole row.
 
@@ -147,7 +147,7 @@ Wrap bubbles from the same sender in `Bubble.Group`. The corners between them be
     </Bubble.Root>
     <Bubble.Root align="end">
       <Bubble.Content>Find the bug and fix it.</Bubble.Content>
-      <Bubble.Reactions aria-label="Reactions: eyes" align="start">
+      <Bubble.Reactions role="img" aria-label="Reactions: eyes" align="start">
         <span>👀</span>
       </Bubble.Reactions>
     </Bubble.Root>

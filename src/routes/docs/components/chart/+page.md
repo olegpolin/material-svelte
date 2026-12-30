@@ -456,5 +456,7 @@ Use `labelKey` and `nameKey` to take the label and the names from another key of
 | `hideLabel`      | `boolean`                    | Hides the label.                             |
 | `hideIndicator`  | `boolean`                    | Hides the indicator.                         |
 | `label`          | `string`                     | A custom label.                              |
+| `labelClassName` | `string`                     | Classes for the label.                       |
+| `color`          | `string`                     | One color for all indicators.                |
 | `labelFormatter` | `(value, payload) => string` | Formats the label.                           |
 | `formatter`      | `Snippet`                    | Renders each row of the tooltip.             |

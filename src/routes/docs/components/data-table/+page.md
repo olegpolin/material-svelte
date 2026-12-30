@@ -73,7 +73,7 @@ doc: https://tanstack.com/table/latest/docs/framework/svelte/quick-start
     sortFns: { alphanumeric: sortFn_alphanumeric, basic: sortFn_basic, text: sortFn_text },
   });
 
-  type PaymentColumn = Column<typeof features, Payment, unknown>;
+  type PaymentColumn = Pick<Column<typeof features, Payment>, 'getIsSorted' | 'toggleSorting'>;
   type PaymentRow = Row<typeof features, Payment>;
 
   const columnHelper = createColumnHelper<typeof features, Payment>();
@@ -130,7 +130,7 @@ doc: https://tanstack.com/table/latest/docs/framework/svelte/quick-start
   <Button
     variant="text"
     size="xs"
-    class="-ms-3"
+    class="-ms-3 text-on-surface-variant"
     onclick={() => column.toggleSorting(sorted === 'asc')}
   >
     {label}
@@ -292,7 +292,7 @@ const table = createTable({
 });
 ```
 
-Then loop over the header groups and rows, and render each cell with `FlexRender`.
+Then loop over the rows and render each cell with `FlexRender`. Do the same with `table.getHeaderGroups()` for the headers.
 
 ```svelte
 {#each table.getRowModel().rows as row (row.id)}

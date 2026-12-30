@@ -1,7 +1,7 @@
 ---
 title: Resizable
 description: Accessible resizable panel groups and layouts with keyboard support.
-material: https://m3.material.io/foundations/layout/canonical-layouts/overview
+material: https://m3.material.io/foundations/layout/canonical-layouts
 doc: https://www.paneforge.com
 api: https://www.paneforge.com/docs/components/pane-group
 ---

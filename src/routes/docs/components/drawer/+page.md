@@ -102,7 +102,7 @@ Use the `direction` prop to set the side of the drawer. The default is `bottom`.
           Thirty minutes a day is a good start. You can change your goal at any time.
         </p>
         <Drawer.Footer>
-          <Button>Save</Button>
+          <Drawer.Close class={buttonVariants()}>Save</Drawer.Close>
           <Drawer.Close class={buttonVariants({ variant: 'outlined' })}>Cancel</Drawer.Close>
         </Drawer.Footer>
       </Drawer.Content>
@@ -221,7 +221,7 @@ Combine a drawer and a [Dialog](/docs/components/dialog) to show the drawer only
   import * as Dialog from '#lib/components/ui/dialog/index.js';
   import * as Drawer from '#lib/components/ui/drawer/index.js';
   import { Input } from '#lib/components/ui/input/index.js';
-  import { IsMobile } from '#lib/registry/hooks/is-mobile.svelte.js';
+  import { IsMobile } from '#lib/hooks/is-mobile.svelte.js';
 
   const isMobile = new IsMobile();
   let open = $state(false);

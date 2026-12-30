@@ -109,7 +109,7 @@ When the bar is 600 pixels or wider, the icon moves beside the label and the ite
   let active = $state('Home');
 </script>
 
-<div class="no-scrollbar w-full overflow-x-auto">
+<div class="w-full overflow-x-auto">
   <NavigationBar.Root class="min-w-150">
     {#each items as { label, ...item } (label)}
       <NavigationBar.Item {...item} isActive={active === label} onclick={() => (active = label)}>

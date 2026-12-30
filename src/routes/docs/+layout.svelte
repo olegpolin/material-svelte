@@ -28,7 +28,7 @@
       {/each}
     {/each}
   </nav>
-  <div class="min-w-0 flex-1 rounded-t-3xl bg-surface lg:mb-4 lg:rounded-3xl">
+  <div id="main" class="min-w-0 flex-1 rounded-t-3xl bg-surface lg:mb-4 lg:rounded-3xl">
     {@render children()}
   </div>
 </div>

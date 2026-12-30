@@ -40,8 +40,9 @@ material: https://m3.material.io/components/tooltips/overview
 
 Add `Tooltip.Provider` once to your root layout. It makes sure that only one tooltip is open at a time.
 
-```svelte
+```svelte title="src/routes/+layout.svelte"
 <script lang="ts">
+  import './layout.css';
   import * as Tooltip from '#lib/components/ui/tooltip/index.js';
 
   let { children } = $props();

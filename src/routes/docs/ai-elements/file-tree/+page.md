@@ -96,19 +96,19 @@ Render the nodes with a snippet that calls itself for each folder.
 
 ```svelte
 {#snippet tree(node: Node)}
-	{#if node.children}
-		<Collapsible.Root open>
-			<Collapsible.Trigger>{node.name}</Collapsible.Trigger>
-			<Collapsible.Content class="ps-6">
-				{#each node.children as child (child.path)}
-					{@render tree(child)}
-				{/each}
-			</Collapsible.Content>
-		</Collapsible.Root>
-	{:else}
-		<Item.Root size="xs" selected={node.path === selected} onclick={() => (selected = node.path)}>
-			{node.name}
-		</Item.Root>
-	{/if}
+  {#if node.children}
+    <Collapsible.Root open>
+      <Collapsible.Trigger>{node.name}</Collapsible.Trigger>
+      <Collapsible.Content class="ps-6">
+        {#each node.children as child (child.path)}
+          {@render tree(child)}
+        {/each}
+      </Collapsible.Content>
+    </Collapsible.Root>
+  {:else}
+    <Item.Root size="xs" selected={node.path === selected} onclick={() => (selected = node.path)}>
+      {node.name}
+    </Item.Root>
+  {/if}
 {/snippet}
 ```

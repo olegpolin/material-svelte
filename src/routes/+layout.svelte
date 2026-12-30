@@ -12,6 +12,8 @@
   import type { LayoutProps } from './$types';
 
   let { children }: LayoutProps = $props();
+
+  const docs = $derived(page.url.pathname.startsWith('/docs'));
 </script>
 
 <svelte:head>
@@ -33,10 +35,11 @@
   <div class="flex min-h-svh flex-col bg-surface-container">
     <Button href="#main" class="fixed top-3 left-4 z-50 not-focus:sr-only">Skip to content</Button>
     <SiteHeader />
-    <main id="main" class="flex flex-1 flex-col">
+    <!-- In the docs, the main content comes after the navigation. -->
+    <main id={docs ? undefined : 'main'} class="flex flex-1 flex-col">
       {@render children()}
     </main>
-    {#if !page.url.pathname.startsWith('/docs')}
+    {#if !docs}
       <SiteFooter />
     {/if}
   </div>

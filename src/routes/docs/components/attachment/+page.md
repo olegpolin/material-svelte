@@ -271,7 +271,7 @@ Set `state` to `idle`, `uploading`, `processing`, `error` or `done` (default). T
 </div>
 ```
 
-## Sizes
+## Size
 
 Set `size` to `md` (default), `sm` or `xs`.
 

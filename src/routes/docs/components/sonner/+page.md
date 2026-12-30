@@ -35,8 +35,9 @@ Toasts follow the snackbar guidelines, so only one shows at a time. It is built 
 
 Add the `Toaster` component once, in your root layout.
 
-```svelte
+```svelte title="src/routes/+layout.svelte"
 <script lang="ts">
+  import './layout.css';
   import { Toaster } from '#lib/components/ui/sonner/index.js';
 
   let { children } = $props();

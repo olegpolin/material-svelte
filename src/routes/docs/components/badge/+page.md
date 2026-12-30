@@ -14,7 +14,7 @@ material: https://m3.material.io/components/badges/overview
 </script>
 
 <div class="flex flex-wrap items-center justify-center gap-3">
-  <Badge aria-label="New messages" />
+  <Badge role="img" aria-label="New messages" />
   <Badge>3</Badge>
   <Badge>999+</Badge>
   <Badge variant="filled">Filled</Badge>

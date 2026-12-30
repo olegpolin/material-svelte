@@ -37,6 +37,10 @@ api: https://www.embla-carousel.com/docs/v8/api
       </Carousel.Item>
     {/each}
   </Carousel.Content>
+  <div class="mt-4 flex justify-end gap-2">
+    <Carousel.Previous class="relative inset-auto" />
+    <Carousel.Next class="relative inset-auto" />
+  </div>
 </Carousel.Root>
 ```
 
@@ -101,6 +105,10 @@ Items are clipped, so their content does not reflow. Use the `--carousel-mask` v
       </Carousel.Item>
     {/each}
   </Carousel.Content>
+  <div class="mt-4 flex justify-end gap-2">
+    <Carousel.Previous class="relative inset-auto" />
+    <Carousel.Next class="relative inset-auto" />
+  </div>
 </Carousel.Root>
 ```
 
@@ -132,6 +140,10 @@ Set `layout="hero"` to put the focus on one large item next to a small one.
       </Carousel.Item>
     {/each}
   </Carousel.Content>
+  <div class="mt-4 flex justify-end gap-2">
+    <Carousel.Previous class="relative inset-auto" />
+    <Carousel.Next class="relative inset-auto" />
+  </div>
 </Carousel.Root>
 ```
 
@@ -162,6 +174,10 @@ Use `layout="centered-hero"` to show a small item on both sides.
       </Carousel.Item>
     {/each}
   </Carousel.Content>
+  <div class="mt-4 flex justify-end gap-2">
+    <Carousel.Previous class="relative inset-auto" />
+    <Carousel.Next class="relative inset-auto" />
+  </div>
 </Carousel.Root>
 ```
 
@@ -195,6 +211,10 @@ By default, all items have the same size and scroll past the edge. Set the size 
       </Carousel.Item>
     {/each}
   </Carousel.Content>
+  <div class="mt-4 flex justify-end gap-2">
+    <Carousel.Previous class="relative inset-auto" />
+    <Carousel.Next class="relative inset-auto" />
+  </div>
 </Carousel.Root>
 ```
 
@@ -286,7 +306,11 @@ Use `setApi` to get the Embla API, for example to show the current slide.
 
 ## Plugins
 
-Use `plugins` to add [Embla plugins](https://www.embla-carousel.com/docs/v8/plugins), for example to play the slides automatically.
+Use `plugins` to add [Embla plugins](https://www.embla-carousel.com/docs/v8/plugins), for example to play the slides automatically:
+
+```
+npm install embla-carousel-autoplay
+```
 
 ```svelte
 <script lang="ts">

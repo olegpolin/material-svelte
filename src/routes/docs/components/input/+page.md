@@ -79,7 +79,7 @@ Use `Field.Description` for the supporting text.
 </Field.Field>
 ```
 
-## Field Group
+## Field group
 
 ```svelte run
 <script lang="ts">

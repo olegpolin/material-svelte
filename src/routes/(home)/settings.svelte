@@ -1,6 +1,6 @@
 <script lang="ts">
   import bluetoothIcon from '@material-symbols/svg-600/rounded/bluetooth.svg?raw';
-  import darkModeIcon from '@material-symbols/svg-600/rounded/bedtime.svg?raw';
+  import bedtimeIcon from '@material-symbols/svg-600/rounded/bedtime.svg?raw';
   import wifiIcon from '@material-symbols/svg-600/rounded/wifi.svg?raw';
   import { Icon } from '#lib/components/ui/icon/index.js';
   import { Switch } from '#lib/components/ui/switch/index.js';
@@ -8,7 +8,7 @@
   const settings = $state([
     { label: 'Wi-Fi', icon: wifiIcon, enabled: true },
     { label: 'Bluetooth', icon: bluetoothIcon, enabled: false },
-    { label: 'Bedtime mode', icon: darkModeIcon, enabled: true },
+    { label: 'Bedtime mode', icon: bedtimeIcon, enabled: true },
   ]);
 </script>
 

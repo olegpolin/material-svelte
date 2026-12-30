@@ -155,7 +155,7 @@ Use `variant="full-screen"` for tasks with several steps or fields. The dialog f
 
 ```svelte run
 <script lang="ts">
-  import { Button, buttonVariants } from '#lib/components/ui/button/index.js';
+  import { buttonVariants } from '#lib/components/ui/button/index.js';
   import * as Dialog from '#lib/components/ui/dialog/index.js';
   import { Input } from '#lib/components/ui/input/index.js';
   import { Textarea } from '#lib/components/ui/textarea/index.js';
@@ -177,7 +177,7 @@ Use `variant="full-screen"` for tasks with several steps or fields. The dialog f
       <Textarea label="Description" />
     </div>
     <Dialog.Footer>
-      <Button>Save</Button>
+      <Dialog.Close class={buttonVariants()}>Save</Dialog.Close>
     </Dialog.Footer>
   </Dialog.Content>
 </Dialog.Root>

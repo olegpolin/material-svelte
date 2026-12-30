@@ -14,7 +14,7 @@ material: https://m3.material.io/styles/typography/overview
 </div>
 ```
 
-The type scale and the `typeset` class are part of the theme that you add during the [installation](/docs/installation).
+The type scale is part of the theme that you add during the [installation](/docs/installation).
 
 ## Type scale
 
@@ -75,7 +75,7 @@ When you change the style at a breakpoint, repeat the emphasis.
 
 ## Article
 
-Use the `typeset` class for articles and other content that you do not style yourself, such as Markdown. It styles the headings, lists, links, quotes, code and tables inside.
+Use the `typeset` class for articles and other content that you do not style yourself, such as Markdown. It styles the headings, lists, links, quotes, code and tables inside. It is not part of the theme: save [typeset.css](https://github.com/olegpolin/material-svelte/blob/main/src/routes/typeset.css) next to your `layout.css` and import it there.
 
 ```svelte
 <article class="typeset">

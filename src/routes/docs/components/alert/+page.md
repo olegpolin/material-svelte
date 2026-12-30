@@ -45,7 +45,7 @@ Material has no alert component, so this one follows the colors and shape of its
 </Alert.Root>
 ```
 
-## Variants
+## Variant
 
 Use `filled`, `tonal`, `outlined` or `error`. The default is `filled`.
 

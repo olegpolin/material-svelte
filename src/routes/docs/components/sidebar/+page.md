@@ -136,11 +136,10 @@ The sidebar is 280 pixels wide, or 80 pixels when it is collapsed to icons. Chan
 ## Sidebar
 
 - `side` (`left`, `right`): The side of the sidebar.
-
-On phones the sidebar opens as a drawer with the same classes, so prefix classes for its position or height with `md:`.
-
 - `variant` (`sidebar`, `floating`, `inset`): The look of the sidebar.
 - `collapsible` (`offcanvas`, `icon`, `none`): Slides away, collapses to icons, or stays open.
+
+On phones the sidebar opens as a sheet with the same classes, so prefix classes for its position or height with `md:`.
 
 ### Floating
 

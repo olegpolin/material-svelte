@@ -14,9 +14,11 @@ material: https://m3.material.io/components/dialogs/overview
 <script lang="ts">
   import * as AlertDialog from '#lib/components/ui/alert-dialog/index.js';
   import { buttonVariants } from '#lib/components/ui/button/index.js';
+
+  let open = $state(false);
 </script>
 
-<AlertDialog.Root>
+<AlertDialog.Root bind:open>
   <AlertDialog.Trigger class={buttonVariants({ variant: 'tonal' })}>
     Discard draft
   </AlertDialog.Trigger>
@@ -27,7 +29,7 @@ material: https://m3.material.io/components/dialogs/overview
     </AlertDialog.Header>
     <AlertDialog.Footer>
       <AlertDialog.Cancel>Cancel</AlertDialog.Cancel>
-      <AlertDialog.Action>Discard</AlertDialog.Action>
+      <AlertDialog.Action onclick={() => (open = false)}>Discard</AlertDialog.Action>
     </AlertDialog.Footer>
   </AlertDialog.Content>
 </AlertDialog.Root>
@@ -44,9 +46,11 @@ Unlike a [Dialog](/docs/components/dialog), it doesn't close when people click o
 ```svelte
 <script lang="ts">
   import * as AlertDialog from '#lib/components/ui/alert-dialog/index.js';
+
+  let open = $state(false);
 </script>
 
-<AlertDialog.Root>
+<AlertDialog.Root bind:open>
   <AlertDialog.Trigger>Open</AlertDialog.Trigger>
   <AlertDialog.Content>
     <AlertDialog.Header>
@@ -55,11 +59,13 @@ Unlike a [Dialog](/docs/components/dialog), it doesn't close when people click o
     </AlertDialog.Header>
     <AlertDialog.Footer>
       <AlertDialog.Cancel>Cancel</AlertDialog.Cancel>
-      <AlertDialog.Action>Continue</AlertDialog.Action>
+      <AlertDialog.Action onclick={() => (open = false)}>Continue</AlertDialog.Action>
     </AlertDialog.Footer>
   </AlertDialog.Content>
 </AlertDialog.Root>
 ```
+
+`AlertDialog.Action` does not close the dialog, so that you can wait until the action is done. Bind `open` and set it to `false`.
 
 The dialog is as wide as its content, from 280px to 560px.
 
@@ -73,13 +79,15 @@ Use `AlertDialog.Media` to show an icon above the title.
   import * as AlertDialog from '#lib/components/ui/alert-dialog/index.js';
   import { buttonVariants } from '#lib/components/ui/button/index.js';
   import { Icon } from '#lib/components/ui/icon/index.js';
+
+  let open = $state(false);
 </script>
 
-<AlertDialog.Root>
+<AlertDialog.Root bind:open>
   <AlertDialog.Trigger class={buttonVariants({ variant: 'tonal' })}>
     Reset settings
   </AlertDialog.Trigger>
-  <AlertDialog.Content class="sm:max-w-80">
+  <AlertDialog.Content size="sm">
     <AlertDialog.Header>
       <AlertDialog.Media><Icon icon={restartIcon} /></AlertDialog.Media>
       <AlertDialog.Title>Reset settings?</AlertDialog.Title>
@@ -89,7 +97,7 @@ Use `AlertDialog.Media` to show an icon above the title.
     </AlertDialog.Header>
     <AlertDialog.Footer>
       <AlertDialog.Cancel>Cancel</AlertDialog.Cancel>
-      <AlertDialog.Action>Reset</AlertDialog.Action>
+      <AlertDialog.Action onclick={() => (open = false)}>Reset</AlertDialog.Action>
     </AlertDialog.Footer>
   </AlertDialog.Content>
 </AlertDialog.Root>
@@ -105,9 +113,11 @@ Use `AlertDialog.Media` to show an icon above the title.
   import * as AlertDialog from '#lib/components/ui/alert-dialog/index.js';
   import { buttonVariants } from '#lib/components/ui/button/index.js';
   import { Icon } from '#lib/components/ui/icon/index.js';
+
+  let open = $state(false);
 </script>
 
-<AlertDialog.Root>
+<AlertDialog.Root bind:open>
   <AlertDialog.Trigger class={buttonVariants({ variant: 'error' })}>
     <Icon icon={deleteIcon} /> Delete album
   </AlertDialog.Trigger>
@@ -120,7 +130,7 @@ Use `AlertDialog.Media` to show an icon above the title.
     </AlertDialog.Header>
     <AlertDialog.Footer>
       <AlertDialog.Cancel>Cancel</AlertDialog.Cancel>
-      <AlertDialog.Action variant="error">Delete</AlertDialog.Action>
+      <AlertDialog.Action variant="error" onclick={() => (open = false)}>Delete</AlertDialog.Action>
     </AlertDialog.Footer>
   </AlertDialog.Content>
 </AlertDialog.Root>

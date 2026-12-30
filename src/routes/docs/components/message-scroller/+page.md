@@ -990,7 +990,7 @@ Animate the message, not the `Item`, and use only transforms and opacity. The si
 
 ## Commands
 
-`useMessageScroller` returns `scrollToMessage`, `scrollToStart` and `scrollToEnd`. Call it inside the provider: in a component you place there, or with `{@const}` as below.
+`useMessageScroller` returns `scrollToMessage`, `scrollToStart` and `scrollToEnd`. Call it inside the provider: in a component you place there, or with a `{const}` tag as below.
 
 ```svelte run
 <script lang="ts">
@@ -1047,7 +1047,7 @@ Animate the message, not the `Item`, and use only transforms and opacity. The si
               </Button>
             {/snippet}
           </DropdownMenu.Trigger>
-          <DropdownMenu.Content align="end" class="w-72">
+          <DropdownMenu.Content align="end">
             {#each messages.filter((message) => message.role === 'user') as message (message.id)}
               <DropdownMenu.Item
                 onSelect={() =>

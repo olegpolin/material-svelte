@@ -10,7 +10,7 @@ material: https://m3.material.io/styles/shape/overview-principles
 
 ```svelte run
 <script lang="ts">
-  import * as shapes from '#lib/registry/lib/shapes.js';
+  import * as shapes from '#lib/shapes.js';
 </script>
 
 <div class="grid grid-cols-5 gap-4 sm:grid-cols-7 sm:gap-6">
@@ -30,7 +30,7 @@ Each shape is a value for `clip-path`. Import only the ones you use:
 
 ```svelte
 <script lang="ts">
-  import { cookie9Sided } from '#lib/registry/lib/shapes.js';
+  import { cookie9Sided } from '#lib/shapes.js';
 </script>
 
 <img src="/photo.jpg" alt="" class="size-40 object-cover" style:clip-path={cookie9Sided} />
@@ -42,7 +42,7 @@ Change the shape and add a transition. All shapes have the same number of points
 
 ```svelte run
 <script lang="ts">
-  import { cookie12Sided, heart } from '#lib/registry/lib/shapes.js';
+  import { cookie12Sided, heart } from '#lib/shapes.js';
 
   let liked = $state(false);
 </script>

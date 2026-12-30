@@ -67,7 +67,7 @@ Set `shape` to one of the shapes in `shapes.js`, and use color roles to match th
   import notificationsIcon from '@material-symbols/svg-600/rounded/notifications-fill.svg?raw';
   import * as Empty from '#lib/components/ui/empty/index.js';
   import { Icon } from '#lib/components/ui/icon/index.js';
-  import { flower } from '#lib/registry/lib/shapes.js';
+  import { flower } from '#lib/shapes.js';
 </script>
 
 <Empty.Root>

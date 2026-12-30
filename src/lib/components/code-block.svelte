@@ -19,7 +19,7 @@
 {#if Demo}
   <div data-slot="component-preview" class="mt-4 mb-12 flex flex-col">
     <div
-      class="flex min-h-72 items-center justify-center overflow-x-auto rounded-t-2xl border border-b-0 p-6 sm:p-10"
+      class="flex min-h-72 items-center justify-center overflow-x-auto rounded-t-2xl border border-b-0 px-2 py-6 sm:p-10"
     >
       <Demo />
     </div>

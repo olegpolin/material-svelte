@@ -261,15 +261,17 @@ A field has a label, a control, and optional supporting text:
 <Field.Field orientation="horizontal" class="max-w-sm">
   <Field.Content>
     <Field.Label for="field-2fa">Two-step verification</Field.Label>
-    <Field.Description>Ask for a code when you sign in on a new device.</Field.Description>
+    <Field.Description id="field-2fa-description">
+      Ask for a code when you sign in on a new device.
+    </Field.Description>
   </Field.Content>
-  <Switch id="field-2fa" />
+  <Switch id="field-2fa" aria-describedby="field-2fa-description" />
 </Field.Field>
 ```
 
-## Choice Card
+## Choice card
 
-Wrap `Field.Field` in `Field.Label` to create selectable cards. This works with `RadioGroup.Item`, `Checkbox` and `Switch`.
+Wrap `Field.Field` in `Field.Label` to create selectable cards. This works with `RadioGroup.Item`, `Checkbox` and `Switch`. Set `role="presentation"` on the field, so that screen readers use its text as the name of the control.
 
 ```svelte run
 <script lang="ts">
@@ -281,7 +283,7 @@ Wrap `Field.Field` in `Field.Label` to create selectable cards. This works with 
   <Field.Legend variant="label">Compute environment</Field.Legend>
   <RadioGroup.Root value="kubernetes" class="gap-2">
     <Field.Label for="kubernetes">
-      <Field.Field orientation="horizontal">
+      <Field.Field role="presentation" orientation="horizontal">
         <Field.Content>
           <Field.Title>Kubernetes</Field.Title>
           <Field.Description>Run workloads on a cluster.</Field.Description>
@@ -290,7 +292,7 @@ Wrap `Field.Field` in `Field.Label` to create selectable cards. This works with 
       </Field.Field>
     </Field.Label>
     <Field.Label for="vm">
-      <Field.Field orientation="horizontal">
+      <Field.Field role="presentation" orientation="horizontal">
         <Field.Content>
           <Field.Title>Virtual machine</Field.Title>
           <Field.Description>Run workloads on your own machine.</Field.Description>
@@ -302,7 +304,7 @@ Wrap `Field.Field` in `Field.Label` to create selectable cards. This works with 
 </Field.Set>
 ```
 
-## Field Group
+## Field group
 
 Stack fields with `Field.Group`. Add `Field.Separator` to divide them.
 
@@ -325,7 +327,7 @@ Stack fields with `Field.Group`. Add `Field.Separator` to divide them.
 </Field.Group>
 ```
 
-## Responsive Layout
+## Responsive layout
 
 - **Vertical:** The default. Stacks the label, the control, and the supporting text.
 - **Horizontal:** Set `orientation="horizontal"` to put the label and the control side by side.
@@ -341,9 +343,15 @@ Stack fields with `Field.Group`. Add `Field.Separator` to divide them.
   <Field.Field orientation="responsive">
     <Field.Content>
       <Field.Label for="responsive-name">Name</Field.Label>
-      <Field.Description>Your full name for identification.</Field.Description>
+      <Field.Description id="responsive-name-description">
+        Your full name for identification.
+      </Field.Description>
     </Field.Content>
-    <Input id="responsive-name" placeholder="Ana Silva" />
+    <Input
+      id="responsive-name"
+      placeholder="Ana Silva"
+      aria-describedby="responsive-name-description"
+    />
   </Field.Field>
 </Field.Group>
 ```

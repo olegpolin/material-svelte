@@ -156,7 +156,6 @@ The `standard` variant uses surface colors. The `vibrant` variant uses tertiary 
   import archiveIcon from '@material-symbols/svg-600/rounded/archive.svg?raw';
   import moreVertIcon from '@material-symbols/svg-600/rounded/more_vert.svg?raw';
   import snoozeIcon from '@material-symbols/svg-600/rounded/snooze.svg?raw';
-  import starIcon from '@material-symbols/svg-600/rounded/star.svg?raw';
   import { Button } from '#lib/components/ui/button/index.js';
   import * as DropdownMenu from '#lib/components/ui/dropdown-menu/index.js';
   import { Icon } from '#lib/components/ui/icon/index.js';

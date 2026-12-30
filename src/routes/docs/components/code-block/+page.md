@@ -15,7 +15,7 @@ description: Displays code, terminal output and diffs with an optional header, l
   import { Button } from '#lib/components/ui/button/index.js';
   import * as CodeBlock from '#lib/components/ui/code-block/index.js';
   import { Icon } from '#lib/components/ui/icon/index.js';
-  import { useHighlightedCode } from '#lib/registry/hooks/use-highlighted-code.svelte.js';
+  import { useHighlightedCode } from '#lib/hooks/use-highlighted-code.svelte.js';
 
   const code = `import { json } from '@sveltejs/kit';
 import { db, slugify } from '$lib/server/db';
@@ -289,7 +289,7 @@ Set `startLine` when the code is a part of a longer file.
 ```svelte run
 <script lang="ts">
   import * as CodeBlock from '#lib/components/ui/code-block/index.js';
-  import { useHighlightedCode } from '#lib/registry/hooks/use-highlighted-code.svelte.js';
+  import { useHighlightedCode } from '#lib/hooks/use-highlighted-code.svelte.js';
 
   const code = `  const total = items.reduce((sum, item) => {
     return sum + item.price * item.quantity;
@@ -452,7 +452,7 @@ Limit the height with a class. The code scrolls inside.
   import { Button } from '#lib/components/ui/button/index.js';
   import * as CodeBlock from '#lib/components/ui/code-block/index.js';
   import { Icon } from '#lib/components/ui/icon/index.js';
-  import { useHighlightedCode } from '#lib/registry/hooks/use-highlighted-code.svelte.js';
+  import { useHighlightedCode } from '#lib/hooks/use-highlighted-code.svelte.js';
 
   const code = `type Todo = { id: string; title: string; done: boolean };
 
@@ -540,7 +540,7 @@ export class TodoList {
   import { Button } from '#lib/components/ui/button/index.js';
   import * as CodeBlock from '#lib/components/ui/code-block/index.js';
   import { Icon } from '#lib/components/ui/icon/index.js';
-  import { useHighlightedCode } from '#lib/registry/hooks/use-highlighted-code.svelte.js';
+  import { useHighlightedCode } from '#lib/hooks/use-highlighted-code.svelte.js';
 
   const code = `type Todo = { id: string; title: string; done: boolean };
 
@@ -577,11 +577,17 @@ export class TodoList {
   const id = $props.id();
 
   let expanded = $state(false);
+  let content = $state<HTMLElement | null>(null);
 
   const lines = useHighlightedCode(
     () => code,
     () => 'ts',
   );
+
+  function toggle() {
+    expanded = !expanded;
+    content?.scrollTo({ top: 0 });
+  }
 </script>
 
 <div class="w-full max-w-md">
@@ -593,6 +599,7 @@ export class TodoList {
       </CodeBlock.Actions>
     </CodeBlock.Header>
     <CodeBlock.Content
+      bind:ref={content}
       {id}
       lineNumbers
       class={expanded ? 'max-h-96 scroll-fade-y' : 'max-h-64 scroll-fade-y overflow-y-hidden'}
@@ -602,13 +609,7 @@ export class TodoList {
       {/each}
     </CodeBlock.Content>
     <CodeBlock.Footer class="justify-center">
-      <Button
-        variant="text"
-        size="xs"
-        aria-expanded={expanded}
-        aria-controls={id}
-        onclick={() => (expanded = !expanded)}
-      >
+      <Button variant="text" size="xs" aria-expanded={expanded} aria-controls={id} onclick={toggle}>
         <Icon
           icon={expandIcon}
           class="transition-transform spring-fast in-aria-expanded:rotate-180"
@@ -620,7 +621,7 @@ export class TodoList {
 </div>
 ```
 
-## Sizes
+## Size
 
 Set `size` to `md` (default) or `sm`.
 
@@ -736,7 +737,7 @@ Error: listen EADDRINUSE: address already in use :::3000
 <script lang="ts">
   import * as CodeBlock from '#lib/components/ui/code-block/index.js';
   import * as Tabs from '#lib/components/ui/tabs/index.js';
-  import { useHighlightedCode } from '#lib/registry/hooks/use-highlighted-code.svelte.js';
+  import { useHighlightedCode } from '#lib/hooks/use-highlighted-code.svelte.js';
 
   const files = [
     {
@@ -803,7 +804,7 @@ export async function load() {
   import * as Bubble from '#lib/components/ui/bubble/index.js';
   import * as CodeBlock from '#lib/components/ui/code-block/index.js';
   import * as Message from '#lib/components/ui/message/index.js';
-  import { useHighlightedCode } from '#lib/registry/hooks/use-highlighted-code.svelte.js';
+  import { useHighlightedCode } from '#lib/hooks/use-highlighted-code.svelte.js';
 
   const code = `export async function POST({ request }) {
   const { title, body } = await request.json();
@@ -862,7 +863,7 @@ export async function load() {
 ```svelte run
 <script lang="ts">
   import * as CodeBlock from '#lib/components/ui/code-block/index.js';
-  import { useHighlightedCode } from '#lib/registry/hooks/use-highlighted-code.svelte.js';
+  import { useHighlightedCode } from '#lib/hooks/use-highlighted-code.svelte.js';
 
   const code = `{
   "location": "San Francisco",
@@ -898,7 +899,7 @@ Each language loads the first time it is used. Add more in `highlighter.ts`.
 ```svelte run
 <script lang="ts">
   import * as CodeBlock from '#lib/components/ui/code-block/index.js';
-  import { useHighlightedCode } from '#lib/registry/hooks/use-highlighted-code.svelte.js';
+  import { useHighlightedCode } from '#lib/hooks/use-highlighted-code.svelte.js';
 
   const samples = [
     {
@@ -956,7 +957,7 @@ Use the language `ansi` for terminal output with colors.
   import terminalIcon from '@material-symbols/svg-600/rounded/terminal.svg?raw';
   import * as CodeBlock from '#lib/components/ui/code-block/index.js';
   import { Icon } from '#lib/components/ui/icon/index.js';
-  import { useHighlightedCode } from '#lib/registry/hooks/use-highlighted-code.svelte.js';
+  import { useHighlightedCode } from '#lib/hooks/use-highlighted-code.svelte.js';
 
   const output = `$ pnpm test
 \x1b[32m✓\x1b[39m src/format.test.ts \x1b[2m(4 tests)\x1b[22m
@@ -1007,7 +1008,7 @@ Only new lines are highlighted while the code grows.
   import { Button } from '#lib/components/ui/button/index.js';
   import * as CodeBlock from '#lib/components/ui/code-block/index.js';
   import { Icon } from '#lib/components/ui/icon/index.js';
-  import { useHighlightedCode } from '#lib/registry/hooks/use-highlighted-code.svelte.js';
+  import { useHighlightedCode } from '#lib/hooks/use-highlighted-code.svelte.js';
 
   const blocks: {
     title?: string;
@@ -1185,7 +1186,7 @@ Render the code of a reply as a code block. This example splits the text at its 
   import { Button } from '#lib/components/ui/button/index.js';
   import * as CodeBlock from '#lib/components/ui/code-block/index.js';
   import * as Message from '#lib/components/ui/message/index.js';
-  import { useHighlightedCode } from '#lib/registry/hooks/use-highlighted-code.svelte.js';
+  import { useHighlightedCode } from '#lib/hooks/use-highlighted-code.svelte.js';
 
   const reply = `Keep the last value and update it when the input has been quiet for a moment.
 

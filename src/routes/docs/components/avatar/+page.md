@@ -138,7 +138,7 @@ Clip an avatar with one of the [Material shapes](/docs/components/shapes) to mak
 ```svelte run
 <script lang="ts">
   import * as Avatar from '#lib/components/ui/avatar/index.js';
-  import { clover4Leaf, cookie9Sided, sunny } from '#lib/registry/lib/shapes.js';
+  import { clover4Leaf, cookie9Sided, sunny } from '#lib/shapes.js';
 
   const people = [
     { name: 'Ana', id: '1494790108377-be9c29b29330', shape: cookie9Sided },

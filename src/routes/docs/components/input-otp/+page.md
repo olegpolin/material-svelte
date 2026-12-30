@@ -173,7 +173,7 @@ Set `aria-invalid` on the root for screen readers, and on the slots for the colo
 </InputOTP.Root>
 ```
 
-## Four Digits
+## Four digits
 
 ```svelte run
 <script lang="ts">

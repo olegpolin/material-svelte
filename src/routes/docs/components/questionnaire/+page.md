@@ -451,7 +451,11 @@ Required questions show an error when they have no answer. Set `invalid` and `it
         Complete answer
       </Questionnaire.Choice>
     </Questionnaire.Choices>
-    <Questionnaire.Error>{error}</Questionnaire.Error>
+    {#if error}
+      <Questionnaire.Error>{error}</Questionnaire.Error>
+    {:else}
+      <Questionnaire.Error />
+    {/if}
   </Questionnaire.Item>
   <Questionnaire.Item name="audience" required>
     <Questionnaire.Title>Who will read it?</Questionnaire.Title>
@@ -1103,21 +1107,14 @@ Use the `child` snippet of `Questionnaire.Progress` to draw your own progress.
     {/snippet}
   </Dialog.Trigger>
   <Dialog.Content>
+    <Dialog.Title class="sr-only">Clarification</Dialog.Title>
     <Questionnaire.Root defaultItem="scope" {items} onSubmit={handleSubmit}>
       <Questionnaire.Item name="scope" required>
         <Dialog.Header>
           <Questionnaire.Progress />
-          <Questionnaire.Title>
-            {#snippet child({ props })}
-              <Dialog.Title {...props}>Which files are in scope?</Dialog.Title>
-            {/snippet}
-          </Questionnaire.Title>
+          <Questionnaire.Title>Which files are in scope?</Questionnaire.Title>
           <Questionnaire.Description>
-            {#snippet child({ props })}
-              <Dialog.Description {...props}>
-                Choose how broadly the agent can update the workspace.
-              </Dialog.Description>
-            {/snippet}
+            Choose how broadly the agent can update the workspace.
           </Questionnaire.Description>
         </Dialog.Header>
         <Questionnaire.Choices>
@@ -1131,17 +1128,9 @@ Use the `child` snippet of `Questionnaire.Progress` to draw your own progress.
       <Questionnaire.Item name="tests" required>
         <Dialog.Header>
           <Questionnaire.Progress />
-          <Questionnaire.Title>
-            {#snippet child({ props })}
-              <Dialog.Title {...props}>How much verification is needed?</Dialog.Title>
-            {/snippet}
-          </Questionnaire.Title>
+          <Questionnaire.Title>How much verification is needed?</Questionnaire.Title>
           <Questionnaire.Description>
-            {#snippet child({ props })}
-              <Dialog.Description {...props}>
-                Choose the checks the agent should run before handoff.
-              </Dialog.Description>
-            {/snippet}
+            Choose the checks the agent should run before handoff.
           </Questionnaire.Description>
         </Dialog.Header>
         <Questionnaire.Choices>

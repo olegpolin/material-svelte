@@ -83,7 +83,7 @@ material: https://m3.material.io/components/radio-button/overview
 </RadioGroup.Root>
 ```
 
-## Choice Card
+## Choice card
 
 Wrap `Field.Field` in `Field.Label` to make the whole card selectable.
 
@@ -102,7 +102,7 @@ Wrap `Field.Field` in `Field.Label` to make the whole card selectable.
 <RadioGroup.Root value="plus" class="max-w-sm gap-2">
   {#each plans as plan (plan.value)}
     <Field.Label for="plan-{plan.value}">
-      <Field.Field orientation="horizontal">
+      <Field.Field role="presentation" orientation="horizontal">
         <Field.Content>
           <Field.Title>{plan.title}</Field.Title>
           <Field.Description>{plan.description}</Field.Description>

@@ -17,7 +17,7 @@
 >
   <div class="flex items-center gap-6">
     <div
-      class="size-28 shrink-0 animate-spin bg-primary [animation-duration:12s] motion-reduce:animate-none lg:size-36"
+      class="size-24 shrink-0 animate-spin bg-primary [animation-duration:12s] motion-reduce:animate-none sm:size-28 lg:size-36"
       style:animation-play-state={playing ? 'running' : 'paused'}
       style:clip-path={cookie12Sided}
     ></div>

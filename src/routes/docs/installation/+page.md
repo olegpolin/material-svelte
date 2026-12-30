@@ -36,9 +36,9 @@ Add components using their registry URL. For example, to add the button:
 
 <InstallCommand name="button" />
 
-The command for each component is on its docs page. The npm packages and other components it needs are installed too.
+The command for each component is on its docs page. The npm packages and other components it needs are installed too. If the CLI asks to overwrite a component that you have changed, answer No.
 
-You can then import it like this:
+You can then import the button like this:
 
 ```svelte
 <script lang="ts">
@@ -47,3 +47,5 @@ You can then import it like this:
 
 <Button>Click me</Button>
 ```
+
+The examples in the docs also use other components, which you add in the same way. Most of them use [Icon](/docs/components/icon).

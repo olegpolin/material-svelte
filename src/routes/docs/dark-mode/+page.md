@@ -29,16 +29,19 @@ Add it to your root layout. It follows the system setting until the user picks a
 
 ## Add a mode toggle
 
+This uses the [Button](/docs/components/button) and [Icon](/docs/components/icon) components:
+
 ```svelte run
 <script lang="ts">
   import darkModeIcon from '@material-symbols/svg-600/rounded/dark_mode.svg?raw';
   import lightModeIcon from '@material-symbols/svg-600/rounded/light_mode.svg?raw';
-  import { mode, toggleMode } from 'mode-watcher';
+  import { toggleMode } from 'mode-watcher';
   import { Button } from '#lib/components/ui/button/index.js';
   import { Icon } from '#lib/components/ui/icon/index.js';
 </script>
 
 <Button onclick={toggleMode} variant="tonal" size="icon-sm" aria-label="Toggle dark mode">
-  <Icon icon={mode.current === 'dark' ? lightModeIcon : darkModeIcon} />
+  <Icon icon={darkModeIcon} class="dark:hidden" />
+  <Icon icon={lightModeIcon} class="hidden dark:block" />
 </Button>
 ```

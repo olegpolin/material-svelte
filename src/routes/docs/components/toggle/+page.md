@@ -41,7 +41,7 @@ material: https://m3.material.io/components/buttons/overview
 
 ## Variant
 
-Toggles have the variants of [Button](/docs/components/button). The `text` variant is meant for icon toggles.
+Toggles have the variants of [Button](/docs/components/button), except `error`. The `text` variant is meant for icon toggles.
 
 ```svelte run
 <script lang="ts">

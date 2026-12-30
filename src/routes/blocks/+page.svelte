@@ -1,6 +1,7 @@
 <script lang="ts">
   import Seo from '#lib/components/seo.svelte';
   import * as ToggleGroup from '#lib/components/ui/toggle-group/index.js';
+  import type { Snapshot } from './$types';
   import BlockView from './block-view.svelte';
   import { blocks, categories, type BlockCategory } from './blocks.js';
 
@@ -8,6 +9,11 @@
   const description = 'Whole screens made of the components, ready to copy into your app.';
 
   let category = $state<BlockCategory>('Featured');
+
+  export const snapshot: Snapshot<BlockCategory> = {
+    capture: () => category,
+    restore: (value) => (category = value),
+  };
 </script>
 
 <Seo {title} {description} />

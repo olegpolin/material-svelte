@@ -70,7 +70,7 @@ Set `icons` to show the state in the handle.
 </Field.Field>
 ```
 
-## Choice Card
+## Choice card
 
 ```svelte run
 <script lang="ts">
@@ -80,7 +80,7 @@ Set `icons` to show the state in the handle.
 
 <Field.Group class="max-w-sm gap-2">
   <Field.Label for="share-switch">
-    <Field.Field orientation="horizontal">
+    <Field.Field role="presentation" orientation="horizontal">
       <Field.Content>
         <Field.Title>Share across devices</Field.Title>
         <Field.Description>Applies to all devices you are signed in to.</Field.Description>
@@ -89,7 +89,7 @@ Set `icons` to show the state in the handle.
     </Field.Field>
   </Field.Label>
   <Field.Label for="notify-switch">
-    <Field.Field orientation="horizontal">
+    <Field.Field role="presentation" orientation="horizontal">
       <Field.Content>
         <Field.Title>Notifications</Field.Title>
         <Field.Description>Get a message when the focus mode ends.</Field.Description>

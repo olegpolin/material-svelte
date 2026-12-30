@@ -182,7 +182,9 @@ An item is 56, 72 or 88 pixels tall, for one, two or three lines of text. Add `i
 Pass `href` to render a link, or `onclick` to render a button. Use the `child` snippet for any other element. The corners of interactive items change when they are hovered, focused and pressed.
 
 ```svelte
-<Item.Root href="/inbox">...</Item.Root> <Item.Root onclick={() => openInbox()}>...</Item.Root>
+<Item.Root href="/inbox">...</Item.Root>
+
+<Item.Root onclick={() => openInbox()}>...</Item.Root>
 ```
 
 ## Selection

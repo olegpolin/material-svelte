@@ -21,6 +21,8 @@ Add a component from a registry URL:
 
 <InstallCommand name="button" />
 
+If the component needs one that you already have, the CLI asks whether to overwrite it. Answer No to keep your changes.
+
 Run it again with `--overwrite` to get the latest version. This replaces your changes to the component.
 
 See the [shadcn-svelte CLI docs](https://shadcn-svelte.com/docs/cli) for all commands and options.
