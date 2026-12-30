@@ -26,9 +26,11 @@ npx shadcn-svelte@latest init --preset b0
 
 ## Add the theme
 
-The theme has the colors, type, shapes, elevation and motion that every component uses. It takes the place of the theme that `init` created. You can remove the import of the Inter font from `src/routes/layout.css`:
+The theme has the colors, type, shapes, elevation and motion that every component uses. It takes the place of the theme that `init` created:
 
 <InstallCommand name="theme" />
+
+You can now remove the import of the Inter font from `src/routes/layout.css`.
 
 ## Add components
 
