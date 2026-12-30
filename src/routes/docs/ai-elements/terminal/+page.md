@@ -98,7 +98,7 @@ description: A command an agent runs, with its output while it streams.
 
 ## Installation
 
-Add the [Trace](/docs/components/trace) and [Code Block](/docs/components/code-block) components.
+Add the [Trace](/docs/components/trace) and [Code Block](/docs/components/code-block) components. The examples also use [Bubble](/docs/components/bubble), [Button](/docs/components/button) and [Message](/docs/components/message).
 
 ## Usage
 

@@ -79,7 +79,7 @@ description: A short prompt you can send in one click.
 
 ## Installation
 
-Add the [Button](/docs/components/button) component.
+Add the [Button](/docs/components/button) component. The examples also use [Bubble](/docs/components/bubble), [Input Group](/docs/components/input-group) and [Message](/docs/components/message).
 
 ## Usage
 

@@ -258,7 +258,7 @@ Each turn is a [Message](/docs/ai-elements/message) inside a [Message Scroller](
 
 ## Installation
 
-Add the [Message Scroller](/docs/components/message-scroller), [Message](/docs/components/message), [Bubble](/docs/components/bubble) and [Input Group](/docs/components/input-group) components. The demo also uses [Trace](/docs/components/trace), [Code Block](/docs/components/code-block), [Card](/docs/components/card), [Empty](/docs/components/empty) and [Dropdown Menu](/docs/components/dropdown-menu).
+Add the [Message Scroller](/docs/components/message-scroller), [Message](/docs/components/message), [Bubble](/docs/components/bubble) and [Input Group](/docs/components/input-group) components. The demo also uses [Trace](/docs/components/trace), [Code Block](/docs/components/code-block), [Card](/docs/components/card), [Empty](/docs/components/empty) and [Dropdown Menu](/docs/components/dropdown-menu). The examples also use [Button](/docs/components/button).
 
 ## Usage
 

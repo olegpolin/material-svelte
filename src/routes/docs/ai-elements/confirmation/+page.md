@@ -75,7 +75,7 @@ The question is an [Item](/docs/components/item) with two buttons. After the ans
 
 ## Installation
 
-Add the [Item](/docs/components/item), [Button](/docs/components/button) and [Trace](/docs/components/trace) components.
+Add the [Item](/docs/components/item), [Button](/docs/components/button) and [Trace](/docs/components/trace) components. The examples also use [Bubble](/docs/components/bubble) and [Message](/docs/components/message).
 
 ## Usage
 

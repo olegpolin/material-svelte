@@ -95,7 +95,7 @@ Use a task when the agent only knows the next step after the last one. When it k
 
 ## Installation
 
-Add the [Trace](/docs/components/trace) and [Spinner](/docs/components/spinner) components.
+Add the [Trace](/docs/components/trace) and [Spinner](/docs/components/spinner) components. The examples also use [Bubble](/docs/components/bubble), [Button](/docs/components/button) and [Message](/docs/components/message).
 
 ## Usage
 

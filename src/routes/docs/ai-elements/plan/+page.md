@@ -90,7 +90,7 @@ Use a plan when the agent knows every step before it starts. When the steps come
 
 ## Installation
 
-Add the [Trace](/docs/components/trace) component.
+Add the [Trace](/docs/components/trace) component. The examples also use [Bubble](/docs/components/bubble), [Button](/docs/components/button) and [Message](/docs/components/message).
 
 ## Usage
 

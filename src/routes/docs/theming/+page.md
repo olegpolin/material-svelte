@@ -13,7 +13,7 @@ Colors are named after their role, as in Material. Each role is a CSS variable a
 <div class="bg-primary-container text-on-primary-container">Hello</div>
 ```
 
-Make a color scheme from your own color on the [Styles](/styles) page, then paste it at the end of your stylesheet. Values in `:root` are for light mode and values in `.dark` are for dark mode:
+Make a color scheme from your own color on the [Styles](/styles) page, then paste it at the end of your stylesheet. Paste it again if you add the theme another time, because that resets the colors. Values in `:root` are for light mode and values in `.dark` are for dark mode:
 
 ```css title="src/routes/layout.css"
 :root {
@@ -27,7 +27,7 @@ Make a color scheme from your own color on the [Styles](/styles) page, then past
 }
 ```
 
-The names of shadcn-svelte, such as `bg-background` and `text-muted-foreground`, still work. They point to the matching role, so components from other registries fit in.
+The names of shadcn-svelte, such as `bg-background` and `text-muted-foreground`, still work. They point to the matching role, so components from other registries get your colors too.
 
 ## Typography
 

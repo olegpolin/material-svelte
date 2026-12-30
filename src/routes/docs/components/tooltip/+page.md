@@ -38,7 +38,7 @@ material: https://m3.material.io/components/tooltips/overview
 
 ## Usage
 
-Add `Tooltip.Provider` once to your root layout. It makes sure that only one tooltip is open at a time.
+Add `Tooltip.Provider` once to your root layout, around the children. It makes sure that only one tooltip is open at a time.
 
 ```svelte title="src/routes/+layout.svelte"
 <script lang="ts">

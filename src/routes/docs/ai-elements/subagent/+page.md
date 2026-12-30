@@ -101,7 +101,7 @@ description: A subagent's run, with its tool calls and result.
 
 ## Installation
 
-Add the [Trace](/docs/components/trace), [Code Block](/docs/components/code-block), [Badge](/docs/components/badge) and [Spinner](/docs/components/spinner) components.
+Add the [Trace](/docs/components/trace), [Code Block](/docs/components/code-block), [Badge](/docs/components/badge) and [Spinner](/docs/components/spinner) components. The examples also use [Bubble](/docs/components/bubble), [Button](/docs/components/button) and [Message](/docs/components/message).
 
 ## Usage
 

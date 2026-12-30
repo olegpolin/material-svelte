@@ -13,7 +13,7 @@ Components mirror themselves in right-to-left pages. Set the direction in two pl
 
 ## Set the component direction
 
-Menus, sliders and other components based on Bits UI do not read the direction of the page, so also set it with `BitsConfig` in your root layout:
+Menus, sliders and other components based on Bits UI do not read the direction of the page, so also set it with `BitsConfig` in your root layout, around the children:
 
 ```svelte title="src/routes/+layout.svelte"
 <script lang="ts">

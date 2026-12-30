@@ -84,7 +84,7 @@ To show a source inside a sentence, use an [Inline Citation](/docs/ai-elements/i
 
 ## Installation
 
-Add the [Trace](/docs/components/trace) component.
+Add the [Trace](/docs/components/trace) component. The examples also use [Bubble](/docs/components/bubble), [Button](/docs/components/button) and [Message](/docs/components/message).
 
 ## Usage
 

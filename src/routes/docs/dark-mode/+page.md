@@ -13,7 +13,7 @@ npm install mode-watcher
 
 ## Add the ModeWatcher component
 
-Add it to your root layout. It follows the system setting until the user picks a mode:
+Add it to your root layout, next to what is already there. It follows the system setting until the user picks a mode:
 
 ```svelte title="src/routes/+layout.svelte"
 <script lang="ts">

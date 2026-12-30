@@ -72,7 +72,7 @@ A checkpoint is a [Marker](/docs/components/marker) after a turn. Restore keeps 
 
 ## Installation
 
-Add the [Marker](/docs/components/marker) and [Button](/docs/components/button) components.
+Add the [Marker](/docs/components/marker) and [Button](/docs/components/button) components. The examples also use [Bubble](/docs/components/bubble) and [Message](/docs/components/message).
 
 ## Usage
 

@@ -68,7 +68,7 @@ The line opens while the agent thinks and closes when it is done.
 
 ## Installation
 
-Add the [Trace](/docs/components/trace) component.
+Add the [Trace](/docs/components/trace) component. The examples also use [Bubble](/docs/components/bubble), [Button](/docs/components/button) and [Message](/docs/components/message).
 
 ## Usage
 

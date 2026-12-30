@@ -76,7 +76,7 @@ description: A tool call, from input to output.
 
 ## Installation
 
-Add the [Trace](/docs/components/trace) and [Code Block](/docs/components/code-block) components.
+Add the [Trace](/docs/components/trace) and [Code Block](/docs/components/code-block) components. The examples also use [Bubble](/docs/components/bubble), [Button](/docs/components/button), [Message](/docs/components/message) and [Sheet](/docs/components/sheet).
 
 ## Usage
 

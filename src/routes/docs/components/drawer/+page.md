@@ -213,7 +213,9 @@ Use `Drawer.NestedRoot` to open a drawer from another drawer.
 
 ## Responsive
 
-Combine a drawer and a [Dialog](/docs/components/dialog) to show the drawer only on small screens.
+Combine a drawer and a [Dialog](/docs/components/dialog) to show the drawer only on small screens. This uses a hook:
+
+<InstallCommand name="is-mobile" />
 
 ```svelte run
 <script lang="ts">

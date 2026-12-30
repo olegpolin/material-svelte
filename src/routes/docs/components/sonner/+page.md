@@ -33,7 +33,7 @@ Toasts follow the snackbar guidelines, so only one shows at a time. It is built 
 
 <InstallCommand name="sonner" />
 
-Add the `Toaster` component once, in your root layout.
+Add the `Toaster` component once to your root layout, next to what is already there.
 
 ```svelte title="src/routes/+layout.svelte"
 <script lang="ts">
