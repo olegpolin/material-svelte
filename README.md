@@ -37,7 +37,7 @@ npm run check
 npm run build
 ```
 
-The build also updates the files and dependencies in `registry.json`, and generates the registry in `static/r`. A new chart, block, hook or lib file first needs an item in `registry.json` with its `name`, `title` and `description`. To try it locally, run `npm run dev` and add `http://localhost:5173/r/button.json`.
+The build also updates the files and dependencies in `registry.json`, and generates the registry in `static/r`. A new chart, block, hook or lib file first needs an item in `registry.json` with its `name`, `title` and `description`. A block also needs an entry in `src/routes/blocks/blocks.ts`. To try it locally, run `npm run dev` and add `http://localhost:5173/r/button.json`.
 
 ## License
 

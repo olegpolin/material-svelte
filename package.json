@@ -5,7 +5,9 @@
   "type": "module",
   "imports": {
     "#lib/*": "./src/lib/*",
-    "#lib/components/ui/*": "./src/lib/registry/ui/*"
+    "#lib/components/ui/*": "./src/lib/registry/ui/*",
+    "#lib/hooks/*": "./src/lib/registry/hooks/*",
+    "#lib/shapes.js": "./src/lib/registry/lib/shapes.js"
   },
   "scripts": {
     "dev": "vite dev",
