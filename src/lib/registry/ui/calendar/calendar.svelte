@@ -78,7 +78,7 @@ get along, so we shut typescript up by casting `value` to `never`.
         <CalendarPrevButton variant={buttonVariant} />
         <CalendarNextButton variant={buttonVariant} />
       </CalendarNav>
-      {#each months as month, monthIndex (month)}
+      {#each months as month, monthIndex (monthIndex)}
         <CalendarMonth>
           <CalendarHeader>
             <CalendarCaption

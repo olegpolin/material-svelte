@@ -98,9 +98,9 @@
         >
           <Icon icon={category.icon} class="size-12 sm:size-20" />
         </div>
-        <h1 class="type-display-sm type-emphasized sm:type-display-md sm:type-emphasized">
+        <h2 class="type-display-sm type-emphasized sm:type-display-md sm:type-emphasized">
           {category.title}
-        </h1>
+        </h2>
         <p class="type-body-lg">{category.description}</p>
       </header>
       {#each category.groups as group, index (category.title + index)}

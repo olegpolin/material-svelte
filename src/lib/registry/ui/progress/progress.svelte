@@ -101,7 +101,7 @@
 >
   <div
     class={[variant, { indeterminate, wavy }]}
-    style:--to={indeterminate ? undefined : progress}
+    style:--progress-to={indeterminate ? undefined : progress}
     style:--stroke={stroke}
     style:--wavelength={wavelength}
     style:--length={circumference}
@@ -140,22 +140,22 @@
 
 <style>
   /* The start and the end of the active part, from 0 to 1. */
-  @property --from {
+  @property --progress-from {
     syntax: '<number>';
     inherits: true;
     initial-value: 0;
   }
-  @property --to {
+  @property --progress-to {
     syntax: '<number>';
     inherits: true;
     initial-value: 0;
   }
-  @property --from-2 {
+  @property --progress-from-2 {
     syntax: '<number>';
     inherits: true;
     initial-value: 0;
   }
-  @property --to-2 {
+  @property --progress-to-2 {
     syntax: '<number>';
     inherits: true;
     initial-value: 0;
@@ -164,10 +164,10 @@
   .linear,
   .circular {
     --gap: 4;
-    transition: --to 1s var(--ease-effects);
+    transition: --progress-to 1s var(--ease-effects);
 
     &.wavy {
-      transition: --to 500ms linear;
+      transition: --progress-to 500ms linear;
     }
   }
 
@@ -196,8 +196,8 @@
   }
 
   .linear .indicator {
-    --head: var(--to);
-    --tail: var(--from);
+    --head: var(--progress-to);
+    --tail: var(--progress-from);
     --cap: calc(var(--stroke) * 1px);
     /* The path starts one wave before the edge. */
     --start: calc(min(var(--tail) * 100cqw, 100cqw - var(--cap)) + var(--wavelength) * 1px);
@@ -206,8 +206,8 @@
     stroke-width: min((var(--head) - var(--tail)) * 100cqw, var(--cap));
 
     &.second {
-      --head: var(--to-2);
-      --tail: var(--from-2);
+      --head: var(--progress-to-2);
+      --tail: var(--progress-from-2);
     }
 
     &.waving {
@@ -216,7 +216,7 @@
   }
 
   .track {
-    --left: var(--to);
+    --left: var(--progress-to);
     --right: 1;
     position: absolute;
     inset-block: calc(50% - var(--stroke) * 0.5px);
@@ -227,12 +227,12 @@
 
     &.before {
       --left: 0;
-      --right: var(--from-2);
+      --right: var(--progress-from-2);
     }
 
     &.between {
-      --left: var(--to-2);
-      --right: var(--from);
+      --left: var(--progress-to-2);
+      --right: var(--progress-from);
     }
   }
 
@@ -247,9 +247,9 @@
 
   .circular .indicator {
     transform-origin: center;
-    stroke-dasharray: calc(var(--to) * var(--length) * 1px)
-      calc((1 - var(--to)) * var(--length) * 1px);
-    opacity: calc(var(--to) * 1000);
+    stroke-dasharray: calc(var(--progress-to) * var(--length) * 1px)
+      calc((1 - var(--progress-to)) * var(--length) * 1px);
+    opacity: calc(var(--progress-to) * 1000);
 
     &.waving {
       animation: ring-wave 1s linear infinite;
@@ -257,7 +257,7 @@
   }
 
   .ring {
-    --active: calc(var(--to) * var(--length));
+    --active: calc(var(--progress-to) * var(--length));
     --space: min(var(--active), var(--gap) + var(--stroke));
     --rest: calc(var(--length) - var(--active) - 2 * var(--space));
     rotate: -90deg;
@@ -302,57 +302,57 @@
 
   @keyframes line-to {
     0% {
-      --to: 0;
+      --progress-to: 0;
       animation-timing-function: cubic-bezier(0.3, 0, 0.8, 0.15);
     }
     57.143%,
     100% {
-      --to: 1;
+      --progress-to: 1;
     }
   }
 
   @keyframes line-from {
     0%,
     14.286% {
-      --from: 0;
+      --progress-from: 0;
       animation-timing-function: cubic-bezier(0.3, 0, 0.8, 0.15);
     }
     71.429%,
     100% {
-      --from: 1;
+      --progress-from: 1;
     }
   }
 
   @keyframes line-to-2 {
     0%,
     37.143% {
-      --to-2: 0;
+      --progress-to-2: 0;
       animation-timing-function: cubic-bezier(0.3, 0, 0.8, 0.15);
     }
     85.714%,
     100% {
-      --to-2: 1;
+      --progress-to-2: 1;
     }
   }
 
   @keyframes line-from-2 {
     0%,
     51.429% {
-      --from-2: 0;
+      --progress-from-2: 0;
       animation-timing-function: cubic-bezier(0.3, 0, 0.8, 0.15);
     }
     100% {
-      --from-2: 1;
+      --progress-from-2: 1;
     }
   }
 
   @keyframes ring-length {
     0%,
     100% {
-      --to: 0.1;
+      --progress-to: 0.1;
     }
     50% {
-      --to: 0.87;
+      --progress-to: 0.87;
     }
   }
 

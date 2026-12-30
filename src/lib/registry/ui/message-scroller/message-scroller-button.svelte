@@ -29,7 +29,7 @@
   data-size={size}
   {direction}
   class={cn(
-    'absolute inset-s-1/2 -translate-x-1/2 shadow-sm transition-[translate,scale,opacity,border-radius] spring-fast data-[active=false]:pointer-events-none data-[active=false]:scale-75 data-[active=false]:opacity-0 data-[direction=end]:bottom-4 data-[direction=end]:data-[active=false]:translate-y-full data-[direction=start]:top-4 data-[direction=start]:data-[active=false]:-translate-y-full rtl:translate-x-1/2 data-[direction=start]:[&_svg]:rotate-180',
+    'absolute inset-s-1/2 -translate-x-1/2 shadow-sm transition-[translate,scale,opacity,border-radius] spring-fast! data-[active=false]:pointer-events-none data-[active=false]:scale-75 data-[active=false]:opacity-0 data-[direction=end]:bottom-4 data-[direction=end]:data-[active=false]:translate-y-full data-[direction=start]:top-4 data-[direction=start]:data-[active=false]:-translate-y-full rtl:translate-x-1/2 data-[direction=start]:[&_svg]:rotate-180',
     className,
   )}
   {...restProps}

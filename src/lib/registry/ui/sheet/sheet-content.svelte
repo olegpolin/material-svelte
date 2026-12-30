@@ -7,10 +7,10 @@
       side: {
         top: 'inset-x-0 top-0 mx-auto max-h-[calc(100dvh-4.5rem)] w-full max-w-160 rounded-b-2xl data-open:slide-in-from-top data-closed:slide-out-to-top',
         right:
-          'inset-y-0 right-0 w-[calc(100%-3.5rem)] max-w-100 rounded-l-lg data-open:slide-in-from-right data-closed:slide-out-to-right',
+          'inset-y-0 end-0 w-[calc(100%-3.5rem)] max-w-100 rounded-s-lg data-open:slide-in-from-right rtl:data-open:slide-in-from-left data-closed:slide-out-to-right rtl:data-closed:slide-out-to-left',
         bottom:
           'inset-x-0 bottom-0 mx-auto max-h-[calc(100dvh-4.5rem)] w-full max-w-160 rounded-t-2xl data-open:slide-in-from-bottom data-closed:slide-out-to-bottom',
-        left: 'inset-y-0 left-0 w-[calc(100%-3.5rem)] max-w-100 rounded-r-lg data-open:slide-in-from-left data-closed:slide-out-to-left',
+        left: 'inset-y-0 start-0 w-[calc(100%-3.5rem)] max-w-100 rounded-e-lg data-open:slide-in-from-left rtl:data-open:slide-in-from-right data-closed:slide-out-to-left rtl:data-closed:slide-out-to-right',
       },
     },
     defaultVariants: {

@@ -33,7 +33,6 @@
     max = 100,
     step = 1,
     orientation = 'horizontal',
-    dir = 'ltr',
     size = 'xs',
     centered = false,
     stops = false,
@@ -127,14 +126,13 @@ get along, so we shut typescript up by casting `value` to `never`.
   {max}
   {step}
   {orientation}
-  {dir}
   thumbPositioning="exact"
   {...restProps}
 >
   {#snippet child({ props, thumbItems })}
     <span
       {...props}
-      {dir}
+      dir={(props.dir as 'ltr' | 'rtl' | undefined) ?? 'ltr'}
       data-slot="slider"
       data-size={size}
       data-keyboard={keyboard || undefined}

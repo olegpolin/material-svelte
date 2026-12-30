@@ -368,7 +368,7 @@
   line-height: 1.5rem;
   letter-spacing: 0.009375rem;
   font-weight: 500;
-  --type-emphasized: 600;
+  --type-emphasized: 700;
 }
 
 @utility type-title-sm {
@@ -376,7 +376,7 @@
   line-height: 1.25rem;
   letter-spacing: 0.00625rem;
   font-weight: 500;
-  --type-emphasized: 600;
+  --type-emphasized: 700;
 }
 
 @utility type-body-lg {
@@ -408,7 +408,7 @@
   line-height: 1.25rem;
   letter-spacing: 0.00625rem;
   font-weight: 500;
-  --type-emphasized: 600;
+  --type-emphasized: 700;
 }
 
 @utility type-label-md {
@@ -416,7 +416,7 @@
   line-height: 1rem;
   letter-spacing: 0.03125rem;
   font-weight: 500;
-  --type-emphasized: 600;
+  --type-emphasized: 700;
 }
 
 @utility type-label-sm {
@@ -424,7 +424,7 @@
   line-height: 1rem;
   letter-spacing: 0.03125rem;
   font-weight: 500;
-  --type-emphasized: 600;
+  --type-emphasized: 700;
 }
 
 @utility type-emphasized {
@@ -492,9 +492,7 @@
         calc(var(--ripple-size, 0px) * 0.65),
       transparent var(--ripple-size, 0px)
     );
-    transition:
-      background-color 150ms linear,
-      --ripple-opacity 375ms linear;
+    transition: background-color 150ms linear;
   }
   @apply hover:[--state-opacity:8%];
   &[data-highlighted] {

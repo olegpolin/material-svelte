@@ -20,7 +20,7 @@
   data-slot="input-otp-slot"
   class={cn(
     textFieldVariants({ variant }),
-    'relative flex h-14 w-12 items-center justify-center rounded-xs outline-primary group-has-disabled/input-otp:border-on-surface/12 group-has-disabled/input-otp:text-on-surface/38 first:rounded-s-lg last:rounded-e-lg aria-invalid:outline-error data-[active=true]:outline-2 data-[active=true]:-outline-offset-2 data-[active=true]:outline-solid',
+    'relative flex h-14 w-12 items-center justify-center rounded-xs outline-primary group-has-disabled/input-otp:border-on-surface/12 group-has-disabled/input-otp:text-on-surface/38 first:rounded-s-md last:rounded-e-md aria-invalid:outline-error data-[active=true]:outline-3 data-[active=true]:outline-solid',
     variant === 'filled' && 'group-has-disabled/input-otp:bg-on-surface/10',
     className,
   )}

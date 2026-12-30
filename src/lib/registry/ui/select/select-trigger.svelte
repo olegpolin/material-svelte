@@ -31,7 +31,7 @@
   aria-labelledby={label && `${uid}-label`}
   class={cn(
     textFieldVariants({ variant }),
-    'group/select-trigger relative flex h-14 w-fit min-w-28 cursor-pointer items-center gap-4 px-4 text-start whitespace-nowrap focus-ring select-none disabled:cursor-default',
+    'group/select-trigger relative flex h-14 w-fit min-w-28 cursor-pointer items-center gap-4 px-4 text-start whitespace-nowrap select-none disabled:cursor-default',
     label
       ? 'data-placeholder:data-closed:[--label-scale:1] data-placeholder:data-closed:[--label-y:16px]'
       : 'not-disabled:data-placeholder:text-on-surface-variant',

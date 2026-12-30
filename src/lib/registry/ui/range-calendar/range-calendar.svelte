@@ -63,7 +63,7 @@
         <Calendar.PrevButton variant={buttonVariant} />
         <Calendar.NextButton variant={buttonVariant} />
       </Calendar.Nav>
-      {#each months as month, monthIndex (month)}
+      {#each months as month, monthIndex (monthIndex)}
         <Calendar.Month>
           <Calendar.Header>
             <Calendar.Caption

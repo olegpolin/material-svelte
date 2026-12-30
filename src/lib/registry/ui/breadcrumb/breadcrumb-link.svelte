@@ -13,7 +13,7 @@
     children,
     ...restProps
   }: WithElementRef<HTMLAnchorAttributes> & {
-    child?: Snippet<[{ props: HTMLAnchorAttributes }]>;
+    child?: Snippet<[{ props: Record<string, unknown> }]>;
   } = $props();
 
   const rippleKey = createAttachmentKey();

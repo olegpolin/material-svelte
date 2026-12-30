@@ -38,7 +38,7 @@
     bind:this={ref}
     data-slot="native-select"
     class={cn(
-      'peer size-full cursor-pointer appearance-none truncate rounded-[inherit] ps-4 pe-14 focus-ring outline-none disabled:cursor-default disabled:opacity-100',
+      'peer size-full cursor-pointer appearance-none truncate rounded-[inherit] ps-4 pe-14 outline-none disabled:cursor-default disabled:opacity-100',
       label && 'pt-6 pb-2 has-[option[value=""]:checked]:text-transparent',
     )}
     {...restProps}

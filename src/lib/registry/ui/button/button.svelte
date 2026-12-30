@@ -7,9 +7,9 @@
     base: "group/button state-layer touch-target inline-flex shrink-0 cursor-pointer items-center justify-center rounded-(--corner) whitespace-nowrap focus-ring transition-[border-radius,box-shadow,background-color,color] effects outline-none select-none [--corner:var(--corner-rest)] not-disabled:active:[--corner:var(--corner-pressed)] disabled:cursor-default disabled:text-on-surface/38 disabled:shadow-none aria-disabled:pointer-events-none aria-disabled:text-on-surface/38 aria-disabled:shadow-none [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-(--icon-size)",
     variants: {
       variant: {
-        filled: 'bg-primary text-on-primary',
-        tonal: 'bg-secondary-container text-on-secondary-container',
-        elevated: 'bg-surface-container-low text-primary shadow-xs',
+        filled: 'bg-primary text-on-primary hover:not-active:shadow-xs',
+        tonal: 'bg-secondary-container text-on-secondary-container hover:not-active:shadow-xs',
+        elevated: 'bg-surface-container-low text-primary shadow-xs hover:not-active:shadow-sm',
         outlined: 'text-on-surface-variant inset-ring inset-ring-outline-variant',
         text: 'text-primary',
         error: 'bg-error text-on-error',

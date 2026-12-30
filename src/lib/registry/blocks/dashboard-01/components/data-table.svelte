@@ -107,7 +107,7 @@
   <Button
     variant="text"
     size="xs"
-    class="-ms-3"
+    class="-ms-3 text-on-surface-variant"
     onclick={() => column.toggleSorting(sorted === 'asc')}
   >
     {label}

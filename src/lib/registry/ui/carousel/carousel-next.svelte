@@ -22,7 +22,6 @@
   {variant}
   {size}
   aria-disabled={!emblaCtx.canScrollNext}
-  disabled={!emblaCtx.canScrollNext}
   class={cn(
     'absolute touch-manipulation',
     emblaCtx.orientation === 'horizontal'

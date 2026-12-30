@@ -35,7 +35,7 @@
       variant: isActive ? 'tonal' : 'text',
       shape: isActive ? 'square' : 'round',
     }),
-    'type-label-lg tabular-nums spring-fast',
+    'type-label-lg tabular-nums spring-fast!',
     className,
   )}
   {@attach ripple}

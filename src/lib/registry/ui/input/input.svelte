@@ -1,10 +1,9 @@
 <script lang="ts" module>
   import { type VariantProps, tv } from 'tailwind-variants';
 
-  // For an input, select or button, or for an element around one. Read-only and file inputs have no
-  // caret, so they show a focus ring instead.
+  // For an input, select or button, or for an element around one.
   export const textFieldVariants = tv({
-    base: 'peer/text-field w-full min-w-0 rounded-lg bg-(--field) type-body-lg text-on-surface caret-primary transition-[background-color,border-color,color] effects-fast outline-none [--label-color:var(--on-surface-variant)] hover:bg-[color-mix(in_srgb,var(--field),var(--on-surface)_8%)] has-[:placeholder-shown:not(:focus,:autofill)]:[--label-scale:1] has-[:placeholder-shown:not(:focus,:autofill)]:[--label-y:16px] [&:is(:disabled,:has(:is(input,textarea,select):disabled))]:text-on-surface/38 [&:is(:disabled,:has(:is(input,textarea,select):disabled))]:[--label-color:currentColor] [&:is(:is(input,textarea):read-only:focus-visible,:has(:is(input,textarea):read-only:focus-visible))]:[outline:3px_solid_var(--secondary)] [&:is(:is(input,textarea):read-only:focus-visible,:has(:is(input,textarea):read-only:focus-visible))]:outline-offset-2 [&:is([aria-invalid=true],:has([aria-invalid=true]))]:caret-error [&:is([aria-invalid=true],:has([aria-invalid=true]))]:[--label-color:var(--error)]',
+    base: 'peer/text-field w-full min-w-0 rounded-md bg-(--field) type-body-lg text-on-surface caret-primary -outline-offset-3 transition-[background-color,border-color,color] effects-fast outline-none [--focus-color:var(--primary)] [--label-color:var(--on-surface-variant)] hover:bg-[color-mix(in_srgb,var(--field),var(--on-surface)_8%)] has-[:placeholder-shown:not(:focus,:autofill)]:[--label-scale:1] has-[:placeholder-shown:not(:focus,:autofill)]:[--label-y:16px] [&:is(:disabled,:has(:is(input,textarea,select):disabled))]:text-on-surface/38 [&:is(:disabled,:has(:is(input,textarea,select):disabled))]:[--label-color:currentColor] [&:is(:focus-visible,:has(:is(input,textarea,select):focus-visible))]:[outline:3px_solid_var(--focus-color)] [&:is([aria-invalid=true],:has([aria-invalid=true]))]:caret-error [&:is([aria-invalid=true],:has([aria-invalid=true]))]:[--focus-color:var(--error)] [&:is([aria-invalid=true],:has([aria-invalid=true]))]:[--label-color:var(--error)]',
     variants: {
       variant: {
         filled:
