@@ -1,7 +1,8 @@
-import Root from "./progress.svelte";
+import Root, { type ProgressVariant } from './progress.svelte';
 
 export {
-	Root,
-	//
-	Root as Progress,
+  Root,
+  type ProgressVariant,
+  //
+  Root as Progress,
 };

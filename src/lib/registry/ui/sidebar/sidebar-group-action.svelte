@@ -1,36 +1,38 @@
 <script lang="ts">
-	import { cn, type WithElementRef } from "#lib/utils.js";
-	import type { Snippet } from "svelte";
-	import type { HTMLButtonAttributes } from "svelte/elements";
+  import type { Snippet } from 'svelte';
+  import { createAttachmentKey } from 'svelte/attachments';
+  import type { HTMLButtonAttributes } from 'svelte/elements';
+  import { ripple } from '#lib/registry/lib/ripple.js';
+  import { cn, type WithElementRef } from '#lib/utils.js';
 
-	let {
-		ref = $bindable(null),
-		class: className,
-		children,
-		child,
-		...restProps
-	}: WithElementRef<HTMLButtonAttributes> & {
-		child?: Snippet<[{ props: Record<string, unknown> }]>;
-	} = $props();
+  let {
+    ref = $bindable(null),
+    class: className,
+    children,
+    child,
+    ...restProps
+  }: WithElementRef<HTMLButtonAttributes> & {
+    child?: Snippet<[{ props: Record<string, unknown> }]>;
+  } = $props();
 
-	const mergedProps = $derived({
-		class: cn(
-			"text-sidebar-foreground ring-sidebar-ring hover:bg-sidebar-accent hover:text-sidebar-accent-foreground absolute end-3 top-3.5 flex aspect-square w-5 items-center justify-center rounded-md p-0 outline-hidden transition-transform focus-visible:ring-2 [&>svg]:size-4 [&>svg]:shrink-0",
-			// Increases the hit area of the button on mobile.
-			"after:absolute after:-inset-2 md:after:hidden",
-			"group-data-[collapsible=icon]:hidden",
-			className
-		),
-		"data-slot": "sidebar-group-action",
-		"data-sidebar": "group-action",
-		...restProps,
-	});
+  const rippleKey = createAttachmentKey();
+
+  const mergedProps = $derived({
+    class: cn(
+      'state-layer touch-target absolute end-6 top-4 flex size-8 cursor-pointer items-center justify-center rounded-full text-on-surface-variant focus-ring outline-none group-data-[collapsible=icon]:hidden [&>svg]:size-5 [&>svg]:shrink-0',
+      className,
+    ),
+    'data-slot': 'sidebar-group-action',
+    'data-sidebar': 'group-action',
+    [rippleKey]: ripple,
+    ...restProps,
+  });
 </script>
 
 {#if child}
-	{@render child({ props: mergedProps })}
+  {@render child({ props: mergedProps })}
 {:else}
-	<button bind:this={ref} {...mergedProps}>
-		{@render children?.()}
-	</button>
+  <button bind:this={ref} {...mergedProps}>
+    {@render children?.()}
+  </button>
 {/if}
