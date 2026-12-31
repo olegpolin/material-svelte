@@ -21,7 +21,7 @@
   <link rel="preload" href={font} as="font" type="font/woff2" crossorigin="anonymous" />
 </svelte:head>
 
-<ModeWatcher />
+<ModeWatcher defaultMode="light" />
 <Toaster />
 
 {#if siteTheme.css}
