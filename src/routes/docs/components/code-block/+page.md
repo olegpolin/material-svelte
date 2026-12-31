@@ -18,7 +18,7 @@ description: Displays code, terminal output and diffs with an optional header, l
   import { useHighlightedCode } from '#lib/hooks/use-highlighted-code.svelte.js';
 
   const code = `import { json } from '@sveltejs/kit';
-import { db, slugify } from '$lib/server/db';
+import { db, slugify } from '#lib/server/db.js';
 
 export async function POST({ request }) {
   const { title, body } = await request.json();
@@ -743,7 +743,7 @@ Error: listen EADDRINUSE: address already in use :::3000
     {
       title: '+page.server.ts',
       language: 'ts',
-      code: `import { getPosts } from '$lib/server/posts';
+      code: `import { getPosts } from '#lib/server/posts.js';
 
 export async function load() {
 	return { posts: await getPosts() };
