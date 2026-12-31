@@ -457,33 +457,33 @@ Limit the height with a class. The code scrolls inside.
   const code = `type Todo = { id: string; title: string; done: boolean };
 
 export class TodoList {
-	items = $state<Todo[]>([]);
-	filter = $state<'all' | 'open' | 'done'>('all');
+  items = $state<Todo[]>([]);
+  filter = $state<'all' | 'open' | 'done'>('all');
 
-	visible = $derived(
-		this.items.filter((todo) => {
-			if (this.filter === 'open') return !todo.done;
-			if (this.filter === 'done') return todo.done;
-			return true;
-		})
-	);
+  visible = $derived(
+    this.items.filter((todo) => {
+      if (this.filter === 'open') return !todo.done;
+      if (this.filter === 'done') return todo.done;
+      return true;
+    })
+  );
 
-	add(title: string) {
-		this.items.push({ id: crypto.randomUUID(), title, done: false });
-	}
+  add(title: string) {
+    this.items.push({ id: crypto.randomUUID(), title, done: false });
+  }
 
-	toggle(id: string) {
-		const todo = this.items.find((item) => item.id === id);
-		if (todo) todo.done = !todo.done;
-	}
+  toggle(id: string) {
+    const todo = this.items.find((item) => item.id === id);
+    if (todo) todo.done = !todo.done;
+  }
 
-	remove(id: string) {
-		this.items = this.items.filter((todo) => todo.id !== id);
-	}
+  remove(id: string) {
+    this.items = this.items.filter((todo) => todo.id !== id);
+  }
 
-	clear() {
-		this.items = this.items.filter((todo) => !todo.done);
-	}
+  clear() {
+    this.items = this.items.filter((todo) => !todo.done);
+  }
 }`;
 
   const id = $props.id();
@@ -545,33 +545,33 @@ export class TodoList {
   const code = `type Todo = { id: string; title: string; done: boolean };
 
 export class TodoList {
-	items = $state<Todo[]>([]);
-	filter = $state<'all' | 'open' | 'done'>('all');
+  items = $state<Todo[]>([]);
+  filter = $state<'all' | 'open' | 'done'>('all');
 
-	visible = $derived(
-		this.items.filter((todo) => {
-			if (this.filter === 'open') return !todo.done;
-			if (this.filter === 'done') return todo.done;
-			return true;
-		})
-	);
+  visible = $derived(
+    this.items.filter((todo) => {
+      if (this.filter === 'open') return !todo.done;
+      if (this.filter === 'done') return todo.done;
+      return true;
+    })
+  );
 
-	add(title: string) {
-		this.items.push({ id: crypto.randomUUID(), title, done: false });
-	}
+  add(title: string) {
+    this.items.push({ id: crypto.randomUUID(), title, done: false });
+  }
 
-	toggle(id: string) {
-		const todo = this.items.find((item) => item.id === id);
-		if (todo) todo.done = !todo.done;
-	}
+  toggle(id: string) {
+    const todo = this.items.find((item) => item.id === id);
+    if (todo) todo.done = !todo.done;
+  }
 
-	remove(id: string) {
-		this.items = this.items.filter((todo) => todo.id !== id);
-	}
+  remove(id: string) {
+    this.items = this.items.filter((todo) => todo.id !== id);
+  }
 
-	clear() {
-		this.items = this.items.filter((todo) => !todo.done);
-	}
+  clear() {
+    this.items = this.items.filter((todo) => !todo.done);
+  }
 }`;
 
   const id = $props.id();
@@ -746,18 +746,18 @@ Error: listen EADDRINUSE: address already in use :::3000
       code: `import { getPosts } from '#lib/server/posts.js';
 
 export async function load() {
-	return { posts: await getPosts() };
+  return { posts: await getPosts() };
 }`,
     },
     {
       title: '+page.svelte',
       language: 'svelte',
       code: `<${'script'}>
-	let { data } = $props();
+  let { data } = $props();
 </${'script'}>
 
 {#each data.posts as post (post.slug)}
-	<a href="/blog/{post.slug}">{post.title}</a>
+  <a href="/blog/{post.slug}">{post.title}</a>
 {/each}`,
     },
     {
@@ -1192,15 +1192,15 @@ Render the code of a reply as a code block. This example splits the text at its 
 
 \`\`\`ts
 export function debounced<T>(value: () => T, delay = 300) {
-	let current = $state(value());
+  let current = $state(value());
 
-	$effect(() => {
-		const next = value();
-		const timeout = setTimeout(() => (current = next), delay);
-		return () => clearTimeout(timeout);
-	});
+  $effect(() => {
+    const next = value();
+    const timeout = setTimeout(() => (current = next), delay);
+    return () => clearTimeout(timeout);
+  });
 
-	return () => current;
+  return () => current;
 }
 \`\`\`
 

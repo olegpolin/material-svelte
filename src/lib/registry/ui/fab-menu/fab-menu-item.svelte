@@ -38,10 +38,10 @@
           const space = width * (1 - Math.max(t, 0));
           const start = { start: 0, center: 0.5, end: 1 }[align] * space;
           return `
-						width: ${width - space}px;
-						margin-inline: ${start}px ${space - start}px;
-						opacity: ${isIntro ? 2.5 * t : 1 - 2.5 * (1 - t)}
-					`;
+            width: ${width - space}px;
+            margin-inline: ${start}px ${space - start}px;
+            opacity: ${isIntro ? 2.5 * t : 1 - 2.5 * (1 - t)}
+          `;
         },
       };
     };

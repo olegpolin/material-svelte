@@ -12,11 +12,11 @@ import type { GrammarState } from 'shiki/core';
  *
  * ```svelte
  * <script lang="ts">
- * 	const lines = useHighlightedCode(() => code, () => "json");
+ *   const lines = useHighlightedCode(() => code, () => 'json');
  * </script>
  *
  * {#each lines.current as line, index (index)}
- * 	<CodeBlock.Line code={line} />
+ *   <CodeBlock.Line code={line} />
  * {/each}
  * ```
  */

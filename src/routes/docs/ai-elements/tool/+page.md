@@ -182,13 +182,13 @@ Use a `Sheet.Trigger` around the line to show long output in a [Sheet](/docs/com
   import * as Trace from '#lib/components/ui/trace/index.js';
 
   const content = `{
-	"name": "my-app",
-	"private": true,
-	"devDependencies": {
-		"@sveltejs/kit": "^2.0.0",
-		"svelte": "^5.0.0",
-		"vite": "^8.0.0"
-	}
+  "name": "my-app",
+  "private": true,
+  "devDependencies": {
+    "@sveltejs/kit": "^3.0.0",
+    "svelte": "^5.0.0",
+    "vite": "^8.0.0"
+  }
 }`;
 </script>
 
